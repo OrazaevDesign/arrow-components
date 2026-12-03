@@ -105,12 +105,14 @@ description: Combobox Combi ArrowDS (.cbcombi).
 
 | Класс | Поле | Панель | Строки |
 |---|---|---|---|
-| `cbcombi--600` | `input-combi` 600 | `dropdown/600` | `list-item` 500 |
+| `cbcombi--800` | `input-combi` 800 | `dropdown/800` | `list-item` 700 |
+| `cbcombi--700` | 700 | `dropdown/700` | 600 |
+| `cbcombi--600` | 600 | `dropdown/600` | 500 |
 | `cbcombi--500` | 500 | `dropdown/500` | 400 |
 | `cbcombi--400` (по умолчанию) | 400 | `dropdown/400` | 300 |
 | `cbcombi--300` | 300 | `dropdown/300` | 200 |
 
-Строки на ступень ниже поля — правило семейства, как пункт в попапе `select`. Блоки моста собраны из исходников `input-combi` и `list-item` вместе с якорями `#cell`, поэтому правка ячейки в студии доезжает сюда тем же `arrow-studio-sync`.
+Строки на ступень ниже поля — правило семейства, как пункт в попапе `select`. На 700 и 800 правило то же: панель `dropdown/700` и `dropdown/800` (заведены в студии 03.12.2026), строки 600 и 700, как у `select`. Блоки моста собраны из исходников `input-combi` и `list-item` вместе с якорями `#cell`, поэтому правка ячейки в студии доезжает сюда тем же `arrow-studio-sync`.
 
 ## Откуда берутся значения
 
@@ -118,7 +120,8 @@ description: Combobox Combi ArrowDS (.cbcombi).
 |---|---|
 | Фон панели | `rgb(var(--surface-bright))` — ячейка `picker/bg`, как у попапа select |
 | Поля и скругление панели | `dropdown/{N}/padding`, `dropdown/{N}/border-radius` |
-| Тень панели | `var(--awds-shadow-elevation-3)` |
+| Тень панели | `var(--awds-shadow-elevation-1)` — как в части `combobox / list` макета (с 1.2.0; попап select — elevation-3) |
+| Кольцо загрузки | `var(--awds-space-8)` (32) через ручку `--awds-progress-size` на `.progress` — панель с кольцом высотой 40 |
 | Отступ панели от поля | `var(--awds-space-1)` |
 | Слой наложения | `var(--awds-zindex-dropdown)` |
 | Подсветка строки с клавиатуры | ячейки `list/transparent/*-hover` — те же, что у наведения |

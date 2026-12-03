@@ -202,6 +202,26 @@
    Sizes  →  семантические shape-токены (map.size.rectangle.{N}, определены в css-global)
    ============================================================================= */
 
+.btn--800 {
+  --awds-btn-padding: var(--awds-space-5);   /* #cell rectangle/800/padding */
+  --awds-btn-gap:     var(--awds-space-2-5);   /* #cell rectangle/800/gap */
+  --awds-btn-rounded: var(--awds-rounded-border-radius-800);   /* #cell rectangle/800/rounded */
+  --awds-btn-icon:    var(--awds-space-6);   /* #cell rectangle/800/icon */
+  --awds-btn-fs:      var(--awds-control-font-size-800);   /* #cell rectangle/800/typography */
+  --awds-btn-lh:      var(--awds-control-line-height-800);
+  --awds-btn-ls:      var(--awds-control-letter-spacing-800);
+}
+
+.btn--700 {
+  --awds-btn-padding: var(--awds-space-4-5);   /* #cell rectangle/700/padding */
+  --awds-btn-gap:     var(--awds-space-2-5);   /* #cell rectangle/700/gap */
+  --awds-btn-rounded: var(--awds-rounded-border-radius-700);   /* #cell rectangle/700/rounded */
+  --awds-btn-icon:    var(--awds-space-6);   /* #cell rectangle/700/icon */
+  --awds-btn-fs:      var(--awds-control-font-size-800);   /* #cell rectangle/700/typography */
+  --awds-btn-lh:      var(--awds-control-line-height-800);
+  --awds-btn-ls:      var(--awds-control-letter-spacing-800);
+}
+
 .btn--600 {
   --awds-btn-padding: var(--awds-space-4);   /* #cell rectangle/600/padding */
   --awds-btn-gap:     var(--awds-space-2);   /* #cell rectangle/600/gap */
@@ -276,12 +296,13 @@
    Независимая ось, а не свойство тона: `.btn--pill` сочетается с любым вариантом.
    В макете набор `button / pills` нарисован под модом скругления `rounded`, где ВСЕ
    ступени border-radius равны 26px. Здесь берётся `full` (600px), и это не подмена:
-   браузер клампит border-radius до половины меньшей стороны, а самая высокая кнопка
-   — 52px на ступени 600. И 26px, и 600px дают ровно одну и ту же пилюлю на всех
-   семи ступенях; 26 — значение мода, отдельного токена под него нет.
+   браузер клампит border-radius до половины меньшей стороны. Мод rounded даёт 26px на
+   ступенях 50–600 и 30 и 32px на 700 и 800 (решение 27.11.2026) — на каждой ступени это не
+   меньше половины высоты кнопки, поэтому мод и full дают одну и ту же пилюлю на всех
+   девяти ступенях. full здесь — чтобы пилюля не зависела от мода сайта.
    ============================================================================= */
 
-.btn--pill {
+.btn.btn--pill {
   --awds-btn-rounded: var(--awds-rounded-border-radius-full);
 }
 
@@ -303,6 +324,20 @@
 
 .btn.btn--suffix-gapless {
   padding-inline-end: var(--awds-btn-padding);   /* поле ступени без распорки gap */
+}
+
+/* === Гарнитура подписи: шрифт заголовков ===========================================
+   Независимая ось, как .btn--pill: сочетается с любым вариантом, ступенью и модификаторами
+   тона. Меняется только гарнитура — кегль, межстрочный и межбуквенный остаются от ступени,
+   поэтому высота кнопки не меняется. Насыщенность та же, semibold. Заголовочная гарнитура
+   шире системной: та же подпись даёт кнопку шире (на ступени 600 «Button» — 69 px против 53).
+   В макете — свойство font = heading у части `. / text` (решение владельца 28.11.2026).
+   Селектор .btn.btn--…: база .btn секции button-favorites идёт в блоке позже и вернула бы
+   системную гарнитуру одиночному классу.
+   ============================================================================= */
+
+.btn.btn--font-heading {
+  font-family: var(--awds-font-family-heading);   /* гарнитура заголовков из шкалы font, не ячейка */
 }
 
 /* =============================================================================
@@ -368,6 +403,169 @@
   --awds-btn-chroma: rgb(var(--primary-core));   /* #cell button/primary/chroma-active */
   --awds-btn-border: rgb(var(--primary-core));   /* #cell button/primary/border-active */
   --awds-btn-color:  rgb(var(--primary-on));   /* #cell button/primary/color-active */
+}
+
+
+/* === Модификаторы тона под курсором: btn--hover-{primary|addition|accent|contrast} ===========
+   Независимая ось, а не вариант (решение владельца 27.11.2026): вешается на любой тон.
+   В покое кнопка остаётся своего тона, а в hover, focus и active выглядит ровно как
+   кнопка целевого тона в том же состоянии — те же ячейки State, то же свечение. Своих
+   ячеек у модификатора нет: якоря ведут в группу целевого тона. Без модификатора кнопка
+   работает как обычно; «по умолчанию» — это отсутствие класса.
+   Заливка задаётся явно: у contrast, clean, ghost, soft, secondary и pills она плоская или
+   линейная, а целевой тон рисуется радиальным свечением. Два класса (.btn.btn--hover-*)
+   перекрывают правила состояний варианта (один класс) при любом порядке файлов в блоке.
+   В Figma сочетания не раскладываются: hover такой кнопки — это hover набора целевого тона.
+   ============================================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .btn.btn--hover-primary:hover {
+    --awds-btn-bg:     rgb(var(--primary-dim));   /* #cell button/primary/bg-hover */
+    --awds-btn-chroma: rgb(var(--primary-chroma));   /* #cell button/primary/chroma-hover */
+    --awds-btn-border: rgb(var(--primary-dim));   /* #cell button/primary/border-hover */
+    --awds-btn-color:  rgb(var(--primary-on));   /* #cell button/primary/color-hover */
+    --awds-btn-glow:   var(--awds-opacity-100);   /* слой градиента в Figma: opacity 100% */
+    background:
+      radial-gradient(110.9% 100% at 50% 0%,
+        color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent),
+        color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)),
+      var(--awds-btn-bg);
+  }
+}
+
+.btn.btn--hover-primary:focus-visible {
+  --awds-btn-bg:     rgb(var(--primary-core));   /* #cell button/primary/bg-focus */
+  --awds-btn-chroma: rgb(var(--primary-chroma));   /* #cell button/primary/chroma-focus */
+  --awds-btn-border: rgb(var(--primary-core));   /* #cell button/primary/border-focus */
+  --awds-btn-color:  rgb(var(--primary-on));   /* #cell button/primary/color-focus */
+  --awds-btn-glow:   var(--awds-opacity-60);   /* слой градиента в Figma: opacity 60% */
+  background:
+    radial-gradient(110.9% 100% at 50% 0%,
+      color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent),
+      color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)),
+    var(--awds-btn-bg);
+}
+
+.btn.btn--hover-primary:active {
+  --awds-btn-bg:     rgb(var(--primary-core));   /* #cell button/primary/bg-active */
+  --awds-btn-chroma: rgb(var(--primary-core));   /* #cell button/primary/chroma-active */
+  --awds-btn-border: rgb(var(--primary-core));   /* #cell button/primary/border-active */
+  --awds-btn-color:  rgb(var(--primary-on));   /* #cell button/primary/color-active */
+  --awds-btn-glow:   var(--awds-opacity-60);   /* слой градиента в Figma: opacity 60% */
+  background:
+    radial-gradient(110.9% 100% at 50% 0%,
+      color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent),
+      color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)),
+    var(--awds-btn-bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn.btn--hover-addition:hover {
+    --awds-btn-bg:     rgb(var(--addition-dim));   /* #cell button/addition/bg-hover */
+    --awds-btn-chroma: rgb(var(--addition-chroma));   /* #cell button/addition/chroma-hover */
+    --awds-btn-border: rgb(var(--addition-dim));   /* #cell button/addition/border-hover */
+    --awds-btn-color:  rgb(var(--addition-on));   /* #cell button/addition/color-hover */
+    --awds-btn-glow:   var(--awds-opacity-100);   /* слой градиента в Figma: opacity 100% */
+    background:
+      radial-gradient(110.9% 100% at 50% 0%,
+        color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent),
+        color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)),
+      var(--awds-btn-bg);
+  }
+}
+
+.btn.btn--hover-addition:focus-visible {
+  --awds-btn-bg:     rgb(var(--addition-core));   /* #cell button/addition/bg-focus */
+  --awds-btn-chroma: rgb(var(--addition-chroma));   /* #cell button/addition/chroma-focus */
+  --awds-btn-border: rgb(var(--addition-core));   /* #cell button/addition/border-focus */
+  --awds-btn-color:  rgb(var(--addition-on));   /* #cell button/addition/color-focus */
+  --awds-btn-glow:   var(--awds-opacity-60);   /* слой градиента в Figma: opacity 60% */
+  background:
+    radial-gradient(110.9% 100% at 50% 0%,
+      color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent),
+      color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)),
+    var(--awds-btn-bg);
+}
+
+.btn.btn--hover-addition:active {
+  --awds-btn-bg:     rgb(var(--addition-core));   /* #cell button/addition/bg-active */
+  --awds-btn-chroma: rgb(var(--addition-core));   /* #cell button/addition/chroma-active */
+  --awds-btn-border: rgb(var(--addition-core));   /* #cell button/addition/border-active */
+  --awds-btn-color:  rgb(var(--addition-on));   /* #cell button/addition/color-active */
+  --awds-btn-glow:   var(--awds-opacity-60);   /* слой градиента в Figma: opacity 60% */
+  background:
+    radial-gradient(110.9% 100% at 50% 0%,
+      color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent),
+      color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)),
+    var(--awds-btn-bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn.btn--hover-accent:hover {
+    --awds-btn-bg:     rgb(var(--accent-dim));   /* #cell button/accent/bg-hover */
+    --awds-btn-chroma: rgb(var(--accent-chroma));   /* #cell button/accent/chroma-hover */
+    --awds-btn-border: rgb(var(--accent-dim));   /* #cell button/accent/border-hover */
+    --awds-btn-color:  rgb(var(--accent-on));   /* #cell button/accent/color-hover */
+    --awds-btn-glow:   var(--awds-opacity-100);   /* слой градиента в Figma: opacity 100% */
+    background:
+      radial-gradient(110.9% 100% at 50% 0%,
+        color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent),
+        color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)),
+      var(--awds-btn-bg);
+  }
+}
+
+.btn.btn--hover-accent:focus-visible {
+  --awds-btn-bg:     rgb(var(--accent-core));   /* #cell button/accent/bg-focus */
+  --awds-btn-chroma: rgb(var(--accent-chroma));   /* #cell button/accent/chroma-focus */
+  --awds-btn-border: rgb(var(--accent-core));   /* #cell button/accent/border-focus */
+  --awds-btn-color:  rgb(var(--accent-on));   /* #cell button/accent/color-focus */
+  --awds-btn-glow:   var(--awds-opacity-60);   /* слой градиента в Figma: opacity 60% */
+  background:
+    radial-gradient(110.9% 100% at 50% 0%,
+      color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent),
+      color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)),
+    var(--awds-btn-bg);
+}
+
+.btn.btn--hover-accent:active {
+  --awds-btn-bg:     rgb(var(--accent-core));   /* #cell button/accent/bg-active */
+  --awds-btn-chroma: rgb(var(--accent-core));   /* #cell button/accent/chroma-active */
+  --awds-btn-border: rgb(var(--accent-core));   /* #cell button/accent/border-active */
+  --awds-btn-color:  rgb(var(--accent-on));   /* #cell button/accent/color-active */
+  --awds-btn-glow:   var(--awds-opacity-60);   /* слой градиента в Figma: opacity 60% */
+  background:
+    radial-gradient(110.9% 100% at 50% 0%,
+      color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent),
+      color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)),
+    var(--awds-btn-bg);
+}
+
+/* btn--hover-contrast (с 3.3.0, решение Кирилла 03.12.2026: зелёные кнопки лендинга под
+   курсором чёрные). В hover, focus и active кнопка выглядит как button / contrast в том же
+   состоянии — те же ячейки. Заливка плоская, как у тона contrast (у него нет свечения),
+   поэтому background задаётся явно, двумя классами — как у модификаторов выше. */
+@media (hover: hover) and (pointer: fine) {
+  .btn.btn--hover-contrast:hover {
+    --awds-btn-bg:     rgb(var(--secondary-on-dim));   /* #cell button/contrast/bg-hover */
+    --awds-btn-border: rgb(var(--secondary-on-dim));   /* #cell button/contrast/border-hover */
+    --awds-btn-color:  rgb(var(--secondary-core));   /* #cell button/contrast/color-hover */
+    background: var(--awds-btn-bg);
+  }
+}
+
+.btn.btn--hover-contrast:focus-visible {
+  --awds-btn-bg:     rgb(var(--secondary-on-dim));   /* #cell button/contrast/bg-focus */
+  --awds-btn-border: rgb(var(--secondary-on));   /* #cell button/contrast/border-focus */
+  --awds-btn-color:  rgb(var(--secondary-core));   /* #cell button/contrast/color-focus */
+  background: var(--awds-btn-bg);
+}
+
+.btn.btn--hover-contrast:active {
+  --awds-btn-bg:     rgb(var(--secondary-on));   /* #cell button/contrast/bg-active */
+  --awds-btn-border: rgb(var(--secondary-on));   /* #cell button/contrast/border-active */
+  --awds-btn-color:  rgb(var(--secondary-core));   /* #cell button/contrast/color-active */
+  background: var(--awds-btn-bg);
 }
 
 

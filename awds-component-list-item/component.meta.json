@@ -1,10 +1,10 @@
 {
   "component": "list-item",
-  "version": "2.5.2",
-  "contract_hash": "sha256:54a2aa7cbe9648e173823a1760652a8f49048175d98af134e71ca98d9d707c38",
-  "artifact_hash": "sha256:e6f5f2b2e5c1dfe5493437224c7e158acc1e4c0235f3a5161093dbfdda998655",
-  "visual_change": true,
-  "released_at": "2026-11-20T20:12:32.736Z",
+  "version": "2.7.0",
+  "contract_hash": "sha256:90102ee3bb55999f21b266c80974927893dbe7c4eca0452518a7bb226a432ffb",
+  "artifact_hash": "sha256:d6598fc8a75ec735387c03f17383302e6beb91b768a4f4759c69d2b5d6ab1dff",
+  "visual_change": false,
+  "released_at": "2026-12-03T15:23:22.097Z",
   "own_values": [
     {
       "value": "transparent",
@@ -128,7 +128,9 @@
     300,
     400,
     500,
-    600
+    600,
+    700,
+    800
   ],
   "states": [
     "rest",
@@ -156,6 +158,8 @@
       "disabled"
     ],
     "matrix_sizes": [
+      800,
+      700,
       600,
       500,
       400,
@@ -222,16 +226,19 @@
     "--awds-control-font-size-300",
     "--awds-control-font-size-400",
     "--awds-control-font-size-600",
+    "--awds-control-font-size-800",
     "--awds-control-letter-spacing-100",
     "--awds-control-letter-spacing-200",
     "--awds-control-letter-spacing-300",
     "--awds-control-letter-spacing-400",
     "--awds-control-letter-spacing-600",
+    "--awds-control-letter-spacing-800",
     "--awds-control-line-height-100",
     "--awds-control-line-height-200",
     "--awds-control-line-height-300",
     "--awds-control-line-height-400",
     "--awds-control-line-height-600",
+    "--awds-control-line-height-800",
     "--awds-font-family-system",
     "--awds-font-weight-regular",
     "--awds-motion-duration-state",
@@ -245,6 +252,8 @@
     "--awds-rounded-border-radius-50",
     "--awds-rounded-border-radius-500",
     "--awds-rounded-border-radius-600",
+    "--awds-rounded-border-radius-700",
+    "--awds-rounded-border-radius-800",
     "--awds-space-0",
     "--awds-space-0-5",
     "--awds-space-1",
@@ -253,16 +262,21 @@
     "--awds-space-11",
     "--awds-space-11-5",
     "--awds-space-12-5",
+    "--awds-space-13",
     "--awds-space-13-5",
+    "--awds-space-14",
     "--awds-space-15-5",
     "--awds-space-16-5",
     "--awds-space-2",
     "--awds-space-2-5",
+    "--awds-space-20",
     "--awds-space-3",
     "--awds-space-3-5",
     "--awds-space-4",
     "--awds-space-4-5",
     "--awds-space-5",
+    "--awds-space-5-5",
+    "--awds-space-6",
     "--awds-space-7",
     "--awds-space-8",
     "--awds-space-8-5",
@@ -521,6 +535,16 @@
       "raised_at": "2026-09-15",
       "answer": "Владелец 19.09.2026: привести обе оси к канве. Канон канвы — size 600|500|400|300|200|100|50 (строки сверху вниз) и state rest|hover|focus|active|disabled (колонки слева направо); по state не совпадал ни один из 12 наборов — везде focus стоял раньше hover. Все 12 наборов пересобраны, геометрия не изменилась. Порядок значений хранится отдельно от порядка ячеек: сортировка children его не меняет, нужен проход через временные имена, причём между проходами обязательно чтение componentPropertyDefinitions — иначе переименования схлопываются в одной транзакции и порядок остаётся прежним.",
       "answered_at": "2026-09-19"
+    },
+    {
+      "id": "list-item-variation-indeterminate-selected",
+      "text": "Нет варианта «выбран и недоступен» у плитки вариации: variation-indeterminate есть только невыбранным. На странице товара (макет awds-product, 🔶 arrow ↪ system, «7 · product», секция awds-product · states, кадр «нет в наличии») покупатель выбрал размер XS, которого нет в наличии, и выделить плитку нечем — ни одна плитка не выделена, а подпись «Размер: XS» и сообщение в карточке покупки говорят о выбранном. Нужен вариант variation-indeterminate-selected (рамка выбранной + перечёркивание недоступной) для наборов variation и, вероятно, variation-img.",
+      "level": "component",
+      "target": "макет",
+      "severity": "minor",
+      "status": "open",
+      "raised_at": "2026-11-25",
+      "asana_gid": "1220888522046492"
     }
   ],
   "uses": {
@@ -542,6 +566,8 @@
       "list-item--50",
       "list-item--500",
       "list-item--600",
+      "list-item--700",
+      "list-item--800",
       "list-item--hug",
       "list-item--no-line",
       "list-item-accent-selected",
@@ -570,6 +596,7 @@
       "list-item__preview--bg-brand",
       "list-item__preview--bg-light",
       "list-item__suffix",
+      "list-item__suffix-text",
       "list-item__title",
       "notice",
       "radio",
@@ -608,7 +635,9 @@
       "400",
       "50",
       "500",
-      "600"
+      "600",
+      "700",
+      "800"
     ],
     "states": [
       "active",

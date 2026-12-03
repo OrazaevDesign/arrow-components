@@ -180,18 +180,6 @@
   --awds-scombi-label-fs:     var(--awds-control-font-size-100);
   --awds-scombi-label-lh:     var(--awds-control-line-height-100);
   --awds-scombi-label-ls:     var(--awds-control-letter-spacing-100);
-  --awds-scombi-picker-rounded: var(--awds-rounded-border-radius-400);   /* #cell dropdown/400/border-radius */
-  --awds-scombi-picker-padding: var(--awds-space-1);   /* #cell dropdown/400/padding */
-  --awds-scombi-opt-padding:  var(--awds-space-2);   /* #cell rectangle/300/padding */
-  --awds-scombi-opt-rounded:  var(--awds-rounded-border-radius-300);   /* #cell rectangle/300/rounded */
-  --awds-scombi-opt-fs:       var(--awds-control-font-size-400);   /* #cell rectangle/300/typography */
-  --awds-scombi-opt-lh:       var(--awds-control-line-height-400);
-  --awds-scombi-opt-ls:       var(--awds-control-letter-spacing-400);
-  --awds-scombi-opt-text-gap: var(--awds-space-3-5);   /* #cell rectangle/300/text-gap */
-  --awds-scombi-opt-icon:     var(--awds-space-5);   /* #cell rectangle/300/icon */
-  --awds-scombi-opt-desc-fs:  var(--awds-control-font-size-300);   /* #cell rectangle/300/description */
-  --awds-scombi-opt-desc-lh:  var(--awds-control-line-height-300);
-  --awds-scombi-opt-desc-ls:  var(--awds-control-letter-spacing-300);
 
   box-sizing: border-box;
   position: relative;
@@ -224,6 +212,26 @@
               --awds-scombi-chevron var(--awds-motion-duration-state) var(--awds-motion-ease-state),
               --awds-scombi-icon-color var(--awds-motion-duration-state) var(--awds-motion-ease-state),
               box-shadow var(--awds-motion-duration-state) var(--awds-motion-ease-state);
+}
+
+/* Панель и пункты — переменные на самом <select>, а не на обёртке (с 1.4.0).
+   ::picker(select) наследует их от селекта. Объявленное на .scombi скругление вычислялось бы
+   в режиме поля: поле в rounded-rounded давало панели и пунктам «таблетку». Класс режима на
+   <select> (rounded-smooth) переключает только панель с пунктами — так в макете / dropdown
+   остаётся в обычном режиме при поле в rounded-rounded. */
+.scombi__field {
+  --awds-scombi-picker-rounded: var(--awds-rounded-border-radius-400);   /* #cell dropdown/400/border-radius */
+  --awds-scombi-picker-padding: var(--awds-space-1);   /* #cell dropdown/400/padding */
+  --awds-scombi-opt-padding:  var(--awds-space-2);   /* #cell rectangle/300/padding */
+  --awds-scombi-opt-rounded:  var(--awds-rounded-border-radius-300);   /* #cell rectangle/300/rounded */
+  --awds-scombi-opt-fs:       var(--awds-control-font-size-400);   /* #cell rectangle/300/typography */
+  --awds-scombi-opt-lh:       var(--awds-control-line-height-400);
+  --awds-scombi-opt-ls:       var(--awds-control-letter-spacing-400);
+  --awds-scombi-opt-text-gap: var(--awds-space-3-5);   /* #cell rectangle/300/text-gap */
+  --awds-scombi-opt-icon:     var(--awds-space-5);   /* #cell rectangle/300/icon */
+  --awds-scombi-opt-desc-fs:  var(--awds-control-font-size-300);   /* #cell rectangle/300/description */
+  --awds-scombi-opt-desc-lh:  var(--awds-control-line-height-300);
+  --awds-scombi-opt-desc-ls:  var(--awds-control-letter-spacing-300);
 }
 
 
@@ -474,6 +482,9 @@
   --awds-scombi-label-fs:     var(--awds-control-font-size-100);
   --awds-scombi-label-lh:     var(--awds-control-line-height-100);
   --awds-scombi-label-ls:     var(--awds-control-letter-spacing-100);
+}
+
+.scombi--300 .scombi__field {
   --awds-scombi-picker-rounded: var(--awds-rounded-border-radius-300);   /* #cell dropdown/300/border-radius */
   --awds-scombi-picker-padding: var(--awds-space-1);   /* #cell dropdown/300/padding */
   --awds-scombi-opt-padding:  var(--awds-space-2);   /* #cell rectangle/200/padding */
@@ -502,6 +513,9 @@
   --awds-scombi-label-fs:     var(--awds-control-font-size-100);
   --awds-scombi-label-lh:     var(--awds-control-line-height-100);
   --awds-scombi-label-ls:     var(--awds-control-letter-spacing-100);
+}
+
+.scombi--400 .scombi__field {
   --awds-scombi-picker-rounded: var(--awds-rounded-border-radius-400);   /* #cell dropdown/400/border-radius */
   --awds-scombi-picker-padding: var(--awds-space-1);   /* #cell dropdown/400/padding */
   --awds-scombi-opt-padding:  var(--awds-space-2);   /* #cell rectangle/300/padding */
@@ -530,6 +544,9 @@
   --awds-scombi-label-fs:     var(--awds-control-font-size-200);
   --awds-scombi-label-lh:     var(--awds-control-line-height-200);
   --awds-scombi-label-ls:     var(--awds-control-letter-spacing-200);
+}
+
+.scombi--500 .scombi__field {
   --awds-scombi-picker-rounded: var(--awds-rounded-border-radius-500);   /* #cell dropdown/500/border-radius */
   --awds-scombi-picker-padding: var(--awds-space-1);   /* #cell dropdown/500/padding */
   --awds-scombi-opt-padding:  var(--awds-space-2-5);   /* #cell rectangle/400/padding */
@@ -558,6 +575,9 @@
   --awds-scombi-label-fs:     var(--awds-control-font-size-200);
   --awds-scombi-label-lh:     var(--awds-control-line-height-200);
   --awds-scombi-label-ls:     var(--awds-control-letter-spacing-200);
+}
+
+.scombi--600 .scombi__field {
   --awds-scombi-picker-rounded: var(--awds-rounded-border-radius-600);   /* #cell dropdown/600/border-radius */
   --awds-scombi-picker-padding: var(--awds-space-1);   /* #cell dropdown/600/padding */
   --awds-scombi-opt-padding:  var(--awds-space-3);   /* #cell rectangle/500/padding */
@@ -586,10 +606,11 @@
   --awds-scombi-label-fs:     var(--awds-control-font-size-300);
   --awds-scombi-label-lh:     var(--awds-control-line-height-300);
   --awds-scombi-label-ls:     var(--awds-control-letter-spacing-300);
-  /* Панель списка: в макете dropdown на 700/800 нет, берётся ступень 600, как у select
-     (решение 30.11.2026). */
-  --awds-scombi-picker-rounded: var(--awds-rounded-border-radius-600);   /* #cell dropdown/600/border-radius */
-  --awds-scombi-picker-padding: var(--awds-space-1);   /* #cell dropdown/600/padding */
+}
+
+.scombi--700 .scombi__field {
+  --awds-scombi-picker-rounded: var(--awds-rounded-border-radius-700);   /* #cell dropdown/700/border-radius */
+  --awds-scombi-picker-padding: var(--awds-space-1);   /* #cell dropdown/700/padding */
   --awds-scombi-opt-padding:  var(--awds-space-4);   /* #cell rectangle/600/padding */
   --awds-scombi-opt-rounded:  var(--awds-rounded-border-radius-600);   /* #cell rectangle/600/rounded */
   --awds-scombi-opt-fs:       var(--awds-control-font-size-600);   /* #cell rectangle/600/typography */
@@ -616,20 +637,21 @@
   --awds-scombi-label-fs:     var(--awds-control-font-size-300);
   --awds-scombi-label-lh:     var(--awds-control-line-height-300);
   --awds-scombi-label-ls:     var(--awds-control-letter-spacing-300);
-  /* Панель списка: в макете dropdown на 700/800 нет, берётся ступень 600, как у select
-     (решение 30.11.2026). */
-  --awds-scombi-picker-rounded: var(--awds-rounded-border-radius-600);   /* #cell dropdown/600/border-radius */
-  --awds-scombi-picker-padding: var(--awds-space-1);   /* #cell dropdown/600/padding */
-  --awds-scombi-opt-padding:  var(--awds-space-4);   /* #cell rectangle/600/padding */
-  --awds-scombi-opt-rounded:  var(--awds-rounded-border-radius-600);   /* #cell rectangle/600/rounded */
-  --awds-scombi-opt-fs:       var(--awds-control-font-size-600);   /* #cell rectangle/600/typography */
-  --awds-scombi-opt-lh:       var(--awds-control-line-height-600);
-  --awds-scombi-opt-ls:       var(--awds-control-letter-spacing-600);
-  --awds-scombi-opt-text-gap: var(--awds-space-4-5);   /* #cell rectangle/600/text-gap */
-  --awds-scombi-opt-icon:     var(--awds-space-5);   /* #cell rectangle/600/icon */
-  --awds-scombi-opt-desc-fs:  var(--awds-control-font-size-400);   /* #cell rectangle/600/description */
-  --awds-scombi-opt-desc-lh:  var(--awds-control-line-height-400);
-  --awds-scombi-opt-desc-ls:  var(--awds-control-letter-spacing-400);
+}
+
+.scombi--800 .scombi__field {
+  --awds-scombi-picker-rounded: var(--awds-rounded-border-radius-800);   /* #cell dropdown/800/border-radius */
+  --awds-scombi-picker-padding: var(--awds-space-1);   /* #cell dropdown/800/padding */
+  --awds-scombi-opt-padding:  var(--awds-space-4-5);   /* #cell rectangle/700/padding */
+  --awds-scombi-opt-rounded:  var(--awds-rounded-border-radius-700);   /* #cell rectangle/700/rounded */
+  --awds-scombi-opt-fs:       var(--awds-control-font-size-800);   /* #cell rectangle/700/typography */
+  --awds-scombi-opt-lh:       var(--awds-control-line-height-800);
+  --awds-scombi-opt-ls:       var(--awds-control-letter-spacing-800);
+  --awds-scombi-opt-text-gap: var(--awds-space-5);   /* #cell rectangle/700/text-gap */
+  --awds-scombi-opt-icon:     var(--awds-space-6);   /* #cell rectangle/700/icon */
+  --awds-scombi-opt-desc-fs:  var(--awds-control-font-size-600);   /* #cell rectangle/700/description */
+  --awds-scombi-opt-desc-lh:  var(--awds-control-line-height-600);
+  --awds-scombi-opt-desc-ls:  var(--awds-control-letter-spacing-600);
 }
 
 

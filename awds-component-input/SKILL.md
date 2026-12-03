@@ -59,6 +59,59 @@ description: Input ArrowDS (.input).
 4. **Фокус тёмный, как у кнопок.** Кольцо — `var(--awds-focus-color)` = `surface-on-highest`, 2px с зазором 1px; рамка в фокусе у default, light, success, error, autofill, clean — тоже `surface-on-highest`, 1px. До 03.12.2026 кольцо было брендовым `primary-core` при 50%, рамка — `focus-dim`: на теме 4Partners брендовый цвет жёлтый, и на белом фокус почти не читался.
 5. **Фокус гасит hover через `:not(:focus-within)`, а не порядком правил.** `:has()` в hover-селекторе поднимает специфичность выше, чем у `:focus-within`, — без `:not()` наведение на сфокусированное поле подменяло бы тёмную рамку фокуса серой.
 
+## Выбор в префиксе: код страны, валюта, единица (с 1.4.0)
+
+Короткий выбор, который живёт в префиксе поля: код страны у телефона, валюта у суммы. В макете это две готовые части: префикс `/ prefix-input / button` — ghost-кнопка во всю высоту поля с флагом в слоте `ic-color` и шевроном в `ic-b`, — и панель `/ dropdown` со строками `list-item` на ступень ниже поля. Образец открытого состояния — «🖥️ arrow ↪ 4partners», фрейм `lead-form · phone · open`.
+
+```html
+<span class="input input-contrast input--800">
+  <span class="input__prefix">
+    <button type="button" class="input__picker" popovertarget="phone-country"
+            aria-haspopup="listbox" aria-expanded="false"
+            data-label="Код страны" aria-label="Код страны: Россия +7">
+      <img src="flag-ru.svg" alt="">
+      <svg class="input__picker-chevron" viewBox="0 0 20 20" aria-hidden="true">…</svg>
+    </button>
+  </span>
+  <input class="input__field" type="tel" placeholder="+7 (000) 000-00-00" data-mask="+7 (000) 000-00-00" aria-label="Телефон">
+  <input type="hidden" name="phone_country" value="RU">
+  <div class="input__menu" id="phone-country" popover>
+    <div class="input__options" role="listbox" aria-label="Код страны">
+      <button type="button" role="option" class="list-item list-item-accent-selected list-item--700"
+              aria-selected="true" tabindex="-1" data-value="RU" data-mask="+7 (000) 000-00-00">
+        <span class="list-item__prefix" aria-hidden="true"><img src="flag-ru.svg" alt=""></span>
+        <span class="list-item__content"><span class="list-item__title">Россия</span></span>
+        <span class="list-item__suffix" aria-hidden="true"><span class="list-item__suffix-text">+7</span></span>
+      </button>
+      <!-- остальные строки — list-item-transparent, aria-selected="false" -->
+    </div>
+  </div>
+</span>
+```
+
+- **Почему кнопка и popover, а не нативный `<select>`.** Панель как в макете нативный список рисует только в Chromium (`appearance: base-select`), в Safari и Firefox открывается системный. Выбор владельца 03.12.2026 — панель по макету во всех браузерах.
+- **Нажимается весь префикс (с 1.6.0).** Кнопка `.input__picker` — часть `/ prefix-input / button`: отступ ступени со всех сторон и высота поля, у `input--800` это 88×64. Отступы слота переходят в кнопку, у самого слота их нет. Цвет шеврона — ghost-кнопки (`surface-on-high`, под курсором и в фокусе `surface-on-highest`), кольцо фокуса внутрь кнопки со скруглением ступени поля. До 1.6.0 нажимались только флаг и шеврон, 48×24.
+- **Что делает браузер.** `popover` (Baseline 2024) + `popovertarget`: открытие по кнопке, закрытие по Esc и щелчку мимо, возврат фокуса на кнопку — без скрипта.
+- **Что делает `input-picker.js`.** Ставит панель под поле (над ним, если снизу нет места) через три переменные на панели: `--input-menu-top`, `--input-menu-left`, `--input-menu-width`. Ведёт `aria-expanded` и разворот шеврона, двигает фокус по строкам стрелками, Home и End. При выборе меняет `aria-selected` и тон строки, флаг и `aria-label` кнопки, плейсхолдер поля (`data-mask`; у поля с постоянной маской — её шаблон) и скрытое значение (`data-value`). Шлёт `input-picker-change` на кнопке. Подключить один раз; новую разметку — `awdsInputPickerInit(root)`.
+- **Панель — потомок `.input`.** Ступень она берёт у поля селектором `.input--{N} .input__menu`, переменные объявлены на самой панели — поэтому на неё действует свой режим скругления: поля и скругление — `dropdown/{N}`, фон `surface-bright`, тень `elevation-3`, ширина ровно по полю. Высота не ограничена, как у `select`: потолок 320 в макете — голое число без ячейки.
+- **Режим скругления панель наследует от поля.** Поле в `rounded-rounded` дало бы панели и строкам скругление «таблеткой» (52). В макете режим ставится точечно, на экземпляр поля, а `/ dropdown` остаётся в обычном режиме, поэтому на панель — `rounded-smooth` (`<div class="input__menu rounded-smooth" …>`).
+- **Строки — `list-item` на ступень ниже поля**, как пункты `select`: у `input--800` — `list-item--700`. Выбранная — `list-item-accent-selected`, остальные — `list-item-transparent`. Код справа — `list-item__suffix-text` (list-item с 2.7.0). Без обёрток `<li>`: строки — кнопки прямо в `role="listbox"`.
+- **Маска номера — постоянная, `input-mask.js`** (раздел ниже). При выборе страны поле получает её шаблон из `data-mask` строки, введённые цифры перекладываются в него. Проверку номера на сервере подключает разработка.
+
+## Постоянная маска ввода (с 1.5.0)
+
+Шаблон в атрибуте `data-mask` поля, «0» — место цифры: `data-mask="+7 (000) 000-00-00"`. Маска не пропадает при вводе, в отличие от плейсхолдера:
+
+- в фокусе в поле сразу стоит начало шаблона до первой цифры («+7 (»), стереть его нельзя;
+- цифры встают на места нулей, скобки, пробелы и дефисы подставляются сами;
+- незаполненный остаток виден цветом плейсхолдера, слой `.input__mask`. Пустое поле без фокуса показывает весь шаблон;
+- Backspace на знаке шаблона стирает предыдущую цифру;
+- вставка «+7 905…», «8 905…» и «905…» раскладывается одинаково.
+
+Слой `.input__mask` создаёт `input-mask.js`, разметку писать не нужно. Введённая часть в слое прозрачная и набрана тем же шрифтом, поэтому остаток встаёт ровно за последней цифрой даже при пропорциональных цифрах. Поле в обёртку не прячется: правила тонов ищут `.input__field` прямым потомком `.input`. Поэтому левый край и ширину поля скрипт кладёт в `--input-mask-left` и `--input-mask-width`. Атрибут `placeholder` скрипт снимает, а текст из него переносит в `aria-label`, если подписи нет. Без скрипта остаётся обычный плейсхолдер.
+
+Сменить шаблон — новый `data-mask` и `awdsInputMaskRefresh(field)`. Так делает `input-picker.js` при выборе страны. Новая разметка — `awdsInputMaskInit(root)`.
+
 ## Доступность
 
 - Поле остаётся нативным: клавиатура, автозаполнение, типы (`email`, `tel`, `search`), отправка формы работают сами.

@@ -189,12 +189,15 @@
    и content=radio.
 
    Ступень контрола равна слоту иконки, а не ступени строки: на 600…300 слот 20px —
-   square/300, на 200…50 — 16px, square/200. Паддинг слота остаётся rectangle/{N}/padding,
+   square/300, на 200…50 — 16px, square/200. На 700 и 800 слот иконки 24px, а контрол
+   остаётся square/300 (20px): так в макете (prefix-list, content=checkbox|radio, 30.11.2026). Паддинг слота остаётся rectangle/{N}/padding,
    поэтому строка с контролом по высоте и отступу текста совпадает со строкой с иконкой.
    Ступень едет мостом, как у .lbl: .list-item--{N} .checkbox весит (0,3,0) против
    (0,1,0) у .checkbox--{N}, и класс размера на контроле внутри строки не нужен. */
 
 .list-item .list-item__prefix > .checkbox,
+.list-item--800 .list-item__prefix > .checkbox,
+.list-item--700 .list-item__prefix > .checkbox,
 .list-item--600 .list-item__prefix > .checkbox,
 .list-item--500 .list-item__prefix > .checkbox,
 .list-item--400 .list-item__prefix > .checkbox,
@@ -213,6 +216,8 @@
 }
 
 .list-item .list-item__prefix > .radio,
+.list-item--800 .list-item__prefix > .radio,
+.list-item--700 .list-item__prefix > .radio,
 .list-item--600 .list-item__prefix > .radio,
 .list-item--500 .list-item__prefix > .radio,
 .list-item--400 .list-item__prefix > .radio,
@@ -313,7 +318,7 @@
 /* === Превью в слоте ===
    Картинка на подложке в __prefix: логотип бренда, фото товара, картинка рубрики. В макете
    это часть prefix-list, значения content=img (малое превью, ячейка rectangle/{N}/img) и
-   content=preview (крупное, rectangle/{N}/preview) на всех семи ступенях.
+   content=preview (крупное, rectangle/{N}/preview) на всех девяти ступенях.
 
    Ячейка слота прижата к верху и к левому краю строки: сверху, снизу и слева отступ
    img-padding, справа — обычный padding строки (он же даёт зазор до текста). Подложка —
@@ -403,6 +408,21 @@
   padding-right: 0;
 }
 
+/* Текст в суффиксе — часть suffix-list, content=text в макете: код страны, единица,
+   короткое значение справа. Кегль строки (rectangle/{N}/typography), по горизонтали
+   отступ text-gap, по вертикали padding слота; цвет — от слота, ячейка icon варианта
+   (у transparent она та же роль, что form-control/ghost/placeholder в макете). */
+.list-item__suffix:has(> .list-item__suffix-text) {
+  padding-inline: var(--awds-list-item-text-gap);
+}
+
+.list-item__suffix-text {
+  font-size: var(--awds-list-item-fs);
+  line-height: var(--awds-list-item-lh);
+  letter-spacing: var(--awds-list-item-ls);
+  white-space: nowrap;
+}
+
 .list-item__title {
   font-size: var(--awds-list-item-fs);
   line-height: var(--awds-list-item-lh);
@@ -425,6 +445,38 @@
 
 /* === Sizes ===
    Семантические shape-токены из map.size.rectangle.{N}. */
+
+.list-item--800 {
+  --awds-list-item-padding:  var(--awds-space-5);   /* #cell rectangle/800/padding */
+  --awds-list-item-icon:     var(--awds-space-6);   /* #cell rectangle/800/icon */
+  --awds-list-item-img:      var(--awds-space-14);   /* #cell rectangle/800/img */
+  --awds-list-item-img-pad:  var(--awds-space-1);   /* #cell rectangle/800/img-padding */
+  --awds-list-item-preview:  var(--awds-space-20);   /* #cell rectangle/800/preview */
+  --awds-list-item-rounded:  var(--awds-rounded-border-radius-800);   /* #cell rectangle/800/rounded */
+  --awds-list-item-text-gap: var(--awds-space-5-5);   /* #cell rectangle/800/text-gap */
+  --awds-list-item-fs:       var(--awds-control-font-size-800);   /* #cell rectangle/800/typography */
+  --awds-list-item-lh:       var(--awds-control-line-height-800);
+  --awds-list-item-ls:       var(--awds-control-letter-spacing-800);
+  --awds-list-item-desc-fs:  var(--awds-control-font-size-600);   /* #cell rectangle/800/description */
+  --awds-list-item-desc-lh:  var(--awds-control-line-height-600);
+  --awds-list-item-desc-ls:  var(--awds-control-letter-spacing-600);
+}
+
+.list-item--700 {
+  --awds-list-item-padding:  var(--awds-space-4-5);   /* #cell rectangle/700/padding */
+  --awds-list-item-icon:     var(--awds-space-6);   /* #cell rectangle/700/icon */
+  --awds-list-item-img:      var(--awds-space-13);   /* #cell rectangle/700/img */
+  --awds-list-item-img-pad:  var(--awds-space-1);   /* #cell rectangle/700/img-padding */
+  --awds-list-item-preview:  var(--awds-space-20);   /* #cell rectangle/700/preview */
+  --awds-list-item-rounded:  var(--awds-rounded-border-radius-700);   /* #cell rectangle/700/rounded */
+  --awds-list-item-text-gap: var(--awds-space-5);   /* #cell rectangle/700/text-gap */
+  --awds-list-item-fs:       var(--awds-control-font-size-800);   /* #cell rectangle/700/typography */
+  --awds-list-item-lh:       var(--awds-control-line-height-800);
+  --awds-list-item-ls:       var(--awds-control-letter-spacing-800);
+  --awds-list-item-desc-fs:  var(--awds-control-font-size-600);   /* #cell rectangle/700/description */
+  --awds-list-item-desc-lh:  var(--awds-control-line-height-600);
+  --awds-list-item-desc-ls:  var(--awds-control-letter-spacing-600);
+}
 
 .list-item--600 {
   --awds-list-item-padding:  var(--awds-space-4);   /* #cell rectangle/600/padding */

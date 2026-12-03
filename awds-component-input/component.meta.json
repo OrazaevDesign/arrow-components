@@ -1,10 +1,10 @@
 {
   "component": "input",
-  "version": "1.3.2",
-  "contract_hash": "sha256:64a8d567504340b664e099f33b45fc5e25f1a80f4441d54fff52984ee4497ac8",
-  "artifact_hash": "sha256:7d8f6e6a7f1ae7caec64b31d53aba2f6e3f8cb9ad1831e83c9becac0610b48f8",
-  "visual_change": true,
-  "released_at": "2026-12-03T12:12:04.035Z",
+  "version": "1.6.1",
+  "contract_hash": "sha256:822e33335bb063ca23028c26f9bc0c3462ef4815e5c22a84d2d3fa4b156ace2f",
+  "artifact_hash": "sha256:b9023aef9ea625e33e85ef40d3fcb28dde330ce045ed20be76adba4572866acd",
+  "visual_change": false,
+  "released_at": "2026-12-03T16:05:33.763Z",
   "own_values": [],
   "figma": {
     "file_key": "470rar5EfRm4n14vHMXbpc",
@@ -231,6 +231,7 @@
     "--awds-rounded-border-radius-600",
     "--awds-rounded-border-radius-700",
     "--awds-rounded-border-radius-800",
+    "--awds-shadow-elevation-3",
     "--awds-space-0-5",
     "--awds-space-1",
     "--awds-space-2",
@@ -265,6 +266,7 @@
     "--success-container-on-highest",
     "--success-container-on-low",
     "--surface-bright",
+    "--surface-on-high",
     "--surface-on-highest",
     "--surface-surface",
     "--tertiary-container-core",
@@ -429,7 +431,8 @@
   ],
   "figma_repair_note": "Заход 16.09.2026, секция ↪ input 5:14. Оси и свойства правок не потребовали. Правки макета: скрыто кольцо фокуса в двух ячейках default/disabled; плейсхолдер тона default привязан к ячейке своего состояния (35 ячеек); иконки слотов перепривязаны по тону и состоянию (490 узлов); толщина рамки привязана к space/px (245 ячеек); переписаны застрявшие переопределения старых библиотек на текстовых диапазонах десяти ячеек size=50 наборов ghost и light (50 привязок). Осталось 24 привязки к старым библиотекам: 14 Sys (подписи документации) и 10 Control/paragraph-spacing/200 (свойства нет в новой библиотеке).",
   "uses": {
-    "awds-component-focus-selection": "2.0.3"
+    "awds-component-focus-selection": "2.0.3",
+    "awds-component-list-item": "2.7.0"
   },
   "contract": {
     "classes": [
@@ -454,12 +457,22 @@
       "input-secondary",
       "input-success",
       "input__field",
+      "input__mask",
+      "input__mask-typed",
+      "input__menu",
+      "input__options",
+      "input__picker",
+      "input__picker-chevron",
       "input__prefix",
-      "input__suffix"
+      "input__suffix",
+      "list-item"
     ],
-    "attributes": [],
+    "attributes": [
+      "aria-expanded"
+    ],
     "elements": [
       "button",
+      "img",
       "svg"
     ],
     "public_vars": [],

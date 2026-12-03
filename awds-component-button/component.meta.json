@@ -1,10 +1,10 @@
 {
   "component": "button",
-  "version": "2.3.1",
-  "contract_hash": "sha256:43751a12f25ddda67e0dddb3ff54e01f7fd9c7b3e792148f472a6ba75f3cf2d2",
-  "artifact_hash": "sha256:35cb76f3f34e1771573571951e7efd15adfcfe1db27f9911494e6fa044fec05d",
+  "version": "3.3.0",
+  "contract_hash": "sha256:8d66ac99c0b32e7ecbd78cb866720cfd716cb1ecba0a74086c8ac22c058852ca",
+  "artifact_hash": "sha256:fb503e5b671140f21ec3fe4d9e05a213fd85407e5355e237a5901c68d87128f8",
   "visual_change": false,
-  "released_at": "2026-10-27T12:02:42.184Z",
+  "released_at": "2026-12-03T16:47:18.945Z",
   "own_values": [],
   "figma": {
     "file_key": "470rar5EfRm4n14vHMXbpc",
@@ -28,15 +28,25 @@
       "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=8-5817",
       "figma_label": "button / addition"
     },
+    "accent": {
+      "node_id": "1513:21598",
+      "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=1513-21598",
+      "figma_label": "button / accent"
+    },
+    "outline": {
+      "node_id": "1523:23380",
+      "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=1523-23380",
+      "figma_label": "button / outline"
+    },
     "contrast": {
       "node_id": "8:6336",
       "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=8-6336",
       "figma_label": "button / contrast"
     },
-    "tertiary": {
+    "soft": {
       "node_id": "8:6855",
       "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=8-6855",
-      "figma_label": "button / tertiary"
+      "figma_label": "button / soft"
     },
     "ghost": {
       "node_id": "8:7374",
@@ -62,7 +72,9 @@
     300,
     400,
     500,
-    600
+    600,
+    700,
+    800
   ],
   "states": [
     "rest",
@@ -89,6 +101,8 @@
       "disabled"
     ],
     "matrix_sizes": [
+      800,
+      700,
       600,
       500,
       400,
@@ -105,11 +119,31 @@
           "primary",
           "secondary",
           "addition",
+          "accent",
+          "outline",
           "contrast",
-          "tertiary",
+          "soft",
           "ghost",
           "clean",
           "pills"
+        ]
+      },
+      {
+        "id": "hovermod",
+        "label": "Под курсором",
+        "options": [
+          "",
+          "hover-primary",
+          "hover-addition",
+          "hover-accent"
+        ]
+      },
+      {
+        "id": "fontmod",
+        "label": "Шрифт подписи",
+        "options": [
+          "",
+          "font-heading"
         ]
       },
       {
@@ -147,10 +181,12 @@
     ]
   },
   "ds_token_dependencies": [
+    "--accent-chroma",
     "--accent-container-core",
     "--accent-container-dim",
     "--accent-core",
     "--accent-dim",
+    "--accent-on",
     "--addition-chroma",
     "--addition-core",
     "--addition-dim",
@@ -159,14 +195,18 @@
     "--awds-control-font-size-300",
     "--awds-control-font-size-400",
     "--awds-control-font-size-600",
+    "--awds-control-font-size-800",
     "--awds-control-letter-spacing-200",
     "--awds-control-letter-spacing-300",
     "--awds-control-letter-spacing-400",
     "--awds-control-letter-spacing-600",
+    "--awds-control-letter-spacing-800",
     "--awds-control-line-height-200",
     "--awds-control-line-height-300",
     "--awds-control-line-height-400",
     "--awds-control-line-height-600",
+    "--awds-control-line-height-800",
+    "--awds-font-family-heading",
     "--awds-font-family-system",
     "--awds-font-weight-semibold",
     "--awds-motion-duration-state",
@@ -182,6 +222,8 @@
     "--awds-rounded-border-radius-50",
     "--awds-rounded-border-radius-500",
     "--awds-rounded-border-radius-600",
+    "--awds-rounded-border-radius-700",
+    "--awds-rounded-border-radius-800",
     "--awds-rounded-border-radius-full",
     "--awds-space-0-5",
     "--awds-space-1",
@@ -190,10 +232,15 @@
     "--awds-space-2-5",
     "--awds-space-3",
     "--awds-space-4",
+    "--awds-space-4-5",
     "--awds-space-5",
+    "--awds-space-6",
     "--awds-space-px",
     "--extended-transparent",
     "--primary-chroma",
+    "--primary-container-core",
+    "--primary-container-dim",
+    "--primary-container-on-high",
     "--primary-core",
     "--primary-dim",
     "--primary-on",
@@ -204,10 +251,7 @@
     "--surface-bright",
     "--surface-on-high",
     "--surface-on-highest",
-    "--surface-surface",
-    "--tertiary-core",
-    "--tertiary-dim",
-    "--tertiary-on"
+    "--surface-surface"
   ],
   "color_scheme": "rgb-triplet",
   "color_scheme_note": "Роли — RGB-триплеты в переменных без префикса --color- (--primary-core: 246 202 70), под .theme-default.theme-light. В CSS — rgb(var(--primary-core)). surface-transparent → литерал transparent.",
@@ -236,7 +280,7 @@
       "secondary": "https://raw.githubusercontent.com/OrazaevDesign/arrow-components/main/awds-component-button/references/button-secondary.md",
       "addition": "https://raw.githubusercontent.com/OrazaevDesign/arrow-components/main/awds-component-button/references/button-addition.md",
       "contrast": "https://raw.githubusercontent.com/OrazaevDesign/arrow-components/main/awds-component-button/references/button-contrast.md",
-      "tertiary": "https://raw.githubusercontent.com/OrazaevDesign/arrow-components/main/awds-component-button/references/button-tertiary.md",
+      "soft": "https://raw.githubusercontent.com/OrazaevDesign/arrow-components/main/awds-component-button/references/button-soft.md",
       "ghost": "https://raw.githubusercontent.com/OrazaevDesign/arrow-components/main/awds-component-button/references/button-ghost.md",
       "clean": "https://raw.githubusercontent.com/OrazaevDesign/arrow-components/main/awds-component-button/references/button-clean.md",
       "pills": "https://raw.githubusercontent.com/OrazaevDesign/arrow-components/main/awds-component-button/references/button-pills.md"
@@ -266,7 +310,7 @@
         "node_id": "8:6336",
         "url": "https://raw.githubusercontent.com/OrazaevDesign/arrow-components/main/awds-component-button/SKILL.md"
       },
-      "tertiary": {
+      "soft": {
         "status": "linked",
         "method": "component_description",
         "node_id": "8:6855",
@@ -427,6 +471,18 @@
       "asana_gid": "1219253451129323",
       "answer": "Ошибка токена, не кода: в студии rounded-коллекция outline/50…900 в режиме rounded была 26 (= border-radius), а по описанию токена кольцо на 1px больше радиуса (в smooth так и есть: 600 → 10/11). Кольцо pills 600 высотой 54 с радиусом 26 выходило сплюснутым (внешний 28 вместо 29). 07.10.2026 значения rounded-мода исправлены на 27 в студии (тема 21, форки унаследовали) и в «📜 tokens ↪ studio». В коде outline токен не читает — браузер сам ведёт кольцо по border-radius, сайт не менялся. Сверка сойдётся после публикации библиотеки и приёма обновления в файле компонентов.",
       "answered_at": "2026-10-07"
+    },
+    {
+      "id": "rounded-mode-700-800-not-pill",
+      "text": "Мод скругления rounded даёт border-radius/700 и /800 = 26px, а кнопки 700 и 800 высотой 60 и 64: при радиусе 26 это уже не пилюля (нужно 30 и 32). На сайтах с модом rounded кнопки 50–600 выглядят пилюлями, 700/800 — скруглёнными прямоугольниками; в макете pills 700/800 тоже 26, а код pills берёт full и рисует пилюлю. Поднять rounded-значения 700/800, перевести ячейки rectangle/700|800/rounded на другой шаг или оставить так?",
+      "level": "token",
+      "target": "Rounded",
+      "severity": "minor",
+      "status": "answered",
+      "asana_gid": null,
+      "raised_at": "2026-11-27",
+      "answer": "Поднять rounded-мод для всех: border-radius/700 и /800 = 30 и 32px, outline/700 и /800 = 31 и 33px (студия тема 2 и «📜 tokens ↪ studio»). Цена: на сайтах с модом rounded модалка, content-area и блоки-слайдеры на этих ступенях скругляются сильнее (было 26px). Отдельные шаги для контролов отвергнуты — четыре новые публичные переменные ради одного компонента.",
+      "answered_at": "2026-11-27"
     }
   ],
   "uses": {
@@ -443,19 +499,28 @@
       "btn--50",
       "btn--500",
       "btn--600",
+      "btn--700",
+      "btn--800",
+      "btn--font-heading",
+      "btn--hover-accent",
+      "btn--hover-addition",
+      "btn--hover-contrast",
+      "btn--hover-primary",
       "btn--icon-only",
       "btn--loading",
       "btn--pill",
       "btn--prefix-gapless",
       "btn--suffix-gapless",
+      "btn-accent",
       "btn-addition",
       "btn-clean",
       "btn-contrast",
       "btn-ghost",
+      "btn-outline",
       "btn-pills",
       "btn-primary",
       "btn-secondary",
-      "btn-tertiary",
+      "btn-soft",
       "btn__content",
       "btn__progress"
     ],
@@ -467,14 +532,16 @@
     ],
     "public_vars": [],
     "variants": [
+      "accent",
       "addition",
       "clean",
       "contrast",
       "ghost",
+      "outline",
       "pills",
       "primary",
       "secondary",
-      "tertiary"
+      "soft"
     ],
     "sizes": [
       "100",
@@ -483,7 +550,9 @@
       "400",
       "50",
       "500",
-      "600"
+      "600",
+      "700",
+      "800"
     ],
     "states": [
       "active",

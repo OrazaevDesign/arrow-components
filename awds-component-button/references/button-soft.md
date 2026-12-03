@@ -1,12 +1,12 @@
-# Button / Tertiary
+# Button / Soft
 
 **Figma:** [470rar5EfRm4n14vHMXbpc → node 8:6855](https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=8-6855)
 
-Третичное действие — мягкая «container»-поверхность ниже веса Secondary. Подходит для вспомогательной навигации, второстепенных действий в плотных блоках.
+Приглушённая кнопка в цвете бренда: заливка — светлый контейнер primary, текст — тёмный тон того же цвета. Для второстепенного действия, которое должно читаться как фирменное, но не спорить с Primary: «Подробнее», «Все отзывы», вспомогательная навигация в плотных блоках. До 3.0.0 вариант назывался Tertiary и красился ролью tertiary.
 
-Всё на токенах. Цвета → роли `rgb(var(--tertiary-*))` inline в селекторах (RGB-триплеты сайта); размеры → семантические shape-токены `var(--awds-rectangle-{N}-*)` (маппинг из `component-token-map.json`, определены в css-global); фокус → `rgb(var(--surface-on-highest))`; disabled → `var(--awds-state-opacity-control-disabled)`. Реальную палитру задаёт сайт через `css-variables.css`; базовые шкалы и шрифт зашиты на сайте (зеркало — `arrow-design-system/references/css-global.css`).
+Всё на токенах. Цвета → роли `rgb(var(--primary-container-*))` inline в селекторах (RGB-триплеты сайта); размеры → семантические shape-токены `var(--awds-rectangle-{N}-*)` (маппинг из `component-token-map.json`, определены в css-global); фокус → `rgb(var(--surface-on-highest))`; disabled → `var(--awds-state-opacity-control-disabled)`. Реальную палитру задаёт сайт через `css-variables.css`; базовые шкалы и шрифт зашиты на сайте (зеркало — `arrow-design-system/references/css-global.css`).
 
-Геометрия, base-механика, loading, icon-only — общие с Primary; `button-tertiary.css` самодостаточен (содержит base + sizes), отличается только блоком цветовых ролей варианта.
+Геометрия, base-механика, loading, icon-only — общие с Primary; `button-soft.css` самодостаточен (содержит base + sizes), отличается только блоком цветовых ролей варианта.
 
 ---
 
@@ -14,14 +14,14 @@
 
 ### Только текст
 ```html
-<button class="btn btn-tertiary btn--400" type="button">
+<button class="btn btn-soft btn--400" type="button">
   Текст кнопки
 </button>
 ```
 
 ### Иконка слева
 ```html
-<button class="btn btn-tertiary btn--400" type="button">
+<button class="btn btn-soft btn--400" type="button">
   <svg width="20" height="20" aria-hidden="true"><!-- icon --></svg>
   Текст кнопки
 </button>
@@ -29,7 +29,7 @@
 
 ### Иконка справа
 ```html
-<button class="btn btn-tertiary btn--400" type="button">
+<button class="btn btn-soft btn--400" type="button">
   Текст кнопки
   <svg width="20" height="20" aria-hidden="true"><!-- icon --></svg>
 </button>
@@ -37,7 +37,7 @@
 
 ### Только иконка (квадратная)
 ```html
-<button class="btn btn-tertiary btn--400 btn--icon-only" type="button" aria-label="Действие">
+<button class="btn btn-soft btn--400 btn--icon-only" type="button" aria-label="Действие">
   <svg width="20" height="20" aria-hidden="true"><!-- icon --></svg>
 </button>
 ```
@@ -47,7 +47,7 @@
 Контент в `.btn__content` гасится `opacity: 0` (`--awds-opacity-0`), а не `visibility: hidden`: ширина кнопки и её доступное имя сохраняются, `visibility` выкинул бы подпись из дерева доступности. Погашенная подпись не ловит курсор и не выделяется (`pointer-events: none`, `user-select: none`). Поверх абсолютно центрируется кольцо `awds-component-progress`: классы компонента вешаются на тот же `<svg>`, что и слот `.btn__progress`. Кнопка сообщает ему только размер и цвет (`--awds-progress-size` = `--awds-btn-icon`, `--awds-progress-color` = `--awds-btn-color`) — своего спиннера у неё нет.
 
 ```html
-<button class="btn btn-tertiary btn--400 btn--loading" type="button" aria-busy="true" aria-disabled="true">
+<button class="btn btn-soft btn--400 btn--loading" type="button" aria-busy="true" aria-disabled="true">
   <span class="btn__content">Загрузка…</span>
   <svg class="btn__progress progress progress-circular progress--indeterminate"
        viewBox="0 0 24 24" aria-hidden="true">
@@ -69,7 +69,7 @@ btn.addEventListener("click", (e) => {
 
 ### Как ссылка
 ```html
-<a class="btn btn-tertiary btn--400" href="/action">
+<a class="btn btn-soft btn--400" href="/action">
   Текст кнопки
 </a>
 ```
@@ -78,17 +78,17 @@ btn.addEventListener("click", (e) => {
 
 ## CSS — модель токенов
 
-Полный код — `references/button-tertiary.css`. Три уровня: site colors / семантические shape size-токены → приватные аккумуляторы `--awds-btn-*` → CSS-свойства в `.btn`. Base и size-классы идентичны Primary; ниже — только блок варианта.
+Полный код — `references/button-soft.css`. Три уровня: site colors / семантические shape size-токены → приватные аккумуляторы `--awds-btn-*` → CSS-свойства в `.btn`. Base и size-классы идентичны Primary; ниже — только блок варианта.
 
-### Variant (`.btn-tertiary`)
+### Variant (`.btn-soft`)
 Заполняет цветовые аккумуляторы inline-ролями, по состоянию:
 
 ```css
-.btn.btn-tertiary           { background: var(--awds-btn-bg); } /* плоская заливка вместо градиента базы */
-.btn-tertiary               { --awds-btn-bg: rgb(var(--tertiary-core)); /* border/color */ }
-.btn-tertiary:hover         { --awds-btn-bg: rgb(var(--tertiary-dim));  --awds-btn-border: rgb(var(--tertiary-dim)); }
-.btn-tertiary:focus-visible { --awds-btn-bg: rgb(var(--tertiary-core)); }
-.btn-tertiary:active        { --awds-btn-bg: rgb(var(--tertiary-core)); }
+.btn.btn-soft           { background: var(--awds-btn-bg); } /* плоская заливка вместо градиента базы */
+.btn-soft               { --awds-btn-bg: rgb(var(--primary-container-core)); /* border/color */ }
+.btn-soft:hover         { --awds-btn-bg: rgb(var(--primary-container-dim));  --awds-btn-border: rgb(var(--primary-container-dim)); }
+.btn-soft:focus-visible { --awds-btn-bg: rgb(var(--primary-container-core)); }
+.btn-soft:active        { --awds-btn-bg: rgb(var(--primary-container-core)); }
 ```
 
 ---
@@ -113,20 +113,20 @@ btn.addEventListener("click", (e) => {
 
 | Состояние | `--awds-btn-bg` | `--awds-btn-border` | `--awds-btn-color` |
 |---|---|---|---|
-| Rest    | `--tertiary-core` | `--tertiary-core` | `--tertiary-on` |
-| Hover   | `--tertiary-dim`  | `--tertiary-dim`  | `--tertiary-on` |
-| Focus   | `--tertiary-core` | `--tertiary-core` | `--tertiary-on` |
-| Active  | `--tertiary-core` | `--tertiary-core` | `--tertiary-on` |
+| Rest    | `--primary-container-core` | `--primary-container-core` | `--primary-container-on-high` |
+| Hover   | `--primary-container-dim`  | `--primary-container-dim`  | `--primary-container-on-high` |
+| Focus   | `--primary-container-core` | `--primary-container-core` | `--primary-container-on-high` |
+| Active  | `--primary-container-core` | `--primary-container-core` | `--primary-container-on-high` |
 | Disabled| Rest + `opacity: var(--awds-state-opacity-control-disabled)` (= 40%) | | | |
 | Loading | Rest + контент `opacity: 0`, поверх кольцо `progress--indeterminate` в слоте `.btn__progress` | | | |
 
 Фокус-обводка: `outline: var(--awds-focus-width) solid var(--awds-focus-color); outline-offset: var(--awds-focus-offset)` — роль `surface-on-highest` (из `focus-selection/outline`), общая для всех интерактивных элементов сайта.
 
 Фон варианта — **плоская заливка**, без градиента (правка 25.09.2026, макет 8:6855): база `.btn` красит фон
-`linear-gradient(to right, chroma, bg)`, а `.btn.btn-tertiary` переопределяет его на `var(--awds-btn-bg)`.
+`linear-gradient(to right, chroma, bg)`, а `.btn.btn-soft` переопределяет его на `var(--awds-btn-bg)`.
 Два класса в селекторе, а не один: файлы вариантов самодостаточны и каждый несёт базу `.btn`, поэтому при
 склейке нескольких вариантов в блоке база соседнего файла идёт после и при равной специфичности вернула бы
-градиент. Ячейки `button/tertiary/chroma-*` остались в студии, но компонентом больше не читаются.
+градиент. Ячейки `button/soft/chroma-*` остались в студии, но компонентом больше не читаются.
 
 ---
 
@@ -150,4 +150,4 @@ btn.addEventListener("click", (e) => {
 
 ---
 
-> **Генерится `arrow-components-builder`.** `button-tertiary.css`, `preview.html`, `component.meta.json`, `snapshot/` — ACB-owned, руками не править (затрётся при «обнови awds-component-button»). Правки разметки/состояний — через Figma → refresh. Открой `references/preview.html` (`file://`) для визуального QA.
+> **Генерится `arrow-components-builder`.** `button-soft.css`, `preview.html`, `component.meta.json`, `snapshot/` — ACB-owned, руками не править (затрётся при «обнови awds-component-button»). Правки разметки/состояний — через Figma → refresh. Открой `references/preview.html` (`file://`) для визуального QA.

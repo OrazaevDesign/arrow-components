@@ -236,6 +236,44 @@
   opacity: 1;   /* Firefox по умолчанию приглушает placeholder — гасим, цвет уже из токена */
 }
 
+/* === Постоянная маска (с 1.5.0) ===
+   Шаблон вида «+7 (000) 000-00-00» в атрибуте data-mask поля. Он не пропадает при вводе:
+   цифры встают на места нулей, незаполненный остаток виден цветом плейсхолдера. Это слой
+   .input__mask поверх поля, его создаёт input-mask.js. Введённая часть в слое прозрачная
+   и набрана тем же шрифтом, что поле, поэтому остаток встаёт ровно за последней цифрой,
+   даже при пропорциональных цифрах. Поле в обёртку не прячем: правила тонов ищут его
+   прямым потомком .input. Поэтому левый край и ширину поля скрипт кладёт в
+   --input-mask-left и --input-mask-width на самом слое. */
+
+.input__mask {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--input-mask-left, 0);
+  inline-size: var(--input-mask-width, auto);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding-block: var(--awds-input-padding);
+  padding-inline: var(--awds-input-text-gap);
+  overflow: hidden;
+  white-space: pre;
+  pointer-events: none;
+  color: var(--awds-input-placeholder);
+  font-family: var(--awds-font-family-system);
+  font-size: var(--awds-input-fs);
+  line-height: var(--awds-input-lh);
+  letter-spacing: var(--awds-input-ls);
+  font-weight: var(--awds-font-weight-regular);
+}
+
+.input:has(> .input__prefix) .input__mask {
+  padding-left: var(--awds-input-padding);
+}
+
+.input__mask-typed {
+  color: transparent;
+}
+
 /* У type="search" Chromium/Safari рисуют СВОЮ кнопку очистки, и appearance: none на
    поле её НЕ убирает — гасить надо сам псевдоэлемент. Иначе рядом с крестиком из
    слота suffix появляется второй, чужого цвета и размера (в системе его нет).
@@ -314,6 +352,164 @@
   outline: var(--awds-focus-width) solid var(--awds-focus-color);
   outline-offset: var(--awds-focus-offset);
   border-radius: var(--awds-rounded-border-radius-50);
+}
+
+
+/* === Выбор в префиксе: кнопка и панель списка (с 1.4.0) ===
+   Код страны у телефона, валюта у суммы, единица у количества — короткий выбор, который
+   живёт в префиксе поля. В макете это две готовые части: префикс / prefix-input / button
+   с флагом в слоте ic-color и шевроном в ic-b, и панель / dropdown со строками list-item
+   на ступень ниже поля. Нативный <select> здесь не взят: его панель как в макете рисует
+   только Chromium (appearance: base-select), а выбор владельца 03.12.2026 — панель по
+   макету во всех браузерах. Поэтому кнопка + popover, поведение — input-picker.js.
+
+   Кнопка — .input__picker внутри .input__prefix: флаг (или иконка) и шеврон вплотную,
+   как боксы слотов в макете. UA-оформление гасит правило кнопки слота выше.
+
+   С 1.6.0 кнопка — часть / prefix-input / button: внутри ghost-кнопка во всю высоту
+   поля. Нажимается весь префикс, а не только флаг с шевроном: у ступени 800 это 88×64
+   вместо 48×24. Поэтому отступы слота переходят в кнопку — padding ступени со всех
+   сторон, как у . / center кнопки, — а у слота своих не остаётся. Цвет шеврона —
+   ghost-кнопки, а не иконки поля. */
+
+.input__prefix:has(> .input__picker) {
+  align-self: stretch;
+  padding: 0;
+}
+
+.input__prefix > .input__picker {
+  align-items: center;
+  align-self: stretch;
+  gap: 0;
+  padding: var(--awds-input-padding);
+  border-radius: var(--awds-input-rounded);
+  color: rgb(var(--surface-on-high));   /* #cell button/ghost/color-rest */
+  transition: color var(--awds-motion-duration-state) var(--awds-motion-ease-state);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .input__prefix > .input__picker:hover {
+    color: rgb(var(--surface-on-highest));   /* #cell button/ghost/color-hover */
+  }
+}
+
+.input__prefix > .input__picker:active {
+  color: rgb(var(--surface-on-highest));   /* #cell button/ghost/color-active */
+}
+
+/* Кольцо внутрь: снаружи кнопки во всю высоту лежит рамка поля. Скругление — ступени
+   поля, как у ghost-кнопки в макете, а не 50 у кнопки-иконки слота. */
+.input__prefix > .input__picker:focus-visible {
+  color: rgb(var(--surface-on-highest));   /* #cell button/ghost/color-focus */
+  outline-offset: var(--awds-focus-offset-inside);
+  border-radius: var(--awds-input-rounded);
+}
+
+.input__picker > img {
+  display: block;
+  width: var(--awds-input-icon);
+  height: var(--awds-input-icon);
+  flex-shrink: 0;
+}
+
+/* Шеврон разворачивается, пока список открыт: aria-expanded ставит скрипт. */
+.input__picker-chevron {
+  transition: rotate var(--awds-motion-duration-state) var(--awds-motion-ease-state);
+}
+
+.input__picker[aria-expanded="true"] .input__picker-chevron {
+  rotate: 180deg;
+}
+
+/* Панель — popover="auto" (Baseline 2024): top layer, закрытие по Esc и щелчку мимо
+   без скрипта. Anchor positioning вне планки, поэтому координаты поля скрипт кладёт в
+   три публичные переменные на самой панели, как у combobox-combi:
+     --input-menu-top    нижний край поля + зазор 4 (space-1), px от вьюпорта
+     --input-menu-left   левый край поля
+     --input-menu-width  ширина поля
+   Вид — часть / dropdown: фон surface-bright, поля и скругление dropdown/{N}, тень
+   elevation-3, ширина ровно по полю. Высоту не фиксируем, как у select: потолок 320
+   в макете — голое число без ячейки. Ступень панели берётся у поля (.input--{N}):
+   панель остаётся его потомком в DOM, переменные наследуются и из top layer. */
+
+.input__menu {
+  --awds-input-menu-padding: var(--awds-space-1);   /* #cell dropdown/400/padding */
+  --awds-input-menu-rounded: var(--awds-rounded-border-radius-400);   /* #cell dropdown/400/border-radius */
+
+  position: fixed;
+  inset: auto;
+  inset-block-start: var(--input-menu-top, auto);
+  inset-inline-start: var(--input-menu-left, auto);
+  inline-size: var(--input-menu-width, auto);
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  padding: var(--awds-input-menu-padding);
+  border-radius: var(--awds-input-menu-rounded);
+  background: rgb(var(--surface-bright));   /* #cell picker/bg */
+  box-shadow: var(--awds-shadow-elevation-3);
+  color: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  cursor: default;
+}
+
+/* Ступень панели — на самой панели, а не на поле: значение var() вычисляется там, где
+   объявлено. Объявленное на .input--{N}, скругление считалось бы в режиме поля и
+   приходило в панель готовым — rounded-smooth на панели (поле в rounded-rounded, панель
+   по макету в обычном режиме) не действовал бы. Без класса ступени — 400. */
+.input--800 .input__menu {
+  --awds-input-menu-padding: var(--awds-space-1);   /* #cell dropdown/800/padding */
+  --awds-input-menu-rounded: var(--awds-rounded-border-radius-800);   /* #cell dropdown/800/border-radius */
+}
+
+.input--700 .input__menu {
+  --awds-input-menu-padding: var(--awds-space-1);   /* #cell dropdown/700/padding */
+  --awds-input-menu-rounded: var(--awds-rounded-border-radius-700);   /* #cell dropdown/700/border-radius */
+}
+
+.input--600 .input__menu {
+  --awds-input-menu-padding: var(--awds-space-1);   /* #cell dropdown/600/padding */
+  --awds-input-menu-rounded: var(--awds-rounded-border-radius-600);   /* #cell dropdown/600/border-radius */
+}
+
+.input--500 .input__menu {
+  --awds-input-menu-padding: var(--awds-space-1);   /* #cell dropdown/500/padding */
+  --awds-input-menu-rounded: var(--awds-rounded-border-radius-500);   /* #cell dropdown/500/border-radius */
+}
+
+.input--400 .input__menu {
+  --awds-input-menu-padding: var(--awds-space-1);   /* #cell dropdown/400/padding */
+  --awds-input-menu-rounded: var(--awds-rounded-border-radius-400);   /* #cell dropdown/400/border-radius */
+}
+
+.input--300 .input__menu {
+  --awds-input-menu-padding: var(--awds-space-1);   /* #cell dropdown/300/padding */
+  --awds-input-menu-rounded: var(--awds-rounded-border-radius-300);   /* #cell dropdown/300/border-radius */
+}
+
+.input--200 .input__menu {
+  --awds-input-menu-padding: var(--awds-space-1);   /* #cell dropdown/200/padding */
+  --awds-input-menu-rounded: var(--awds-rounded-border-radius-200);   /* #cell dropdown/200/border-radius */
+}
+
+.input--100 .input__menu {
+  --awds-input-menu-padding: var(--awds-space-1);   /* #cell dropdown/100/padding */
+  --awds-input-menu-rounded: var(--awds-rounded-border-radius-200);   /* #cell dropdown/100/border-radius */
+}
+
+.input--50 .input__menu {
+  --awds-input-menu-padding: var(--awds-space-1);   /* #cell dropdown/50/padding */
+  --awds-input-menu-rounded: var(--awds-rounded-border-radius-200);   /* #cell dropdown/50/border-radius */
+}
+
+.input__options {
+  display: flex;
+  flex-direction: column;
+}
+
+.input__options > .list-item {
+  inline-size: 100%;
 }
 
 

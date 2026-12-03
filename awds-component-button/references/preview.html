@@ -18,8 +18,10 @@
   <link rel="stylesheet" href="./button-primary.css">
   <link rel="stylesheet" href="./button-secondary.css">
   <link rel="stylesheet" href="./button-addition.css">
+  <link rel="stylesheet" href="./button-accent.css">
+  <link rel="stylesheet" href="./button-outline.css">
   <link rel="stylesheet" href="./button-contrast.css">
-  <link rel="stylesheet" href="./button-tertiary.css">
+  <link rel="stylesheet" href="./button-soft.css">
   <link rel="stylesheet" href="./button-ghost.css">
   <link rel="stylesheet" href="./button-clean.css">
   <link rel="stylesheet" href="./button-pills.css">
@@ -95,6 +97,127 @@
       --awds-btn-color:  rgb(var(--addition-on));
     }
 
+    /* ─── Зеркала псевдо-классов для Accent (копия :hover/:focus-visible/:active
+       из button-accent.css). ─── */
+    .btn-accent.is-hover {
+      --awds-btn-bg:     rgb(var(--accent-dim));
+      --awds-btn-chroma: rgb(var(--accent-chroma));
+      --awds-btn-border: rgb(var(--accent-dim));
+      --awds-btn-color:  rgb(var(--accent-on));
+    }
+    .btn-accent.is-focus {
+      --awds-btn-bg:     rgb(var(--accent-core));
+      --awds-btn-chroma: rgb(var(--accent-chroma));
+      --awds-btn-border: rgb(var(--accent-core));
+      --awds-btn-color:  rgb(var(--accent-on));
+      outline: var(--awds-focus-width) solid var(--awds-focus-color);
+      outline-offset: var(--awds-focus-offset);
+    }
+    .btn-accent.is-active {
+      --awds-btn-bg:     rgb(var(--accent-core));
+      --awds-btn-chroma: rgb(var(--accent-core));
+      --awds-btn-border: rgb(var(--accent-core));
+      --awds-btn-color:  rgb(var(--accent-on));
+    }
+
+    /* ─── Зеркала псевдо-классов для Outline (копия :hover/:focus-visible/:active
+       из button-outline.css): в покое контур, в состояниях — primary. ─── */
+    .btn-outline.is-hover {
+      --awds-btn-bg:     rgb(var(--primary-dim));
+      --awds-btn-chroma: rgb(var(--primary-chroma));
+      --awds-btn-border: rgb(var(--primary-dim));
+      --awds-btn-color:  rgb(var(--primary-on));
+    }
+    .btn-outline.is-focus {
+      --awds-btn-bg:     rgb(var(--primary-core));
+      --awds-btn-chroma: rgb(var(--primary-chroma));
+      --awds-btn-border: rgb(var(--primary-core));
+      --awds-btn-color:  rgb(var(--primary-on));
+      outline: var(--awds-focus-width) solid var(--awds-focus-color);
+      outline-offset: var(--awds-focus-offset);
+    }
+    .btn-outline.is-active {
+      --awds-btn-bg:     rgb(var(--primary-core));
+      --awds-btn-chroma: rgb(var(--primary-core));
+      --awds-btn-border: rgb(var(--primary-core));
+      --awds-btn-color:  rgb(var(--primary-on));
+    }
+
+    /* ─── Зеркала модификаторов btn--hover-{primary|addition|accent} (копия правил
+       из любого button-*.css): в hover/focus/active кнопка выглядит как целевой тон. ─── */
+    .btn.btn--hover-primary.is-hover {
+      --awds-btn-bg:     rgb(var(--primary-dim));
+      --awds-btn-chroma: rgb(var(--primary-chroma));
+      --awds-btn-border: rgb(var(--primary-dim));
+      --awds-btn-color:  rgb(var(--primary-on));
+      --awds-btn-glow:   var(--awds-opacity-100);
+      background: radial-gradient(110.9% 100% at 50% 0%, color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent), color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)), var(--awds-btn-bg);
+    }
+    .btn.btn--hover-primary.is-focus {
+      --awds-btn-bg:     rgb(var(--primary-core));
+      --awds-btn-chroma: rgb(var(--primary-chroma));
+      --awds-btn-border: rgb(var(--primary-core));
+      --awds-btn-color:  rgb(var(--primary-on));
+      --awds-btn-glow:   var(--awds-opacity-60);
+      background: radial-gradient(110.9% 100% at 50% 0%, color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent), color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)), var(--awds-btn-bg);
+    }
+    .btn.btn--hover-primary.is-active {
+      --awds-btn-bg:     rgb(var(--primary-core));
+      --awds-btn-chroma: rgb(var(--primary-core));
+      --awds-btn-border: rgb(var(--primary-core));
+      --awds-btn-color:  rgb(var(--primary-on));
+      --awds-btn-glow:   var(--awds-opacity-60);
+      background: radial-gradient(110.9% 100% at 50% 0%, color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent), color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)), var(--awds-btn-bg);
+    }
+    .btn.btn--hover-addition.is-hover {
+      --awds-btn-bg:     rgb(var(--addition-dim));
+      --awds-btn-chroma: rgb(var(--addition-chroma));
+      --awds-btn-border: rgb(var(--addition-dim));
+      --awds-btn-color:  rgb(var(--addition-on));
+      --awds-btn-glow:   var(--awds-opacity-100);
+      background: radial-gradient(110.9% 100% at 50% 0%, color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent), color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)), var(--awds-btn-bg);
+    }
+    .btn.btn--hover-addition.is-focus {
+      --awds-btn-bg:     rgb(var(--addition-core));
+      --awds-btn-chroma: rgb(var(--addition-chroma));
+      --awds-btn-border: rgb(var(--addition-core));
+      --awds-btn-color:  rgb(var(--addition-on));
+      --awds-btn-glow:   var(--awds-opacity-60);
+      background: radial-gradient(110.9% 100% at 50% 0%, color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent), color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)), var(--awds-btn-bg);
+    }
+    .btn.btn--hover-addition.is-active {
+      --awds-btn-bg:     rgb(var(--addition-core));
+      --awds-btn-chroma: rgb(var(--addition-core));
+      --awds-btn-border: rgb(var(--addition-core));
+      --awds-btn-color:  rgb(var(--addition-on));
+      --awds-btn-glow:   var(--awds-opacity-60);
+      background: radial-gradient(110.9% 100% at 50% 0%, color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent), color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)), var(--awds-btn-bg);
+    }
+    .btn.btn--hover-accent.is-hover {
+      --awds-btn-bg:     rgb(var(--accent-dim));
+      --awds-btn-chroma: rgb(var(--accent-chroma));
+      --awds-btn-border: rgb(var(--accent-dim));
+      --awds-btn-color:  rgb(var(--accent-on));
+      --awds-btn-glow:   var(--awds-opacity-100);
+      background: radial-gradient(110.9% 100% at 50% 0%, color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent), color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)), var(--awds-btn-bg);
+    }
+    .btn.btn--hover-accent.is-focus {
+      --awds-btn-bg:     rgb(var(--accent-core));
+      --awds-btn-chroma: rgb(var(--accent-chroma));
+      --awds-btn-border: rgb(var(--accent-core));
+      --awds-btn-color:  rgb(var(--accent-on));
+      --awds-btn-glow:   var(--awds-opacity-60);
+      background: radial-gradient(110.9% 100% at 50% 0%, color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent), color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)), var(--awds-btn-bg);
+    }
+    .btn.btn--hover-accent.is-active {
+      --awds-btn-bg:     rgb(var(--accent-core));
+      --awds-btn-chroma: rgb(var(--accent-core));
+      --awds-btn-border: rgb(var(--accent-core));
+      --awds-btn-color:  rgb(var(--accent-on));
+      --awds-btn-glow:   var(--awds-opacity-60);
+      background: radial-gradient(110.9% 100% at 50% 0%, color-mix(in srgb, var(--awds-btn-chroma) var(--awds-btn-glow), transparent), color-mix(in srgb, var(--awds-btn-bg) var(--awds-btn-glow), transparent)), var(--awds-btn-bg);
+    }
+
     /* ─── Зеркала псевдо-классов для Contrast (копия :hover/:focus-visible/:active
        из button-contrast.css). Фон плоский: chroma = bg, база перекрыта .btn.btn-contrast. ─── */
     .btn-contrast.is-hover {
@@ -118,27 +241,27 @@
       --awds-btn-color:  rgb(var(--surface-bright));
     }
 
-    /* ─── Зеркала псевдо-классов для Tertiary (копия :hover/:focus-visible/:active
-       из button-tertiary.css). ─── */
-    .btn-tertiary.is-hover {
-      --awds-btn-bg:     rgb(var(--tertiary-dim));
-      --awds-btn-chroma: rgb(var(--tertiary-chroma));
-      --awds-btn-border: rgb(var(--tertiary-dim));
-      --awds-btn-color:  rgb(var(--tertiary-on));
+    /* ─── Зеркала псевдо-классов для Soft (копия :hover/:focus-visible/:active
+       из button-soft.css). ─── */
+    .btn-soft.is-hover {
+      --awds-btn-bg:     rgb(var(--primary-container-dim));
+      --awds-btn-chroma: rgb(var(--primary-container-chroma));
+      --awds-btn-border: rgb(var(--primary-container-dim));
+      --awds-btn-color:  rgb(var(--primary-container-on-high));
     }
-    .btn-tertiary.is-focus {
-      --awds-btn-bg:     rgb(var(--tertiary-core));
-      --awds-btn-chroma: rgb(var(--tertiary-chroma));
-      --awds-btn-border: rgb(var(--tertiary-core));
-      --awds-btn-color:  rgb(var(--tertiary-on));
+    .btn-soft.is-focus {
+      --awds-btn-bg:     rgb(var(--primary-container-core));
+      --awds-btn-chroma: rgb(var(--primary-container-chroma));
+      --awds-btn-border: rgb(var(--primary-container-core));
+      --awds-btn-color:  rgb(var(--primary-container-on-high));
       outline: var(--awds-focus-width) solid var(--awds-focus-color);
       outline-offset: var(--awds-focus-offset);
     }
-    .btn-tertiary.is-active {
-      --awds-btn-bg:     rgb(var(--tertiary-core));
-      --awds-btn-chroma: rgb(var(--tertiary-core));
-      --awds-btn-border: rgb(var(--tertiary-core));
-      --awds-btn-color:  rgb(var(--tertiary-on));
+    .btn-soft.is-active {
+      --awds-btn-bg:     rgb(var(--primary-container-core));
+      --awds-btn-chroma: rgb(var(--primary-container-core));
+      --awds-btn-border: rgb(var(--primary-container-core));
+      --awds-btn-color:  rgb(var(--primary-container-on-high));
     }
 
     /* ─── Зеркала псевдо-классов для Ghost (копия :hover/:focus-visible/:active
@@ -245,7 +368,10 @@
     }
 
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
-    @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } }
+    /* Одна колонка — minmax(0, 1fr): у голого 1fr минимум равен ширине содержимого, и матрица
+       растягивала страницу до 754 px на любом узком экране. Матрица прокручивается сама. */
+    @media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+    .matrix-scroll { overflow-x: auto; border-radius: 12px; }
 
     /* Матрица размер × состояние */
     table.matrix {
@@ -362,11 +488,27 @@
         <option value="primary">primary</option>
         <option value="secondary">secondary</option>
         <option value="addition">addition</option>
+        <option value="accent">accent</option>
+        <option value="outline">outline</option>
         <option value="contrast">contrast</option>
-        <option value="tertiary">tertiary</option>
+        <option value="soft">soft</option>
         <option value="ghost">ghost</option>
         <option value="clean">clean</option>
         <option value="pills">pills</option>
+      </select>
+    </label>
+    <label>Под курсором:
+      <select id="hovermod">
+        <option value="">как обычно</option>
+        <option value="hover-primary">btn--hover-primary</option>
+        <option value="hover-addition">btn--hover-addition</option>
+        <option value="hover-accent">btn--hover-accent</option>
+      </select>
+    </label>
+    <label>Шрифт подписи:
+      <select id="fontmod">
+        <option value="">системный</option>
+        <option value="font-heading">btn--font-heading</option>
       </select>
     </label>
     <label>Иконки в матрице:
@@ -385,6 +527,7 @@
   <div class="layout">
     <main>
       <h2>Размеры × состояния</h2>
+      <div class="matrix-scroll">
       <table class="matrix" id="matrix">
         <thead>
           <tr>
@@ -398,6 +541,7 @@
         </thead>
         <tbody></tbody>
       </table>
+      </div>
 
       <h2>Варианты разметки</h2>
       <div class="samples">
@@ -494,7 +638,7 @@
   </div>
 
   <script>
-    const SIZES   = [600, 500, 400, 300, 200, 100, 50];
+    const SIZES   = [800, 700, 600, 500, 400, 300, 200, 100, 50];
     const STATES  = ['rest', 'hover', 'focus', 'active', 'disabled'];
     const BASE_CLASS = 'btn';
 
@@ -518,17 +662,29 @@
         focus:  { bg: '--addition-core', chroma: '--addition-chroma', border: '--addition-core', color: '--addition-on' },
         active: { bg: '--addition-core', chroma: '--addition-core',   border: '--addition-core', color: '--addition-on' },
       },
+      accent: {
+        rest:   { bg: '--accent-core', chroma: '--accent-chroma', border: '--accent-core', color: '--accent-on' },
+        hover:  { bg: '--accent-dim',  chroma: '--accent-chroma', border: '--accent-dim',  color: '--accent-on' },
+        focus:  { bg: '--accent-core', chroma: '--accent-chroma', border: '--accent-core', color: '--accent-on' },
+        active: { bg: '--accent-core', chroma: '--accent-core',   border: '--accent-core', color: '--accent-on' },
+      },
+      outline: {
+        rest:   { bg: '--extended-transparent', chroma: '--extended-transparent', border: '--secondary-on', color: '--secondary-on' },
+        hover:  { bg: '--primary-dim',  chroma: '--primary-chroma', border: '--primary-dim',  color: '--primary-on' },
+        focus:  { bg: '--primary-core', chroma: '--primary-chroma', border: '--primary-core', color: '--primary-on' },
+        active: { bg: '--primary-core', chroma: '--primary-core',   border: '--primary-core', color: '--primary-on' },
+      },
       contrast: {
         rest:   { bg: '--surface-on-highest', chroma: '--surface-on-highest', border: '--surface-on-highest', color: '--surface-bright' },
         hover:  { bg: '--surface-on-highest', chroma: '--surface-on-highest', border: '--surface-on-highest', color: '--surface-bright' },
         focus:  { bg: '--surface-on-highest', chroma: '--surface-on-highest', border: '--surface-on-highest', color: '--surface-bright' },
         active: { bg: '--surface-on-highest', chroma: '--surface-on-highest', border: '--surface-on-highest', color: '--surface-bright' },
       },
-      tertiary: {
-        rest:   { bg: '--tertiary-core', chroma: '--tertiary-chroma', border: '--tertiary-core', color: '--tertiary-on' },
-        hover:  { bg: '--tertiary-dim',  chroma: '--tertiary-chroma', border: '--tertiary-dim',  color: '--tertiary-on' },
-        focus:  { bg: '--tertiary-core', chroma: '--tertiary-chroma', border: '--tertiary-core', color: '--tertiary-on' },
-        active: { bg: '--tertiary-core', chroma: '--tertiary-core',   border: '--tertiary-core', color: '--tertiary-on' },
+      soft: {
+        rest:   { bg: '--primary-container-core', chroma: '--primary-container-chroma', border: '--primary-container-core', color: '--primary-container-on-high' },
+        hover:  { bg: '--primary-container-dim',  chroma: '--primary-container-chroma', border: '--primary-container-dim',  color: '--primary-container-on-high' },
+        focus:  { bg: '--primary-container-core', chroma: '--primary-container-chroma', border: '--primary-container-core', color: '--primary-container-on-high' },
+        active: { bg: '--primary-container-core', chroma: '--primary-container-core',   border: '--primary-container-core', color: '--primary-container-on-high' },
       },
       ghost: {
         rest:   { bg: 'transparent', chroma: 'transparent', border: 'transparent', color: '--surface-on-high' },
@@ -569,6 +725,9 @@
     function renderMatrix() {
       const variant = document.querySelector('#variant').value;
       const iconsMode = document.querySelector('#icons').value;
+      const hoverMod = document.querySelector('#hovermod').value;
+      const fontMod = document.querySelector('#fontmod').value;
+      const modClass = [hoverMod, fontMod].filter(Boolean).map(m => `${BASE_CLASS}--${m}`).join(' ');
       tbody.innerHTML = '';
       SIZES.forEach(size => {
         const tr = document.createElement('tr');
@@ -581,7 +740,7 @@
           if (iconsMode === 'left')  inner = `${iconSvg}Button`;
           if (iconsMode === 'right') inner = `Button${iconSvg}`;
           if (iconsMode === 'both')  inner = `${iconSvg}Button${iconSvg}`;
-          return `<td><button class="${BASE_CLASS} ${BASE_CLASS}-${variant} ${BASE_CLASS}--${size} ${stateClass}" type="button" ${disabledAttr}>${inner}</button></td>`;
+          return `<td><button class="${BASE_CLASS} ${BASE_CLASS}-${variant} ${BASE_CLASS}--${size} ${modClass} ${stateClass}" type="button" ${disabledAttr}>${inner}</button></td>`;
         }).join('');
         tbody.appendChild(tr);
       });
@@ -600,6 +759,8 @@
       document.documentElement.classList.add(`rounded-${e.target.value}`);
     });
     document.querySelector('#icons').addEventListener('change', renderMatrix);
+    document.querySelector('#hovermod').addEventListener('change', renderMatrix);
+    document.querySelector('#fontmod').addEventListener('change', renderMatrix);
     document.querySelector('#variant').addEventListener('change', () => { renderMatrix(); syncSamples(); refreshTokens(); });
 
     /* Блок «Варианты разметки» переключает variant-класс под активный вариант. */

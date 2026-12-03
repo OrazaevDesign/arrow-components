@@ -1,0 +1,123 @@
+{
+  "_about": "Карта для scripts/component-figma-check.mjs. Композит: поле input-combi + панель подсказок. Два набора: combobox-combi / default (size × open) — корень сверки поле (root_layer «input-combi / default», dom_root .icombi), панель сверяется частью list по боксу и цвету; часть combobox / list (size × content) — корень сверки сама панель (variants.list.dom_root .cbcombi__panel), поле в разметке есть, чтобы панель открылась. Ширина корня — 320, как в макете. Строки — list-item-transparent, первая выделена (aria-selected=true ↔ state=hover в макете).",
+  "sets": {
+    "default": "926:49427",
+    "list": "926:23244"
+  },
+  "root_layer": "input-combi / default",
+  "dom_root": ".icombi",
+  "css": [
+    "../../awds-component-focus-selection/references/focus-selection.css",
+    "../../awds-component-input-combi/references/input-combi-default.css",
+    "../../awds-component-list-item/references/list-item-transparent.css",
+    "../../awds-component-progress/references/progress-circular.css",
+    "combobox-combi-default.css"
+  ],
+  "tag": "div",
+  "class": "cbcombi",
+  "value_from": ".icombi__field",
+  "html_all": "<span class=\"icombi icombi-default\"><span class=\"icombi__body\"><input class=\"icombi__field\" id=\"c{w}\" type=\"text\" placeholder=\" \" {value} autocomplete=\"off\" role=\"combobox\" aria-autocomplete=\"list\" aria-expanded=\"{expanded}\"><label class=\"icombi__label\">Город или населенный пункт</label></span></span>{panel}",
+  "variants": {
+    "default": {},
+    "list": {
+      "dom_root": ".cbcombi__panel",
+      "vars": {
+        "expanded": "true",
+        "value": "value=\"Крас\""
+      }
+    }
+  },
+  "parts": {
+    "default": {
+      "list": {
+        "figma": "list",
+        "dom": ".cbcombi__panel"
+      }
+    },
+    "list": {
+      "row": {
+        "figma": "list-item / transparent",
+        "dom": ".cbcombi__list > .list-item"
+      },
+      "empty": {
+        "figma": "empty",
+        "dom": ".cbcombi__empty"
+      }
+    }
+  },
+  "axes": {
+    "size": {
+      "*": {
+        "class": "cbcombi--{value}",
+        "style": "width:{w}px"
+      }
+    },
+    "open": {
+      "off": {
+        "vars": {
+          "expanded": "false",
+          "panel": "<div class=\"cbcombi__panel\"><ul class=\"cbcombi__list\" role=\"listbox\" aria-label=\"Города\"></ul></div>"
+        }
+      },
+      "on": {
+        "vars": {
+          "expanded": "true",
+          "value": "value=\"Крас\"",
+          "panel": "<div class=\"cbcombi__panel\"><ul class=\"cbcombi__list\" role=\"listbox\" aria-label=\"Города\"><li class=\"list-item list-item-transparent\" role=\"option\" aria-selected=\"true\"><span class=\"list-item__content\"><span class=\"list-item__title\"><mark class=\"cbcombi__match\">Крас</mark>ногорск</span><span class=\"list-item__description\">Московская область</span></span></li><li class=\"list-item list-item-transparent\" role=\"option\" aria-selected=\"false\"><span class=\"list-item__content\"><span class=\"list-item__title\"><mark class=\"cbcombi__match\">Крас</mark>нодар</span><span class=\"list-item__description\">Краснодарский край</span></span></li><li class=\"list-item list-item-transparent\" role=\"option\" aria-selected=\"false\"><span class=\"list-item__content\"><span class=\"list-item__title\"><mark class=\"cbcombi__match\">Крас</mark>ноярск</span><span class=\"list-item__description\">Красноярский край</span></span></li><li class=\"list-item list-item-transparent\" role=\"option\" aria-selected=\"false\"><span class=\"list-item__content\"><span class=\"list-item__title\"><mark class=\"cbcombi__match\">Крас</mark>ное Село</span><span class=\"list-item__description\">Санкт-Петербург</span></span></li></ul></div>"
+        },
+        "pseudo": [
+          {
+            "on": ".icombi__field",
+            "cls": [
+              "focus",
+              "focus-visible"
+            ]
+          },
+          {
+            "on": ".icombi",
+            "cls": [
+              "focus-within"
+            ]
+          }
+        ]
+      }
+    },
+    "content": {
+      "list": {
+        "vars": {
+          "panel": "<div class=\"cbcombi__panel\"><ul class=\"cbcombi__list\" role=\"listbox\" aria-label=\"Города\"><li class=\"list-item list-item-transparent\" role=\"option\" aria-selected=\"true\"><span class=\"list-item__content\"><span class=\"list-item__title\"><mark class=\"cbcombi__match\">Крас</mark>ногорск</span><span class=\"list-item__description\">Московская область</span></span></li><li class=\"list-item list-item-transparent\" role=\"option\" aria-selected=\"false\"><span class=\"list-item__content\"><span class=\"list-item__title\"><mark class=\"cbcombi__match\">Крас</mark>нодар</span><span class=\"list-item__description\">Краснодарский край</span></span></li><li class=\"list-item list-item-transparent\" role=\"option\" aria-selected=\"false\"><span class=\"list-item__content\"><span class=\"list-item__title\"><mark class=\"cbcombi__match\">Крас</mark>ноярск</span><span class=\"list-item__description\">Красноярский край</span></span></li><li class=\"list-item list-item-transparent\" role=\"option\" aria-selected=\"false\"><span class=\"list-item__content\"><span class=\"list-item__title\"><mark class=\"cbcombi__match\">Крас</mark>ное Село</span><span class=\"list-item__description\">Санкт-Петербург</span></span></li></ul></div>"
+        }
+      },
+      "empty": {
+        "vars": {
+          "panel": "<div class=\"cbcombi__panel\"><div class=\"list-item list-item-transparent cbcombi__empty\" role=\"status\"><span class=\"list-item__content\"><span class=\"list-item__title\">Ничего не нашлось</span><span class=\"list-item__description\">Проверьте название или введите ближайший город</span></span></div></div>"
+        }
+      },
+      "loading": {
+        "vars": {
+          "panel": "<div class=\"cbcombi__panel\"><div class=\"cbcombi__loading\" role=\"status\"><svg class=\"progress progress-circular progress--indeterminate\" viewBox=\"0 0 48 48\" role=\"progressbar\" aria-label=\"Ищем города\"><circle class=\"progress-circular__arc\" cx=\"24\" cy=\"24\" r=\"23\" pathLength=\"100\"/></svg></div></div>"
+        }
+      }
+    }
+  },
+  "merge_texts": [
+    ".list-item__title"
+  ],
+  "exceptions": [
+    {
+      "cells": "default · size=500, open=on",
+      "prop": "^list: y$",
+      "why": "Макет: на ступени 500 панель отстоит от поля на 8 (44 → 52), на 600, 400 и 300 — на 4 (space-1). Код держит 4 на всех ступенях; выброс одной ступени похож на сдвиг в макете — вопрос владельцу (26.11.2026)."
+    },
+    {
+      "cells": "open=on",
+      "prop": "^кольцо: сглаживание$",
+      "why": "Кольцу focus-selection в Figma поставлено сглаживание 91 % под сквирклы (logs/2026/11/30/15-55), а в теме сквирклы ещё выключены и код рисует круг. Снять, когда сквирклы включат: тогда сверка со --squircle-on сойдётся (30.11.2026)."
+    },
+    {
+      "cells": ".",
+      "prop": "^угол: сглаживание$",
+      "why": "Все компоненты в Figma получили сглаживание углов 91 % под сквирклы (logs/2026/11/30/16-10), а в теме сквирклы ещё выключены, и код рисует круг. Как у select. Снять, когда сквирклы включат (30.11.2026)."
+    }
+  ]
+}

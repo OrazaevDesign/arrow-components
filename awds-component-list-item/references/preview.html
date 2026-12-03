@@ -69,8 +69,10 @@
       color: rgb(var(--surface-on) / 1); width: 64px;
     }
     table.matrix td .list-item { width: 235px; }
+    /* матрица шире телефона: прокручивается обёртка, а не страница */
+    .matrix-scroll { overflow-x: auto; }
 
-    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px; }
     .gallery figure {
       margin: 0; padding: 14px; border-radius: 12px;
       background: rgb(var(--surface-container-lowest) / 1);
@@ -85,7 +87,7 @@
       background: rgb(var(--surface-bright) / 1);
       border-radius: var(--awds-size-dropdown-400-border-radius, 8px);
       box-shadow: var(--awds-shadow-elevation-3);
-      width: 280px;
+      width: 280px; max-width: 100%; box-sizing: border-box;
     }
     .note { font-size: 13px; color: rgb(var(--surface-on) / 1); max-width: 760px; }
     .note code { font-family: var(--awds-font-family-code, ui-monospace), monospace; font-size: 12px; }
@@ -175,12 +177,12 @@
 </div>
 
 <h2>Матрица: размеры × состояния</h2>
-<table class="matrix">
+<div class="matrix-scroll"><table class="matrix">
   <thead>
     <tr><th>Size</th><th>Rest</th><th>Hover</th><th>Focus</th><th>Active</th><th>Disabled</th></tr>
   </thead>
   <tbody id="matrix"></tbody>
-</table>
+</table></div>
 
 <h2>Все варианты рядом</h2>
 <p class="note">Один и тот же размер 400 во всех двенадцати ролях — так видно, чем они отличаются.</p>
@@ -200,12 +202,12 @@
   Контрол размером со слот иконки: 600…300 → <code>square/300</code> (20px), 200…50 → <code>square/200</code> (16px).
   Вариант строки берётся из переключателя «Вариант»; при выборе он не меняется.
 </p>
-<table class="matrix">
+<div class="matrix-scroll"><table class="matrix">
   <thead>
     <tr><th>Size</th><th>Checkbox</th><th>Checkbox, выбран</th><th>Radio</th><th>Radio, выбран</th><th>Disabled</th></tr>
   </thead>
   <tbody id="controls"></tbody>
-</table>
+</table></div>
 
 <h2>Превью в слоте: картинка на подложке</h2>
 <p class="note">
@@ -213,12 +215,12 @@
   крупное (<code>rectangle/{N}/preview</code>). Подложка <code>__preview</code>: без модификатора — <code>default</code>,
   <code>--bg-light</code>, <code>--bg-brand</code>. Ячейка прижата к верху: сверху, снизу и слева <code>img-padding</code>.
 </p>
-<table class="matrix">
+<div class="matrix-scroll"><table class="matrix">
   <thead>
     <tr><th>Size</th><th>img · light (бренд)</th><th>img · brand</th><th>preview · default (товар)</th></tr>
   </thead>
   <tbody id="previews"></tbody>
-</table>
+</table></div>
 
 <h2>Вариации товара: размер и цвет</h2>
 <p class="note">
@@ -244,8 +246,10 @@
   действуют. Иконка над подписью, счётчик — вложенный <code>notice</code> в слоте иконки. Без
   <code>.list-item__content</code> остаётся только иконка (в макете <code>content=icon</code>).
 </p>
+<div class="matrix-scroll" style="padding-block-end:var(--awds-space-2)">
 <nav class="tabbar-demo" id="bar" aria-label="Нижняя панель"></nav>
 <nav class="tabbar-demo" id="bar-icons" aria-label="Нижняя панель, только иконки" style="margin-top:var(--awds-space-3)"></nav>
+</div>
 
 <h2>Замеры</h2>
 <p class="note">Computed px против макета. Ожидание: высоты 52/48/40/36/32/24/20 без описания.</p>
@@ -254,7 +258,7 @@
 <script>
 const VARIANTS = ['transparent','default','default-selected','actual-selected','accent-selected',
   'tabbar','tabbar-selected','menu','menu-selected','variation','variation-selected','variation-indeterminate'];
-const SIZES = [600, 500, 400, 300, 200, 100, 50];
+const SIZES = [800, 700, 600, 500, 400, 300, 200, 100, 50];
 const STATES = ['rest', 'hover', 'focus', 'active', 'disabled'];
 const ICON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="3"/></svg>';
 

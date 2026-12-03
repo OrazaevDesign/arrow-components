@@ -27,9 +27,11 @@ description: Button ArrowDS (.btn).
 |---|---|---|
 | **Primary** | `references/button-primary.md` ✅ | Главный CTA — одно главное действие на экране/секции |
 | **Secondary** | `references/button-secondary.md` ✅ | Второстепенное действие рядом с Primary |
-| **Tertiary** | `references/button-tertiary.md` ✅ | Третичное, менее заметное — навигация |
+| **Soft** | `references/button-soft.md` ✅ | Приглушённый цвет бренда (`primary-container`): второстепенное действие, которое должно быть фирменным, но тише Primary. До 3.0.0 — Tertiary |
 | **Ghost** | `references/button-ghost.md` ✅ | Текстовая кнопка без фона, минимальный визуальный вес |
 | **Addition** | `references/button-addition.md` ✅ | Финальные действия: корзина, оплата |
+| **Accent** | `references/button-accent.md` ✅ | Акцентный тон бренда (`accent-*`) со свечением, как у Primary |
+| **Outline** | `references/button-outline.md` ✅ | Контурная: в покое без фона, тёмная обводка и текст (`secondary-on`); под курсором, в фокусе и при нажатии — как Primary. Действие рядом с главным, которое под курсором становится главным |
 | **Contrast** | `references/button-contrast.md` ✅ | Тёмная кнопка / инверсия на светлом фоне |
 | **Clean** | `references/button-clean.md` ✅ | Белая кнопка для цветных секций |
 | **Pills** | `references/button-pills.md` ✅ | Как Secondary, но на hover и нажатии уходит в акцентный контейнер (`accent-container-*`, текст `accent-*`) — кнопка действия в форме пилюли («Показать все», «Сбросить»). Фильтр, который помнит, включён ли он, — не кнопка, а компонент `awds-component-chip` |
@@ -42,6 +44,8 @@ description: Button ArrowDS (.btn).
 
 | Класс | Когда |
 |---|---|
+| `btn--800` | Высота 64px: CTA, которому мало 600 |
+| `btn--700` | Высота 60px: CTA, которому мало 600 |
 | `btn--600` | Крупные CTA, hero-секции |
 | `btn--500` | Главные действия в блоках |
 | `btn--400` | Стандартный размер (используй по умолчанию) |
@@ -60,6 +64,52 @@ description: Button ArrowDS (.btn).
 
 ```html
 <button class="btn btn-pills btn--400 btn--pill" type="button">Показать все</button>
+```
+
+## Тон под курсором
+
+Четыре модификатора меняют тон кнопки в hover, focus и active. В покое кнопка остаётся своего
+варианта, а в этих состояниях выглядит ровно как кнопка целевого тона в том же состоянии:
+те же роли, то же свечение. Это **независимая ось**: модификатор вешается на любой вариант
+и сочетается со ступенью, `.btn--pill` и модификаторами частей.
+
+| Класс | Под курсором, в фокусе и при нажатии |
+|---|---|
+| без модификатора | как обычно — тон своего варианта |
+| `.btn--hover-primary` | как `btn-primary` |
+| `.btn--hover-addition` | как `btn-addition` |
+| `.btn--hover-accent` | как `btn-accent` |
+| `.btn--hover-contrast` | как `btn-contrast`: заливка плоская, без свечения (с 3.3.0) |
+
+Сочетание с собственным тоном (`btn-primary btn--hover-primary`) ничего не меняет. У
+плоских вариантов (contrast, clean, ghost) под курсором появляется свечение целевого тона:
+модификатор переносит его вместе с цветом. Решение владельца 27.11.2026: базовые тоны —
+primary, secondary, addition, accent, contrast, clean (28.11.2026 к ним добавлен outline), а вариативность наведения задают
+модификаторы, а не отдельные варианты на каждое сочетание.
+
+В Figma сочетания не раскладываются, чтобы не утяжелять макеты: hover кнопки
+`btn-primary btn--hover-addition` — это hover из набора `button / addition`.
+
+```html
+<button class="btn btn-primary btn--400 btn--hover-addition" type="button">В корзину</button>
+```
+
+## Шрифт подписи
+
+По умолчанию подпись набрана системной гарнитурой (`--awds-font-family-system`).
+Модификатор `.btn--font-heading` ставит гарнитуру заголовков (`--awds-font-family-heading`).
+Это независимая ось, как `.btn--pill`: сочетается с любым вариантом, ступенью и
+модификаторами тона. Меняется только гарнитура: кегль, межстрочный интервал и высота
+остаются от ступени, насыщенность та же, semibold.
+
+Заголовочная гарнитура шире системной: на ступени 600 «Button» занимает 69 px вместо 53.
+В узком месте подпись может не влезть, это стоит проверить.
+
+В Figma это свойство `font = heading` у части `. / text`, выбирается во вложенных свойствах
+экземпляра кнопки. Решение владельца 28.11.2026.
+
+```html
+<button class="btn btn-outline btn--600 btn--font-heading" type="button">Смотреть каталог</button>
 ```
 
 ## Часть без распорки
@@ -88,8 +138,10 @@ description: Button ArrowDS (.btn).
 | Primary | `references/button-primary.css` | `.btn` base + все размеры + `.btn-primary` со всеми состояниями (inline `rgb(var(--primary-*))`) |
 | Secondary | `references/button-secondary.css` | `.btn` base + все размеры + `.btn-secondary` со всеми состояниями (inline `rgb(var(--secondary-*))`) |
 | Addition | `references/button-addition.css` | `.btn` base + все размеры + `.btn-addition` со всеми состояниями (inline `rgb(var(--addition-*))`) |
+| Accent | `references/button-accent.css` | `.btn` base + все размеры + `.btn-accent` со всеми состояниями (inline `rgb(var(--accent-*))`) |
+| Outline | `references/button-outline.css` | `.btn` base + все размеры + `.btn-outline` (покой: фон `transparent`, обводка и текст `secondary-on`; hover/focus/active — роли `primary-*` со свечением) |
 | Contrast | `references/button-contrast.css` | `.btn` base + все размеры + `.btn-contrast` со всеми состояниями (inline `rgb(var(--secondary-*))`) |
-| Tertiary | `references/button-tertiary.css` | `.btn` base + все размеры + `.btn-tertiary` со всеми состояниями (inline `rgb(var(--tertiary-*))`) |
+| Soft | `references/button-soft.css` | `.btn` base + все размеры + `.btn-soft` со всеми состояниями (inline `rgb(var(--primary-container-*))`) |
 | Ghost | `references/button-ghost.css` | `.btn` base + все размеры + `.btn-ghost` (фон/обводка `transparent`, текст `rgb(var(--surface-on-high/-highest))`) |
 | Clean | `references/button-clean.css` | `.btn` base + все размеры + `.btn-clean` (белый фон `surface-bright`, обводка `surface-bright` — в покое сливается с фоном, в ховере светлый кант, текст `surface-on-high/-highest`) |
 | Pills | `references/button-pills.css` | `.btn` base + все размеры + `.btn-pills` (= Secondary; hover и active — `accent-container-*`, текст `accent-*`) |

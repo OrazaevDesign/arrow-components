@@ -31,12 +31,14 @@
     }
     .toolbar label { font-weight: 600; }
     .toolbar select { font: inherit; padding: 6px 10px; border-radius: 6px; }
+    /* Матрица шире узкого окна: прокручивается своя полоса, а не страница. */
+    .matrix-scroll { overflow-x: auto; }
     .matrix { display: grid; grid-template-columns: 64px repeat(4, 320px); gap: 24px 32px; align-items: start; }
     .matrix .head { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: rgb(var(--surface-on) / 1); }
-    .matrix .cell { min-block-size: 320px; }
+    .matrix .cell { min-block-size: 392px; }
     .size-label { font: 600 12px/1 ui-monospace, monospace; color: rgb(var(--surface-on) / 1); padding-top: 14px; }
-    .live { inline-size: 320px; min-block-size: 360px; }
-    .clip { inline-size: 320px; block-size: 120px; overflow: hidden; padding: 16px; border-radius: 12px; background: rgb(var(--surface-bright) / 1); box-shadow: 0 0 0 1px rgb(var(--surface-container-high) / 1); }
+    .live { inline-size: 320px; max-inline-size: 100%; min-block-size: 360px; }
+    .clip { inline-size: 320px; max-inline-size: calc(100% - 32px); block-size: 120px; overflow: hidden; padding: 16px; border-radius: 12px; background: rgb(var(--surface-bright) / 1); box-shadow: 0 0 0 1px rgb(var(--surface-container-high) / 1); }
     code { font-size: 12px; }
   </style>
 </head>
@@ -63,7 +65,7 @@
   <div class="clip" id="clip"></div>
 
   <h2>Ступени × состояния</h2>
-  <div class="matrix" id="matrix"></div>
+  <div class="matrix-scroll"><div class="matrix" id="matrix"></div></div>
 
   <script>
     const CITIES = [
@@ -99,7 +101,7 @@
       `<div class="cbcombi cbcombi--${size}">${field(uid, value, open)}${panel(uid, content, value, rows, active)}</div>`;
 
     // Матрица
-    const SIZES = ['600', '500', '400', '300'];
+    const SIZES = ['800', '700', '600', '500', '400', '300'];
     const KRAS = CITIES.filter(c => c[0].startsWith('Крас'));
     let m = '<div></div>' + ['open=off', 'список', 'пусто', 'загрузка'].map(h => `<div class="head">${h}</div>`).join('');
     for (const s of SIZES) {
@@ -159,21 +161,38 @@
       mroot.style.setProperty('--cbcombi-anchor-left', r.left + 'px');
       mroot.style.setProperty('--cbcombi-anchor-width', r.width + 'px');
     };
-    const mrender = (content, rowsM) => {
+    // Клавиатура та же, что у живого примера выше: стрелки, Enter, Esc.
+    let mrows = [], mactive = -1;
+    const mrender = (content) => {
       const p = mpanel(); const open = p.matches(':popover-open');
-      p.outerHTML = panel('mcity', content, minput.value, rowsM, 0);
+      p.outerHTML = panel('mcity', content, minput.value, mrows, mactive);
       const np = mpanel(); np.setAttribute('popover', 'manual');
       if (open || content) { place(); np.showPopover(); place(); }
+      if (mactive >= 0) minput.setAttribute('aria-activedescendant', `mcity-opt-${mactive}`); else minput.removeAttribute('aria-activedescendant');
+    };
+    const mclose = () => {
+      side = null; mactive = -1; minput.setAttribute('aria-expanded', 'false'); minput.removeAttribute('aria-activedescendant');
+      if (mpanel().matches(':popover-open')) mpanel().hidePopover();
     };
     mpanel().setAttribute('popover', 'manual');
     minput.addEventListener('input', () => {
       const q = minput.value.trim();
-      if (!q) { side = null; minput.setAttribute("aria-expanded", "false"); if (mpanel().matches(":popover-open")) mpanel().hidePopover(); return; }
+      if (!q) return mclose();
       minput.setAttribute('aria-expanded', 'true');
-      const rowsM = CITIES.filter(c => c[0].toLowerCase().includes(q.toLowerCase()));
-      mrender(rowsM.length ? 'list' : 'empty', rowsM);
+      mrows = CITIES.filter(c => c[0].toLowerCase().includes(q.toLowerCase())); mactive = mrows.length ? 0 : -1;
+      mrender(mrows.length ? 'list' : 'empty');
     });
-    minput.addEventListener("blur", () => setTimeout(() => { side = null; minput.setAttribute('aria-expanded', 'false'); if (mpanel().matches(':popover-open')) mpanel().hidePopover(); }, 0));
+    minput.addEventListener('keydown', (e) => {
+      if (minput.getAttribute('aria-expanded') !== 'true') return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!mrows.length) return; mactive = (mactive + (e.key === 'ArrowDown' ? 1 : -1) + mrows.length) % mrows.length; mrender('list'); }
+      if (e.key === 'Enter' && mactive >= 0) { e.preventDefault(); minput.value = mrows[mactive][0]; mclose(); }
+      if (e.key === 'Escape') mclose();
+    });
+    mroot.addEventListener('mousedown', (e) => {
+      const li = e.target.closest('[role="option"]'); if (!li) return;
+      e.preventDefault(); minput.value = mrows[+li.id.split('-').pop()][0]; mclose();
+    });
+    minput.addEventListener('blur', () => setTimeout(mclose, 0));
     addEventListener('scroll', () => mpanel().matches(':popover-open') && place(), { passive: true });
     addEventListener('resize', () => mpanel().matches(':popover-open') && place());
 

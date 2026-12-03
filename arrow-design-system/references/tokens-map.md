@@ -21,7 +21,7 @@ node .agents/skills/design-studio-api/scripts/variables-public.mjs 2 --format cs
 | --- | --- | --- | --- | --- |
 | **state** | 1103 | — | list (343), form-control (172), button (131), badge (68), check-radio (55), accordion (36), chip (32), cell (24), … +32 | `--awds-state-accordion-collapsed-bg-rest` |
 | **roles** | 326 | light · dark | surface (34), primary (28), secondary (28), tertiary (28), accent (28), addition (28), info (28), success (28), … +4 | `--primary-core-light` |
-| **size** | 254 | — | rectangle (135), square (40), notice (30), nav (15), dropdown (14), tabs (10), range (3), profile-button (3), … +2 | `--awds-size-rectangle-50-padding` |
+| **size** | 258 | — | rectangle (135), square (40), notice (30), dropdown (18), nav (15), tabs (10), range (3), profile-button (3), … +2 | `--awds-size-rectangle-50-padding` |
 | **typography** | 240 | desktop · tablet · mobile | font-size (60), line-height (60), line-height-compact (60), letter-spacing (60) | `--awds-typography-font-size-50-desktop` |
 | **wysiwyg** | 156 | medium · small · large | font-size (42), line-height (42), letter-spacing (42), gap (30) | `--awds-wysiwyg-font-size-h1-medium` |
 | **rounded** | 84 | smooth · rounded · none | border-radius (42), outline (42) | `--awds-rounded-border-radius-50-smooth` |
@@ -34,7 +34,7 @@ node .agents/skills/design-studio-api/scripts/variables-public.mjs 2 --format cs
 | **zindex** | 8 | — | dropdown (1), sticky (1), fixed (1), backdrop (1), offcanvas (1), modal (1), popover (1), tooltip (1) | `--awds-zindex-dropdown` |
 | **font** | 8 | — | weight (5), family (3) | `--awds-font-family-system` |
 
-Всего 2414 токенов в 14 коллекциях.
+Всего 2418 токенов в 14 коллекциях.
 
 ## Смысл групп
 

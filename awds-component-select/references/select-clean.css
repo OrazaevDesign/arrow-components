@@ -511,10 +511,8 @@
   --awds-select-lh:      var(--awds-control-line-height-800);
   --awds-select-ls:      var(--awds-control-letter-spacing-800);
   --awds-select-text-gap: var(--awds-space-5);   /* #cell rectangle/700/text-gap */
-  /* Панель списка: в макете dropdown на 700/800 нет, берётся ступень 600 — список
-     дальше не растёт, пункты на ступень ниже поля, как у 600 (решение 30.11.2026). */
-  --awds-select-picker-rounded: var(--awds-rounded-border-radius-600);   /* #cell dropdown/600/border-radius */
-  --awds-select-picker-padding: var(--awds-space-1);   /* #cell dropdown/600/padding */
+  --awds-select-picker-rounded: var(--awds-rounded-border-radius-700);   /* #cell dropdown/700/border-radius */
+  --awds-select-picker-padding: var(--awds-space-1);   /* #cell dropdown/700/padding */
   --awds-select-opt-padding: var(--awds-space-4);   /* #cell rectangle/600/padding */
   --awds-select-opt-rounded: var(--awds-rounded-border-radius-600);   /* #cell rectangle/600/rounded */
   --awds-select-opt-fs:      var(--awds-control-font-size-600);   /* #cell rectangle/600/typography */
@@ -535,20 +533,18 @@
   --awds-select-lh:      var(--awds-control-line-height-800);
   --awds-select-ls:      var(--awds-control-letter-spacing-800);
   --awds-select-text-gap: var(--awds-space-5-5);   /* #cell rectangle/800/text-gap */
-  /* Панель списка: в макете dropdown на 700/800 нет, берётся ступень 600 — список
-     дальше не растёт, пункты на ступень ниже поля, как у 600 (решение 30.11.2026). */
-  --awds-select-picker-rounded: var(--awds-rounded-border-radius-600);   /* #cell dropdown/600/border-radius */
-  --awds-select-picker-padding: var(--awds-space-1);   /* #cell dropdown/600/padding */
-  --awds-select-opt-padding: var(--awds-space-4);   /* #cell rectangle/600/padding */
-  --awds-select-opt-rounded: var(--awds-rounded-border-radius-600);   /* #cell rectangle/600/rounded */
-  --awds-select-opt-fs:      var(--awds-control-font-size-600);   /* #cell rectangle/600/typography */
-  --awds-select-opt-lh:      var(--awds-control-line-height-600);
-  --awds-select-opt-ls:      var(--awds-control-letter-spacing-600);
-  --awds-select-opt-text-gap: var(--awds-space-4-5);   /* #cell rectangle/600/text-gap */
-  --awds-select-opt-icon:    var(--awds-space-5);   /* #cell rectangle/600/icon */
-  --awds-select-opt-desc-fs: var(--awds-control-font-size-400);   /* #cell rectangle/600/description */
-  --awds-select-opt-desc-lh: var(--awds-control-line-height-400);
-  --awds-select-opt-desc-ls: var(--awds-control-letter-spacing-400);
+  --awds-select-picker-rounded: var(--awds-rounded-border-radius-800);   /* #cell dropdown/800/border-radius */
+  --awds-select-picker-padding: var(--awds-space-1);   /* #cell dropdown/800/padding */
+  --awds-select-opt-padding: var(--awds-space-4-5);   /* #cell rectangle/700/padding */
+  --awds-select-opt-rounded: var(--awds-rounded-border-radius-700);   /* #cell rectangle/700/rounded */
+  --awds-select-opt-fs:      var(--awds-control-font-size-800);   /* #cell rectangle/700/typography */
+  --awds-select-opt-lh:      var(--awds-control-line-height-800);
+  --awds-select-opt-ls:      var(--awds-control-letter-spacing-800);
+  --awds-select-opt-text-gap: var(--awds-space-5);   /* #cell rectangle/700/text-gap */
+  --awds-select-opt-icon:    var(--awds-space-6);   /* #cell rectangle/700/icon */
+  --awds-select-opt-desc-fs: var(--awds-control-font-size-600);   /* #cell rectangle/700/description */
+  --awds-select-opt-desc-lh: var(--awds-control-line-height-600);
+  --awds-select-opt-desc-ls: var(--awds-control-letter-spacing-600);
 }
 
 
@@ -580,7 +576,7 @@
    селект сам кормит size-аккумуляторы list-item своими --awds-select-opt-*
    (см. правило-мост ниже). Так исключена ошибка «поставил не ту ступень».
 
-   ЧТО ВЗЯТО ИЗ МАКЕТА (/ dropdown, 7 размеров):
+   ЧТО ВЗЯТО ИЗ МАКЕТА (/ dropdown, 9 размеров, 700 и 800 с 03.12.2026):
      панель   фон surface-bright, padding dropdown-{N}-padding (space-1 на всех
               размерах), радиус dropdown-{N}-border-radius, тень elevation-3
               (сверено по слоям: 0/4/8/−4 и 0/0/0/1 совпадают только с ней)

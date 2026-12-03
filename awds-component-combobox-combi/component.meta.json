@@ -1,10 +1,10 @@
 {
   "component": "combobox-combi",
-  "version": "1.1.1",
-  "contract_hash": "sha256:75cc90c28221f5116ab0dd30c0e08ce85291308f77899106cb1adbd06750c2ff",
-  "artifact_hash": "sha256:1566cba3a403b5f6fdc25020213f57e69740fc6063151eb6830addf1de4e494d",
+  "version": "1.3.2",
+  "contract_hash": "sha256:97e3054910d673037806354f4a02f688c3b979f6155fd926458fd820ad3661bd",
+  "artifact_hash": "sha256:21d47f8c6637c4f4417f71a6af371c7f8cdea8a12653963f7837d79e816ce26d",
   "visual_change": false,
-  "released_at": "2026-09-30T08:00:15.979Z",
+  "released_at": "2026-12-03T13:57:34.435Z",
   "own_values": [],
   "figma": {
     "file_key": "470rar5EfRm4n14vHMXbpc",
@@ -33,9 +33,11 @@
     300,
     400,
     500,
-    600
+    600,
+    700,
+    800
   ],
-  "size_scale_note": "Ступени поля — как у input-combi (300…600). Панель берёт dropdown/{N} той же ступени, строки — list-item на ступень ниже (600→500 … 300→200), как пункт в попапе select. Всё раздаётся мостом от .cbcombi--{N}; без класса работает 400.",
+  "size_scale_note": "Ступени поля — как у input-combi (300…800). Панель берёт dropdown/{N} той же ступени, строки — list-item на ступень ниже (800→700 … 300→200), как пункт в попапе select. dropdown/700 и dropdown/800 заведены в студии 03.12.2026. Всё раздаётся мостом от .cbcombi--{N}; без класса работает 400.",
   "states": [
     "rest",
     "hover",
@@ -94,30 +96,56 @@
   ],
   "last_synced": "2026-09-29",
   "last_synced_by": "arrow-components-builder (bootstrap)",
-  "questions": [],
+  "questions": [
+    {
+      "id": "combobox-list-shadow-elevation",
+      "text": "Тень панели списка: в макете у части «combobox / list» (926:23244) стоит elevation-1, а у выпадающего списка select (« / dropdown», 38:67577) — elevation-3. Код combobox-combi 1.2.0 сделан по макету (elevation-1). Если у списка комбобокса это ошибка макета — вернуть elevation-3 в макете и в коде; если задумано — закрыть вопрос.",
+      "level": "component",
+      "target": "макет",
+      "severity": "minor",
+      "status": "open",
+      "raised_at": "2026-11-26",
+      "asana_gid": "1220926938006206"
+    },
+    {
+      "id": "combobox-panel-offset-500",
+      "text": "Отступ панели от поля в наборе «combobox-combi / default» (926:49427, open=on): на ступени 500 панель стоит в 8 px от поля (44 → 52), на 600, 400 и 300 — в 4 px. Код держит 4 на всех ступенях, в сверке это исключение. Нужно выровнять ступень 500 в макете до 4 или подтвердить 8.",
+      "level": "component",
+      "target": "макет",
+      "severity": "minor",
+      "status": "open",
+      "raised_at": "2026-11-26",
+      "asana_gid": "1220926951731573"
+    }
+  ],
   "ds_token_dependencies": [
     "--awds-control-font-size-100",
     "--awds-control-font-size-200",
     "--awds-control-font-size-300",
     "--awds-control-font-size-400",
     "--awds-control-font-size-600",
+    "--awds-control-font-size-800",
     "--awds-control-letter-spacing-100",
     "--awds-control-letter-spacing-200",
     "--awds-control-letter-spacing-300",
     "--awds-control-letter-spacing-400",
     "--awds-control-letter-spacing-600",
+    "--awds-control-letter-spacing-800",
     "--awds-control-line-height-100",
     "--awds-control-line-height-200",
     "--awds-control-line-height-300",
     "--awds-control-line-height-400",
     "--awds-control-line-height-600",
+    "--awds-control-line-height-800",
     "--awds-font-weight-semibold",
     "--awds-rounded-border-radius-200",
     "--awds-rounded-border-radius-300",
     "--awds-rounded-border-radius-400",
     "--awds-rounded-border-radius-500",
     "--awds-rounded-border-radius-600",
-    "--awds-shadow-elevation-3",
+    "--awds-rounded-border-radius-700",
+    "--awds-rounded-border-radius-800",
+    "--awds-shadow-elevation-1",
     "--awds-space-0-5",
     "--awds-space-1",
     "--awds-space-2",
@@ -127,7 +155,10 @@
     "--awds-space-4",
     "--awds-space-4-5",
     "--awds-space-5",
+    "--awds-space-5-5",
     "--awds-space-6",
+    "--awds-space-7",
+    "--awds-space-8",
     "--awds-zindex-dropdown",
     "--primary-core",
     "--secondary-container-core",
@@ -173,6 +204,8 @@
       "cbcombi--400",
       "cbcombi--500",
       "cbcombi--600",
+      "cbcombi--700",
+      "cbcombi--800",
       "cbcombi__empty",
       "cbcombi__list",
       "cbcombi__loading",
@@ -180,7 +213,8 @@
       "cbcombi__panel",
       "icombi",
       "list-item",
-      "list-item-transparent"
+      "list-item-transparent",
+      "progress"
     ],
     "attributes": [
       "aria-expanded",
@@ -196,7 +230,9 @@
       "300",
       "400",
       "500",
-      "600"
+      "600",
+      "700",
+      "800"
     ],
     "states": [
       "active",

@@ -1,7 +1,7 @@
 {
   "_generated_by": "scripts/build-component-map.mjs",
   "_note": "Карта для arrow-components-builder. Имена CSS-переменных берутся из tokens/export (поле $extensions[\"io.designstudio\"].cssVar), а не выводятся правилами склейки. State и Size приватны (03.09.2026): size и state отдают ЦЕЛЬ ячейки — роль или шаг публичной шкалы, mode-less имя. Ветка state_cell удалена 21.09.2026. НЕ ПРАВЬ ВРУЧНУЮ: node scripts/build-component-map.mjs",
-  "snapshot_hash": "sha256:39dc78768e58a70ae4880c293a2c0789fe4ed715a5cd181463fc37236a3ee3e1",
+  "snapshot_hash": "sha256:45f78b988c8c46b8337afb57f3044c308af605f685912d574984b3c19237603c",
   "size": {
     "rectangle": {
       "50": {
@@ -306,6 +306,14 @@
       "600": {
         "padding": "var(--awds-space-1)",
         "border-radius": "var(--awds-rounded-border-radius-600)"
+      },
+      "700": {
+        "padding": "var(--awds-space-1)",
+        "border-radius": "var(--awds-rounded-border-radius-700)"
+      },
+      "800": {
+        "padding": "var(--awds-space-1)",
+        "border-radius": "var(--awds-rounded-border-radius-800)"
       }
     },
     "profile-button": {
