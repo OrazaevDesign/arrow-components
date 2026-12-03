@@ -1,10 +1,10 @@
 {
   "component": "input",
-  "version": "1.0.21",
-  "contract_hash": "sha256:103a13e9ef85dad3cc0d0722ed0f96ee02ba5d5b320bca538155bdfbc75628c4",
-  "artifact_hash": "sha256:23612d7025050007b9ec2019723453a41c8b4f47ca9ea6bcdd953bbdadb273a9",
-  "visual_change": false,
-  "released_at": "2026-10-23T15:07:28.073Z",
+  "version": "1.3.2",
+  "contract_hash": "sha256:64a8d567504340b664e099f33b45fc5e25f1a80f4441d54fff52984ee4497ac8",
+  "artifact_hash": "sha256:7d8f6e6a7f1ae7caec64b31d53aba2f6e3f8cb9ad1831e83c9becac0610b48f8",
+  "visual_change": true,
+  "released_at": "2026-12-03T12:12:04.035Z",
   "own_values": [],
   "figma": {
     "file_key": "470rar5EfRm4n14vHMXbpc",
@@ -22,6 +22,16 @@
       "node_id": "23:5885",
       "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=23-5885",
       "figma_label": "input / light"
+    },
+    "clean": {
+      "node_id": "1559:193851",
+      "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=1559-193851",
+      "figma_label": "input / clean"
+    },
+    "contrast": {
+      "node_id": "1574:35",
+      "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=1574-35",
+      "figma_label": "input / contrast"
     },
     "success": {
       "node_id": "23:6033",
@@ -57,7 +67,9 @@
     300,
     400,
     500,
-    600
+    600,
+    700,
+    800
   ],
   "states": [
     "rest",
@@ -78,6 +90,8 @@
   "css_files": [
     "input-default.css",
     "input-light.css",
+    "input-clean.css",
+    "input-contrast.css",
     "input-success.css",
     "input-error.css",
     "input-autofill.css",
@@ -100,6 +114,8 @@
       "disabled"
     ],
     "matrix_sizes": [
+      800,
+      700,
       600,
       500,
       400,
@@ -123,6 +139,8 @@
         "options": [
           "default",
           "light",
+          "clean",
+          "contrast",
           "success",
           "error",
           "autofill",
@@ -187,14 +205,17 @@
     "--awds-control-font-size-300",
     "--awds-control-font-size-400",
     "--awds-control-font-size-600",
+    "--awds-control-font-size-800",
     "--awds-control-letter-spacing-200",
     "--awds-control-letter-spacing-300",
     "--awds-control-letter-spacing-400",
     "--awds-control-letter-spacing-600",
+    "--awds-control-letter-spacing-800",
     "--awds-control-line-height-200",
     "--awds-control-line-height-300",
     "--awds-control-line-height-400",
     "--awds-control-line-height-600",
+    "--awds-control-line-height-800",
     "--awds-font-family-system",
     "--awds-font-weight-regular",
     "--awds-motion-duration-state",
@@ -208,6 +229,8 @@
     "--awds-rounded-border-radius-50",
     "--awds-rounded-border-radius-500",
     "--awds-rounded-border-radius-600",
+    "--awds-rounded-border-radius-700",
+    "--awds-rounded-border-radius-800",
     "--awds-space-0-5",
     "--awds-space-1",
     "--awds-space-2",
@@ -217,16 +240,16 @@
     "--awds-space-4",
     "--awds-space-4-5",
     "--awds-space-5",
+    "--awds-space-5-5",
+    "--awds-space-6",
     "--awds-space-px",
     "--error-container-core",
     "--error-container-on",
     "--error-container-on-high",
     "--error-container-on-highest",
     "--error-container-on-low",
+    "--extended-transparent",
     "--focus-container-base",
-    "--focus-container-on-high",
-    "--focus-container-on-highest",
-    "--focus-dim",
     "--secondary-container-core",
     "--secondary-container-on",
     "--secondary-container-on-high",
@@ -242,6 +265,8 @@
     "--success-container-on-highest",
     "--success-container-on-low",
     "--surface-bright",
+    "--surface-on-highest",
+    "--surface-surface",
     "--tertiary-container-core",
     "--tertiary-container-on",
     "--tertiary-container-on-high",
@@ -416,8 +441,12 @@
       "input--50",
       "input--500",
       "input--600",
+      "input--700",
+      "input--800",
       "input--disabled",
       "input-autofill",
+      "input-clean",
+      "input-contrast",
       "input-default",
       "input-error",
       "input-ghost",
@@ -436,6 +465,8 @@
     "public_vars": [],
     "variants": [
       "autofill",
+      "clean",
+      "contrast",
       "default",
       "error",
       "ghost",
@@ -450,7 +481,9 @@
       "400",
       "50",
       "500",
-      "600"
+      "600",
+      "700",
+      "800"
     ],
     "states": [
       "active",

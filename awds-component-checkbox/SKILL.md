@@ -19,12 +19,15 @@ description: Checkbox ArrowDS (.checkbox).
 
 Наборы `selected` и `indeterminate` делят одну палитру `check-radio/selected` — различаются только глифом: галочка против черты. Своей группы ячеек у «частично выбран» в теме нет, и это замысел, а не пропуск.
 
+**Тона два.** Базовый — без класса, брендовая заливка `primary`. Контурный `contrast` — класс `.checkbox-contrast` на корне: обводка 1px ролью `secondary-on` (в светлой теме почти чёрная, в тёмной светлая), выбранный залит цветом обводки, галка — `secondary-core`. Палитра — `check-radio/contrast/{selected|unselected}`, в Figma три набора `checkbox / contrast / *`. Подробно — [references/checkbox-contrast.md](references/checkbox-contrast.md).
+
 ## Откуда берутся значения
 
 | Что | Источник | Где живёт |
 |---|---|---|
-| Цвета состояний (bg/chroma/border/color) | роли `rgb(var(--primary-*))`, `rgb(var(--secondary-container-*))` inline, с якорем ячейки `check-radio/{группа}/{свойство}-{состояние}` в той же строке | `references/checkbox.css` |
-| Кольцо фокуса | `var(--awds-focus-*)`, вариант Outside + Accent | слой `awds-component-focus-selection` |
+| Цвета состояний (bg/chroma/border/color) | роли `rgb(var(--primary-*))`, `rgb(var(--secondary-container-*))` inline, с якорем ячейки `check-radio/{группа}/{свойство}-{состояние}` в той же строке; у тона contrast — `rgb(var(--secondary-on*))`, `rgb(var(--extended-transparent))`, ячейки `check-radio/contrast/*` | `references/checkbox.css`, `references/checkbox-contrast.css` |
+| Толщина обводки | `--awds-checkbox-border-width`: `var(--awds-space-px)` (ячейка `outline/offset`, 1px) у обоих тонов; до 03.12.2026 у contrast было `var(--awds-space-0-5)` (`outline/width`, 2px) | те же файлы |
+| Кольцо фокуса | `var(--awds-focus-*)`, вариант Outside + Default: `var(--awds-focus-color)` = `surface-on-highest`, как у кнопок; до 03.12.2026 было Outside + Accent (`--awds-focus-color-accent`, плотное брендовое) | слой `awds-component-focus-selection` |
 | Размеры (padding/icon/rounded/gap) | `var(--awds-space-*)`, `var(--awds-rounded-*)` | ячейки `square/{N}/*`, якорь `#cell` в той же строке |
 | Гашение (opacity) | выключенное — `var(--awds-opacity-40)` (ячейка `opacity/control/disabled`), включённое — парное `var(--awds-opacity-100)` (ячейка `opacity/control/enabled`) | слой State темы, группа `opacity` |
 | Базовая палитра | RGB-триплеты ролей `--{role}` | `css-variables.css` сайта |
@@ -79,7 +82,7 @@ description: Checkbox ArrowDS (.checkbox).
 
 - Инпут остаётся настоящим и в потоке: клавиатура, скринридер, автозаполнение формы работают сами.
 - Чекбокс без видимой подписи обязан нести `aria-label` на `<label>`.
-- Фокус-кольцо приходит слоем [awds-component-focus-selection](../awds-component-focus-selection/SKILL.md), вариант **Outside + Accent**: полоса 1…3px снаружи бокса. Своих чисел компонент не держит — `focus-selection.css` подключается вместе с `checkbox.css`.
+- Фокус-кольцо приходит слоем [awds-component-focus-selection](../awds-component-focus-selection/SKILL.md), вариант **Outside + Default** (тёмное `surface-on-highest`, как у кнопок; до 03.12.2026 — Accent, плотное брендовое): полоса 1…3px снаружи бокса. Своих чисел компонент не держит — `focus-selection.css` подключается вместе с `checkbox.css`.
 - Disabled гасится `opacity: var(--awds-opacity-40)` (ячейка `opacity/control/disabled`) на всей обёртке — это макетное поведение, контраст подписи в этом состоянии заведомо ниже AA. Не используй disabled как способ «объяснить» недоступность: рядом нужен текст-причина.
 
 ## CSS-файл
@@ -87,10 +90,11 @@ description: Checkbox ArrowDS (.checkbox).
 | Вариант | Файл | Что внутри |
 |---|---|---|
 | default | `references/checkbox.css` | `.checkbox` base + 4 размера + все три набора × состояния |
+| contrast | `references/checkbox-contrast.css` | только цвета состояний и толщина обводки тона `.checkbox-contrast`; **подключается после `checkbox.css`**, без него не работает |
 
 ## Storybook
 
-Открой [references/preview.html](references/preview.html) локально (`file://`) — матрица размеров × состояний, переключатель типа и темы, живой интерактивный пример с indeterminate.
+Открой [references/preview.html](references/preview.html) локально (`file://`) — матрица размеров × состояний, переключатель тона, типа и темы, живой интерактивный пример с indeterminate.
 
 ## Refresh
 
@@ -105,7 +109,7 @@ ACB зайдёт в Figma по сохранённой ссылке (см. `compo
 ## Алгоритм использования
 
 1. Возьми разметку из [references/checkbox-default.md](references/checkbox-default.md) целиком — вместе с обеими иконками.
-2. Подключи `references/checkbox.css` (один раз глобально).
+2. Подключи `references/checkbox.css` (один раз глобально). Для контурного тона — ещё `references/checkbox-contrast.css` после него и класс `.checkbox-contrast` на корне.
 3. Убедись, что на странице есть DS-токены (`--awds-square-*`, `--awds-opacity-*`) и сайтовый `css-variables.css` с цветовыми ролями под классом `.theme-default.theme-light` на `<html>`.
 4. Добавь размерный модификатор `.checkbox--{N}` (если не указан — действует 400).
 5. Indeterminate ставится только из JS: `input.indeterminate = true`.

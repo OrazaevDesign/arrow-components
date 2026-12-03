@@ -1,5 +1,17 @@
 # switch — журнал версий
 
+## 1.1.1 — 2026-12-03 — PATCH · visual
+Кольцо фокуса — тон default (--awds-focus-color, surface-on-highest) вместо accent: тёмное, как у кнопок. Рамка тона contrast 1px (outline/offset) вместо 2px (outline/width) — единая толщина рамки кнопок и полей.
+Потребителю: Пересобрать секции в блоках (component-rollout). Разметка прежняя. Вид: кольцо фокуса тёмное вместо жёлтого; обводка contrast тоньше.
+
+## 1.1.0 — 2026-12-01 — MINOR · visual
+Тон contrast: контурный тумблер .switch-contrast, файл switch-contrast.css поверх switch.css — обводка трека 2px ролью secondary-on; выключенный: трек прозрачный, бегунок secondary-on, иконка — новая ячейка check-radio/contrast/unselected/color (secondary-core); включённый: трек secondary-on, бегунок secondary-core, иконка цветом трека. Наборы Figma switch / contrast / *. Толщина обводки вынесена в --awds-switch-border-width (база space-px, contrast space-0-5); сверка 100 ячеек — 0 расхождений
+Потребителю: Базовый тумблер не меняется. Контурный — класс switch-contrast на корне и switch-contrast.css после switch.css (секция блока: sync-component-css --variants contrast)
+
+## 1.0.12 — 2026-11-26 — PATCH
+Сверка с макетом: 50 ячеек, 0 расхождений, снимок геометрии обновлён. CSS прежний; в превью матрицы обёрнуты в .matrix-scroll — стенд не прокручивается вбок на 320 и 390.
+Потребителю: Ничего: CSS компонента не менялся.
+
 ## 1.0.11 — 2026-10-12 — PATCH · visual
 Hover под гейтом @media (hover: hover) and (pointer: fine): на таче состояние больше не залипает после тапа; transition на токенах движения вместо 0.15s ease-out; десктоп без изменений
 Потребителю: Секции в блоках догоняются пересборкой (component-rollout); на сайте ничего не меняется до перепубликации блоков

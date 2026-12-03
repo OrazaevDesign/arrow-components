@@ -41,9 +41,12 @@
 
    Кто какой вариант носит (снято с инстансов FocusSelection в самих компонентах):
      Outside + Default      button, button-area, button-overhung, checkbox, radio, switch,
-                            list-item, input/secondary, input-combi/secondary
-     outside + muted  input, input-combi, select, select-combi, textarea,
-                            uploader (кроме варианта secondary — он Default)
+                            list-item, input, input-combi, select, select-combi, textarea,
+                            textarea-combi, uploader — все тоны полей с 03.12.2026
+     Outside + muted        input-inline (поля формы до 03.12.2026 тоже носили muted,
+                            checkbox / radio / switch / input-ghost — accent; переведены
+                            на Default: брендовое кольцо на теме 4Partners жёлтое и на
+                            белом почти не читалось)
      Inside  + Default      table
    (button-area до 27.09.2026 стояла на Inside, в макете сейчас Outside — перечислена выше
    в Outside + Default.)

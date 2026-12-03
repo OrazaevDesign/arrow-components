@@ -1,5 +1,13 @@
 # uploader — журнал версий
 
+## 2.0.8 — 2026-12-03 — PATCH · visual
+Фокус тёмный, как у кнопок: рамка в фокусе у тонов default/light/success/error/autofill/clean — surface-on-highest вместо focus-dim (ячейки form-control/*/border-focus в студии), кольцо — тон default (--awds-focus-color) вместо muted.
+Потребителю: Пересобрать секции в блоках (component-rollout). Разметка прежняя. Вид: в фокусе рамка и кольцо тёмные вместо жёлтых.
+
+## 2.0.7 — 2026-11-26 — PATCH
+Сверка с макетом: 7 ячеек, расхождений 0, снимок геометрии обновлён. Превью: таблица размеров в обёртке .matrix-scroll, стенд не прокручивается вбок на 320–1488.
+Потребителю: Ничего: CSS компонента прежний.
+
 ## 2.0.6 — 2026-09-29 — PATCH · visual
 Ячейки состояния Focus перенаправлены в студии с роли primary на новую роль focus (form-control/*-focus, focus-selection/outlineVariant|outlineAccent, tab/selected/border-focus); код догнал (arrow-studio-sync).
 Потребителю: Ничего делать не нужно. Вид: на темах, где focus = primary, без изменений; на shopotam поле и кольцо в фокусе стали синими вместо красного, чтобы не читаться как ошибка.

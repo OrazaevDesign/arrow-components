@@ -37,16 +37,16 @@
 |---|---|---|---|---|
 | Rest | `transparent` | `transparent` | `secondary-container-on-highest` | `secondary-container-on-high` |
 | Hover | `transparent` | `transparent` | `secondary-container-on-highest` | `secondary-container-on-high` |
-| Focus | `transparent` | `transparent` | `primary-container-on-highest` | `primary-container-on-high` |
+| Focus | `transparent` | `transparent` | `secondary-container-on-highest` | `secondary-container-on-high` |
 | Active | `transparent` | `transparent` | `secondary-container-on-highest` | `secondary-container-on-high` |
 
-Плейсхолдер: `secondary-container-on-high` → `primary-container-on-high`.
+Плейсхолдер: `secondary-container-on-high` во всех состояниях, в фокусе тоже (до 03.12.2026 в фокусе уходил в `focus-container-on-high`). Текст и шеврон в фокусе тоже остаются ролями покоя.
 
 ## Замечания
 
 **Hover и Active в макете равны Rest** — правил для них в CSS нет вовсе. То есть на наведение вариант **не отвечает ничем**, а это заметный минус для обнаруживаемости. Если контрол должен отзываться, бери `light`.
 
-**При фокусе фон и рамка тоже не появляются** — меняются только цвета текста и шеврона, и загорается кольцо. Кольцо здесь единственный видимый контур, поэтому не отключай его своими стилями.
+**При фокусе фон и рамка тоже не появляются**, цвета текста и шеврона остаются как в покое — загорается только кольцо. Кольцо здесь единственный видимый контур, поэтому не отключай его своими стилями.
 
 **Тач-цель.** Прозрачный контрол легко сделать слишком узким: следи, чтобы область нажатия оставалась не меньше 44px по высоте — бери размер 500 или 600.
 
@@ -56,7 +56,7 @@
 
 ## Геометрия, слоты, попап, доступность
 
-Общие для всех вариантов и описаны в [SKILL.md](../SKILL.md): высота `2 × padding + line-height`, семь размеров, шеврон-псевдоэлемент, переключение горизонтали текста, слой `@supports (appearance: base-select)` с пунктами на `list-item`, кольцо фокуса `primary-core` при 50%.
+Общие для всех вариантов и описаны в [SKILL.md](../SKILL.md): высота `2 × padding + line-height`, семь размеров, шеврон-псевдоэлемент, переключение горизонтали текста, слой `@supports (appearance: base-select)` с пунктами на `list-item`, кольцо фокуса `surface-on-highest`, как у кнопок.
 
 ## Refresh
 

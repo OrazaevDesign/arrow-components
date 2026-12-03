@@ -87,11 +87,11 @@
 | Rest | `bg secondary-container-core`, рамка `secondary-container-on-low`, текст `secondary-container-on-highest`, метка и шеврон `secondary-container-on-high` | `.scombi-default` |
 | Hover | только рамка → `secondary-container-on` | `:hover:not(:focus-within):has(.scombi__field:enabled)` |
 | Active | рамка возвращается к `secondary-container-on-low` (в макете Active = Rest; правило нужно, чтобы отменить hover при нажатии) | `:active:not(:focus-within):has(…)` |
-| Focus | `bg primary-container-base`, рамка `primary-dim`, текст `primary-container-on-highest`, метка и шеврон `primary-container-on-high` + кольцо | `:focus-within` |
+| Focus | `bg focus-container-base`, рамка `surface-on-highest`, текст, метка и шеврон как в Rest (до 03.12.2026 — `focus-container-on-*`) + кольцо | `:focus-within` |
 | Открыт список | то же, что Focus | `@supports` + `:has(.scombi__field:open)` |
 | Disabled | Rest + `opacity: var(--awds-state-opacity-control-disabled)` | `:has(.scombi__field:disabled)` |
 
-Кольцо фокуса: `outline: var(--awds-focus-width) solid var(--awds-focus-color-muted)`, `outline-offset: var(--awds-focus-offset)` — как у `select`, `input` и `input-combi`, и в отличие от остального набора (там `surface-on-highest` без альфы).
+Кольцо фокуса: `outline: var(--awds-focus-width) solid var(--awds-focus-color)`, `outline-offset: var(--awds-focus-offset)` — тёмное `surface-on-highest` без альфы, как у кнопок и всего набора. До 03.12.2026 у полей было `--awds-focus-color-muted` (брендовое при 50%).
 
 Отдельное правило на `:open` нужно потому, что под `base-select` при раскрытии фокус уходит в `<option>` и `:focus-within` на обёртке становится ложным.
 
@@ -115,6 +115,8 @@
 
 | Size | padding | input-top | input-bottom | label-top | значение | метка | высота | полоса шеврона |
 |---|---|---|---|---|---|---|---|---|
+| 800 | 20 | 28 | 12 | 12 | 18/24 | 13/16 | 64 | 64 |
+| 700 | 18 | 24 | 12 | 8 | 18/24 | 13/16 | 60 | 60 |
 | 600 | 16 | 24 | 8 | 8 | 16/20 | 12/16 | 52 | 52 |
 | 500 | 12 | 20 | 4 | 4 | 16/20 | 12/16 | 44 | 44 |
 | 400 | 10 | 16 | 4 | 4 | 14/20 | 11/16 | 40 | 40 |
@@ -132,6 +134,6 @@
 
 ## Проверено
 
-Headless Chromium, `getComputedStyle` + `getBoundingClientRect`: 48 экземпляров (4 размера × 4 раскладки слотов × {пусто, выбрано, disabled}), 624 замера, 0 расхождений с макетом. Отдельно вживую: hover (рамка `secondary-container-on`, фон не двигается), настоящий фокус (белый фон, брендовая рамка, кольцо `rgba(250,216,20,.5)` с offset 1), раскрытый попап (панель по ширине контрола, пустой пункт скрыт, пункт 40px с заголовком 14/20 при контроле 500).
+Headless Chromium, `getComputedStyle` + `getBoundingClientRect`: 48 экземпляров (4 размера × 4 раскладки слотов × {пусто, выбрано, disabled}), 624 замера, 0 расхождений с макетом. Отдельно вживую: hover (рамка `secondary-container-on`, фон не двигается), настоящий фокус (белый фон, брендовая рамка, кольцо `rgba(250,216,20,.5)` с offset 1 — замер до 03.12.2026; теперь рамка и кольцо `surface-on-highest`), раскрытый попап (панель по ширине контрола, пустой пункт скрыт, пункт 40px с заголовком 14/20 при контроле 500).
 
 Гоча замеров: цветовые аккумуляторы зарегистрированы через `@property` и анимируются — чтение `getComputedStyle` на первом кадре после `focus()` отдаёт ещё старый цвет. Мерить с задержкой ~400 мс.

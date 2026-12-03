@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../../arrow-design-system/references/derived.css">
   <link rel="stylesheet" href="../../awds-component-focus-selection/references/focus-selection.css">
   <link rel="stylesheet" href="./switch.css">
+  <link rel="stylesheet" href="./switch-contrast.css">
 
   <style>
     body {
@@ -34,6 +35,7 @@
       background: rgb(var(--surface-container-lowest) / 1); color: inherit; cursor: pointer;
     }
 
+    .matrix-scroll { overflow-x: auto; }
     table.matrix {
       border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; width: 100%; max-width: 720px;
@@ -93,21 +95,53 @@
       --awds-switch-icon-color: rgb(var(--primary-core));
     }
     .switch.is-focus > .switch__input + .switch__track {
-      outline: var(--awds-focus-width) solid var(--awds-focus-color);
+      outline: var(--awds-focus-width) solid var(--awds-focus-color-accent);
       outline-offset: var(--awds-focus-offset);
+    }
+
+    /* Зеркала тона contrast — те же правила, что в switch-contrast.css. */
+    .switch.switch-contrast.is-hover > .switch__input:enabled + .switch__track {
+      --awds-switch-bg:         rgb(var(--extended-transparent));
+      --awds-switch-chroma:     rgb(var(--extended-transparent));
+      --awds-switch-border:     rgb(var(--secondary-on-dim));
+      --awds-switch-icon-color: rgb(var(--secondary-core));
+    }
+    .switch.switch-contrast.is-active > .switch__input:enabled + .switch__track {
+      --awds-switch-bg:         rgb(var(--extended-transparent));
+      --awds-switch-chroma:     rgb(var(--extended-transparent));
+      --awds-switch-border:     rgb(var(--secondary-on));
+      --awds-switch-icon-color: rgb(var(--secondary-core));
+    }
+    .switch.switch-contrast.is-hover > .switch__input:enabled:checked + .switch__track {
+      --awds-switch-bg:         rgb(var(--secondary-on-dim));
+      --awds-switch-chroma:     rgb(var(--secondary-on-dim));
+      --awds-switch-border:     rgb(var(--secondary-on-dim));
+      --awds-switch-icon-color: rgb(var(--secondary-on-dim));
+    }
+    .switch.switch-contrast.is-active > .switch__input:enabled:checked + .switch__track {
+      --awds-switch-bg:         rgb(var(--secondary-on));
+      --awds-switch-chroma:     rgb(var(--secondary-on));
+      --awds-switch-border:     rgb(var(--secondary-on));
+      --awds-switch-icon-color: rgb(var(--secondary-on));
     }
   </style>
 </head>
 <body>
 
   <h1>switch / storybook</h1>
-  <p class="sub">Тумблер на нативном <code>&lt;input type="checkbox" role="switch"&gt;</code>. В Figma выбранность — имя набора (<code>switch / selected</code>, <code>/ unselected</code>), а иконки — булев <code>show-icon</code> у части ручки; в коде первое это состояние инпута, второе — <b>наличие иконок в разметке</b>, отдельного CSS-класса нет. Ступени <code>Size</code> 200–600. Геометрия из токенов: трек = <code>switch-width × (icon + 2×padding)</code>, круг = <code>icon − 2×space-0.5</code>, ход = <code>switch-width − 2×padding − icon</code>. Иконка внутри бегунка выбита <b>цветом трека</b>, поэтому на hover уезжает вместе с фоном.</p>
+  <p class="sub">Тумблер на нативном <code>&lt;input type="checkbox" role="switch"&gt;</code>. В Figma выбранность — имя набора (<code>switch / selected</code>, <code>/ unselected</code>), а иконки — булев <code>show-icon</code> у части ручки; в коде первое это состояние инпута, второе — <b>наличие иконок в разметке</b>, отдельного CSS-класса нет. Ступени <code>Size</code> 200–600. Геометрия из токенов: трек = <code>switch-width × (icon + 2×padding)</code>, круг = <code>icon − 2×space-0.5</code>, ход = <code>switch-width − 2×padding − icon</code>. Иконка внутри бегунка выбита <b>цветом трека</b>, поэтому на hover уезжает вместе с фоном. Тон <code>contrast</code> (класс <code>.switch-contrast</code>, файл <code>switch-contrast.css</code> поверх базового) — контур 2px ролью <code>secondary-on</code>; у выключенного трек прозрачный, бегунок тёмный, иконка светлая (своя ячейка <code>unselected/color</code>).</p>
 
   <div class="toolbar">
     <label>Тема:
       <select id="theme">
         <option value="light">light</option>
         <option value="dark">dark</option>
+      </select>
+    </label>
+    <label>Тон:
+      <select id="tone">
+        <option value="">default</option>
+        <option value="contrast">contrast</option>
       </select>
     </label>
     <label>Тип:
@@ -132,20 +166,24 @@
   </div>
 
   <h2>Размер × состояние</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr><th style="width:80px;">Size</th><th>Rest</th><th>Hover</th><th>Focus</th><th>Active</th><th>Disabled</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>Выбранность × иконки (Size 600, Rest)</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="cross">
     <thead>
       <tr><th style="width:140px;">Набор</th><th>show-icon выкл</th><th>show-icon вкл</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>В контексте — настройки (живой интерактив)</h2>
   <div class="ctx" id="ctx"></div>
@@ -176,7 +214,8 @@
       const mirror   = (state === 'rest' || state === 'disabled') ? '' : ' is-' + state;
       const checked  = type === 'selected' ? ' checked' : '';
       const disabled = state === 'disabled' ? ' disabled' : '';
-      return '<label class="switch switch--' + size + mirror + '">' +
+      const tone     = document.querySelector('#tone').value ? ' switch-' + document.querySelector('#tone').value : '';
+      return '<label class="switch switch--' + size + tone + mirror + '">' +
              '<input class="switch__input" type="checkbox" role="switch" tabindex="-1" style="pointer-events:none"' + checked + disabled + '>' +
              '<span class="switch__track">' + handle(withIcons) + '</span></label>';
     }
@@ -214,6 +253,12 @@
 
     document.querySelector('#type').addEventListener('change', renderMatrix);
     document.querySelector('#variant').addEventListener('change', renderMatrix);
+    // Тон перерисовывает обе таблицы и переключает класс у живых примеров.
+    document.querySelector('#tone').addEventListener('change', (e) => {
+      document.querySelectorAll('#ctx .switch').forEach(c => c.classList.toggle('switch-contrast', e.target.value === 'contrast'));
+      renderMatrix();
+      renderCross();
+    });
     document.querySelector('#theme').addEventListener('change', (e) => {
       document.documentElement.classList.remove('theme-light', 'theme-dark');
       document.documentElement.classList.add('theme-' + e.target.value);

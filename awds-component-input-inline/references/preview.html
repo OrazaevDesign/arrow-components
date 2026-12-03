@@ -59,6 +59,7 @@
       background: rgb(var(--surface-container-lowest) / 1); color: inherit; cursor: pointer;
     }
 
+    .matrix-scroll { overflow-x: auto; }
     table.matrix {
       border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; width: 100%;
@@ -79,7 +80,7 @@
     /* Ширину полю в матрице задаёт ячейка: у компонента width 100%. */
     table.matrix td .iinline { max-width: 180px; }
 
-    .context { display: grid; gap: 16px; max-width: 720px; }
+    .context { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 720px; }
     .context .row {
       padding: 16px 18px; background: rgb(var(--surface-container-lowest) / 1); border-radius: 12px;
     }
@@ -118,20 +119,24 @@
   </div>
 
   <h2>Тона × состояния (ступень 400)</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr><th style="width:120px;">Тон</th><th>Rest</th><th>Hover</th><th>Focus</th><th>Active</th><th>Disabled</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>Ступени (тон default)</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="sizes">
     <thead>
       <tr><th style="width:120px;">Класс</th><th>Поле</th><th>Кегль / межстрочник</th><th>Высота</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>В контексте</h2>
   <div class="context">
@@ -172,10 +177,12 @@
 
   <h2>Самопроверка</h2>
   <p class="sub">Сверяет вычисленные значения с макетом: кегль и высота по каждой ступени.</p>
+  <div class="matrix-scroll">
   <table class="matrix" id="selftest">
     <thead><tr><th style="width:120px;">Ступень</th><th>Ожидается</th><th>Получилось</th><th style="width:90px;">Итог</th></tr></thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <script>
     const VARIANTS = ['default', 'success', 'error'];

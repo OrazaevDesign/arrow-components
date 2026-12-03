@@ -94,7 +94,7 @@
       background: rgb(var(--primary-core) / 1); color: rgb(var(--primary-on) / 1);
     }
     .live-field {
-      font: inherit; padding: 10px 14px; box-sizing: border-box; width: 280px;
+      font: inherit; padding: 10px 14px; box-sizing: border-box; width: 280px; max-width: 100%;
       border-radius: var(--awds-rounded-400-smooth, 8px);
       border: 1px solid rgb(var(--primary-dim) / 1);
       background: rgb(var(--surface-bright) / 1); color: inherit;
@@ -106,6 +106,8 @@
     }
     .live-hint { color: rgb(var(--surface-on) / 1); font-size: 13px; }
 
+    /* Широкие таблицы прокручиваются в своей обёртке, а не растягивают страницу. */
+    .matrix-scroll { overflow-x: auto; max-width: 820px; }
     table.verify { border-collapse: collapse; width: 100%; max-width: 820px; font-size: 13px; }
     table.verify th, table.verify td {
       padding: 8px 12px; text-align: left;
@@ -132,12 +134,14 @@
   </div>
 
   <h2>Var × Type (кольцо показано принудительно)</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr><th style="width:170px;">tone</th><th>offset=outside — offset 1px</th><th>offset=inside — offset −2px</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>Живой фокус (нажимай Tab)</h2>
   <div class="live">
@@ -150,10 +154,12 @@
 
   <h2>Сверка с макетом (числа, не глаза)</h2>
   <p class="sub">Ожидаемое снято с 54 ячеек Figma: <code>Outside</code> — прямоугольник 34×34 при контроле 32×32 (на 1px наружу), stroke 2px OUTSIDE; <code>Inside</code> — прямоугольник по контуру, stroke 2px INSIDE. Фактическое читается из <code>getComputedStyle</code>.</p>
+  <div class="matrix-scroll">
   <table class="verify" id="verify">
     <thead><tr><th>Проверка</th><th>Макет</th><th>Computed</th><th>Итог</th></tr></thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <script>
     const VARS = [

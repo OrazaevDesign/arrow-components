@@ -48,7 +48,7 @@ description: Select Combi ArrowDS (.scombi).
 |---|---|---|---|
 | Что делает | выбор из списка | выбор из списка | ввод текста |
 | Подпись | снаружи, `<label>` над контролом | внутри рамки, уезжает наверх | внутри рамки, уезжает наверх |
-| Размеров | 7 (50…600) | **4** (300…600) | 4 (300…600) |
+| Размеров | 9 (50…800) | **6** (300…800) | 6 (300…800) |
 | Метка уезжает | — | по выбранному значению | по фокусу **или** значению |
 | Вертикаль поля | симметричная (`padding`) | асимметричная (`input-top` / `input-bottom`) | асимметричная |
 
@@ -59,7 +59,7 @@ description: Select Combi ArrowDS (.scombi).
 | Что | Источник | Где живёт |
 |---|---|---|
 | Цвета состояний (bg/border/текст/метка/шеврон/иконка) | `rgb(var(--secondary-container-*))`, `rgb(var(--primary-container-*))`, `rgb(var(--surface-bright))` inline | `references/select-combi-default.css` |
-| Фокус-кольцо | `rgb(var(--primary-core) / var(--awds-opacity-50))`, offset 1 | Figma `focus-selection/outlineVariant` + `opacity/50` |
+| Фокус-кольцо | `var(--awds-focus-color)` (= `surface-on-highest`), 2px, offset 1 — как у кнопок | Figma `focus-selection/outline`; до 03.12.2026 было `rgb(var(--primary-core) / var(--awds-opacity-50))` (`outlineVariant` + `opacity/50`) |
 | Геометрия (padding/icon/rounded) | `var(--awds-rectangle-{N}-*)` | `component-token-map.json` → `map.size.rectangle` |
 | Горизонтальный отступ текста и метки | `var(--awds-rectangle-{N}-text-gap)`, а со слотом — `padding` | Figma: проп `Padding Icon` у `Content Combi Input` |
 | Вертикаль поля и метки | `var(--awds-rectangle-{N}-combi-{input-top , input-bottom , label-top})` | там же, ветка `combi` |
@@ -91,10 +91,14 @@ description: Select Combi ArrowDS (.scombi).
 |---|---|---|---|---|---|
 | `scombi--300` | 36px | 14/20 | 11/16 | ступень 200 | Плотные формы |
 | `scombi--400` | 40px | 14/20 | 11/16 | ступень 300 | **По умолчанию** — обычные формы |
-| `scombi--500` | 48px | 16/20 | 12/16 | ступень 400 | Ключевые поля |
+| `scombi--500` | 44px | 16/20 | 12/16 | ступень 400 | Ключевые поля |
 | `scombi--600` | 52px | 16/20 | 12/16 | ступень 500 | Тач-интерфейсы, крупные формы |
+| `scombi--700` | 60px | 18/24 | 13/16 | ступень 600 | Крупная форма рядом с кнопкой `btn--700` |
+| `scombi--800` | 64px | 18/24 | 13/16 | ступень 600 | В одну строку с кнопкой `btn--800` |
 
-**Размеров четыре, а не семь.** У `50/100/200` combi-токены в css-global стоят в `space-0`: на высоте 32/24/20 px метке некуда уезжать. Нужен контрол меньше 36px — бери `awds-component-select` с подписью снаружи.
+Ступени 700 и 800 добавлены 30.11.2026 вслед за кнопкой, `input-combi` и `select`. Метки и отступы — как у `input-combi`, включая исключение на 700 (8 / 24 / 12). Пункт списка на обеих — ступень 600: в макете `dropdown` выше 600 нет.
+
+**Размеров шесть, а не девять.** У `50/100/200` combi-токены в css-global стоят в `space-0`: на высоте 32/24/20 px метке некуда уезжать. Нужен контрол меньше 36px — бери `awds-component-select` с подписью снаружи.
 
 Высота не задаётся явно и **совпадает с обычным селектом того же размера**: строку значения сдвигают вниз на Δ и ровно на столько же поднимают низ. Ширина — `100%`; 320px в макете это ширина демо-фрейма.
 
@@ -102,9 +106,9 @@ description: Select Combi ArrowDS (.scombi).
 
 1. **Написать текст в пустой `<option>`.** Классическая ошибка переноса из обычного селекта, где там стоит «Выберите город». Здесь этот текст ляжет ровно под метку — в покое читаются две подписи разом. Пункт должен быть пустым; подпись уже есть.
 2. **Высоту держит `__body`, а не поле.** У пустого варианта текста нет вовсе, `content-box` у `<select>` нулевой, и контрол схлопывается до 32/28/20/16 (замерено). Поэтому `min-block-size` стоит на теле; переносить его на поле нельзя — строка значения уедет к центру раздутого бокса.
-3. **Типографика метки — ручной маппинг, единственный в компоненте.** Взяты `control-200` (500/600) и `control-100` (300/400) по совпадению всех трёх свойств: font-size, line-height **и** letter-spacing. Не подменяй на `typography-*`: там на тех же номерах другой line-height.
+3. **Типографика метки — ручной маппинг, единственный в компоненте.** Взяты `control-300` (700/800), `control-200` (500/600) и `control-100` (300/400) по совпадению всех трёх свойств: font-size, line-height **и** letter-spacing. Не подменяй на `typography-*`: там на тех же номерах другой line-height.
 4. **Горизонтальный отступ — `text-gap`, если с этой стороны нет иконки**, и метка обязана ехать вместе с текстом. Справа у селекта всегда `padding`: там шеврон. Если переключить только поле, метка при уезде прыгнет по горизонтали.
-5. **Фокус гасит hover через `:not(:focus-within)`, а не порядком правил.** `:has()` в hover-селекторе даёт (0,5,0) против (0,2,0) у `:focus-within` — без `:not()` наведение на сфокусированный контрол подменяло бы брендовую рамку серой.
+5. **Фокус гасит hover через `:not(:focus-within)`, а не порядком правил.** `:has()` в hover-селекторе даёт (0,5,0) против (0,2,0) у `:focus-within` — без `:not()` наведение на сфокусированный контрол подменяло бы тёмную рамку фокуса серой.
 
 ## Раскрытый список
 
@@ -126,7 +130,7 @@ description: Select Combi ArrowDS (.scombi).
 
 ## Варианты
 
-Шесть — весь набор семейства. Палитра `form-control/*` общая с `select`, `input` и `input-combi`: рядом в одной форме контролы совпадают по цвету. `secondary` тут нет, в отличие от полей ввода, — у выбора из списка его нет и в макете.
+Семь — весь набор семейства. Палитра `form-control/*` общая с `select`, `input` и `input-combi`: рядом в одной форме контролы совпадают по цвету. `secondary` тут нет, в отличие от полей ввода, — у выбора из списка его нет и в макете.
 
 Выбор варианта — от **фона, на котором стоит контрол**, а не от важности поля:
 
@@ -134,6 +138,8 @@ description: Select Combi ArrowDS (.scombi).
 |---|---|---|---|
 | **default** | `.scombi-default` | `secondary-container-core` — серый | Контрол на белой странице |
 | **light** | `.scombi-light` | `surface-bright` — белый | Контрол на сером блоке: карточка, панель фильтров, модалка |
+| **clean** | `.scombi-clean` | `surface-bright`, рамка в цвет фона | Поле на сером блоке без лишней линии: рамка в цвет фона, на hover темнеет фон, рамка проявляется только в фокусе |
+| **contrast** | `.scombi-contrast` | прозрачный, рамка `secondary-on` | Контурное поле, как checkbox / radio / switch contrast: рамка 1px `secondary-on` (светлая тема — почти чёрная, тёмная — светлая), фон прозрачный, в фокусе рамка остаётся контурной |
 | **success** | `.scombi-success` | `success-container-core` — зелёный | Выбор прошёл проверку |
 | **error** | `.scombi-error` | `error-container-core` — красный | Выбор недопустим или обязательный не сделан |
 | **autofill** | `.scombi-autofill` | `tertiary-container-core` — синий | Значение подставило приложение, а не пользователь |
@@ -144,9 +150,11 @@ description: Select Combi ArrowDS (.scombi).
 **Два варианта ведут себя не как все**, и это сверено по ячейкам макета:
 
 - **ghost** — на hover и active **ничего не подсвечивается** (все три ячейки прозрачны), поэтому правил в CSS нет намеренно. С плавающей меткой он опаснее, чем у обычного селекта: в покое видны только серая метка и шеврон.
-- **light** — фокус **не меняет фон**: он и в покое `surface-bright`. Меняются рамка и цвета текста.
+- **light** — фокус **не меняет фон**: он и в покое `surface-bright`. Меняется только рамка, цвета текста с 03.12.2026 остаются как в покое.
+- **clean** — как light, но рамка в цвет фона: на hover темнеет **фон** (`surface-surface`), рамка проявляется только в фокусе — тёмной `surface-on-highest`.
+- **contrast** — контурное поле: фон прозрачный (`extended-transparent`), рамка 1px `secondary-on`; на hover рамка `secondary-on-dim`, в фокусе рамка остаётся `secondary-on`, фокус показывает кольцо. Тон заведён 01.12.2026, как у checkbox / radio / switch; до 03.12.2026 рамка была 2px (шаг `outline/width`).
 
-У остальных четырёх при фокусе подсветка (зелёная / красная / синяя / серая) **полностью уступает брендовой** — пока пользователь в контроле, важнее «где я», а не «что со значением».
+У остальных четырёх при фокусе подсветка (зелёная / красная / синяя / серая) **полностью уступает фокусной** (фон `focus-container-base`, рамка `surface-on-highest`; текст, метка, шеврон и иконки с 03.12.2026 остаются ролями тона, как в покое) — пока пользователь в контроле, важнее «где я», а не «что со значением».
 
 Цвета живут на классе варианта, база `.scombi` бесцветна (как `.btn` / `.btn-primary` у кнопки), поэтому класс варианта обязателен: `class="scombi scombi-default scombi--400"`.
 
@@ -154,12 +162,14 @@ description: Select Combi ArrowDS (.scombi).
 |---|---|---|
 | default | `references/select-combi-default.css` | [select-combi-default.md](references/select-combi-default.md) |
 | light | `references/select-combi-light.css` | [select-combi-light.md](references/select-combi-light.md) |
+| clean | `references/select-combi-clean.css` | [select-combi-clean.md](references/select-combi-clean.md) |
+| contrast | `references/select-combi-contrast.css` | [select-combi-contrast.md](references/select-combi-contrast.md) |
 | success | `references/select-combi-success.css` | [select-combi-success.md](references/select-combi-success.md) |
 | error | `references/select-combi-error.css` | [select-combi-error.md](references/select-combi-error.md) |
 | ghost | `references/select-combi-ghost.css` | [select-combi-ghost.md](references/select-combi-ghost.md) |
 | autofill | `references/select-combi-autofill.css` | [select-combi-autofill.md](references/select-combi-autofill.md) |
 
-Каждый файл **самодостаточен**: содержит базу `.scombi` (побайтово одинаковую), четыре размера, слой попапа, свой блок варианта и reduced-motion. Подключается только нужный вариант; если нужны несколько — несколько файлов, дублирующаяся база безвредна.
+Каждый файл **самодостаточен**: содержит базу `.scombi` (побайтово одинаковую), шесть размеров, слой попапа, свой блок варианта и reduced-motion. Подключается только нужный вариант; если нужны несколько — несколько файлов, дублирующаяся база безвредна.
 
 ## Storybook
 

@@ -16,7 +16,7 @@
 
 Палитра покоя — роли `success-container-*`. Hover двигает рамку в `success-container-on`, active возвращает к `on-low`.
 
-**При фокусе зелёная подсветка полностью уступает брендовой** — так в макете: пока пользователь пишет, важнее «где я», а не «что со значением».
+**При фокусе зелёные фон и рамка уступают фокусным**, текст остаётся ролями `success-container-*` (с 03.12.2026) — так в макете: пока пользователь пишет, важнее «где я», а не «что со значением».
 
 Всё остальное — разметка, семь размеров, высота в три строки, ручка ресайза и модификатор `.txa--fixed`, геометрия, доступность — совпадает с Default и описано в [textarea-default.md](textarea-default.md).
 
@@ -38,7 +38,7 @@
 | Rest | `.txa-success` |
 | Hover | `.txa-success:hover:not(:focus-within):has(.txa__field:enabled)` |
 | Active | `.txa-success:active:not(:focus-within):has(.txa__field:enabled)` |
-| Focus | `.txa-success:focus-within — брендовая подсветка` |
+| Focus | `.txa-success:focus-within — фон focus-container-base, рамка surface-on-highest, текст как в покое` |
 | Disabled | `.txa:has(.txa__field:disabled)` — на базе, общее для вариантов |
 
 Ручка ресайза отдельного правила не имеет: она красится `--awds-txa-color` этого варианта при opacity 30% и меняет цвет вместе с текстом.

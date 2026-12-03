@@ -18,12 +18,15 @@ description: Radio ArrowDS (.radio).
 
 Взаимное исключение, стрелки клавиатуры и «нельзя снять выбор кликом» дают **общий `name`** у инпутов группы — это поведение платформы, не CSS. Одна радиокнопка вне группы — почти всегда ошибка выбора контрола (нужен checkbox).
 
+**Тона два.** Базовый — без класса, брендовая заливка `primary`. Контурный `contrast` — класс `.radio-contrast` на корне: обводка 1px ролью `secondary-on` (в светлой теме почти чёрная, в тёмной светлая), выбранный залит цветом обводки, точка — `secondary-core`. Палитра `check-radio/contrast/*` общая с чекбоксом, в Figma два набора `radio / contrast / *`. Подробно — [references/radio-contrast.md](references/radio-contrast.md).
+
 ## Откуда берутся значения
 
 | Что | Источник | Где живёт |
 |---|---|---|
-| Цвета состояний (bg/chroma/border/color) | `rgb(var(--primary-*))`, `rgb(var(--secondary-container-*))` inline | `references/radio.css` |
-| Кольцо фокуса | `var(--awds-focus-*)`, вариант Outside + Accent | слой `awds-component-focus-selection` |
+| Цвета состояний (bg/chroma/border/color) | `rgb(var(--primary-*))`, `rgb(var(--secondary-container-*))` inline; у тона contrast — `rgb(var(--secondary-on*))`, `rgb(var(--extended-transparent))`, ячейки `check-radio/contrast/*` | `references/radio.css`, `references/radio-contrast.css` |
+| Толщина обводки | `--awds-radio-border-width`: `var(--awds-space-px)` (ячейка `outline/offset`, 1px) у обоих тонов; до 03.12.2026 у contrast было `var(--awds-space-0-5)` (`outline/width`, 2px) | те же файлы |
+| Кольцо фокуса | `var(--awds-focus-*)`, вариант Outside + Default: `var(--awds-focus-color)` = `surface-on-highest`, как у кнопок; до 03.12.2026 было Outside + Accent (`--awds-focus-color-accent`, плотное брендовое) | слой `awds-component-focus-selection` |
 | Размеры (padding/icon/gap) | `var(--awds-square-{N}-*)` | `component-token-map.json` → `map.size.square` |
 | Скругление | `var(--awds-rounded-border-radius-full)` — фиксированное, не размерное | Figma `border-radius/full` |
 | Гашение (opacity) | выключенное — `var(--awds-state-opacity-control-disabled)` (40%), включённое — парное `var(--awds-state-opacity-control-enabled)` (100%) | слой State темы, группа `opacity` |
@@ -85,7 +88,7 @@ description: Radio ArrowDS (.radio).
 - Инпут остаётся настоящим и в потоке: группировка по `name`, стрелки клавиатуры, скринридер и отправка формы работают сами.
 - Группе нужен заголовок: `<fieldset>` + `<legend>` либо `role="radiogroup"` + `aria-labelledby`.
 - Радиокнопка без видимой подписи обязана нести `aria-label` на `<label>`.
-- Фокус-кольцо приходит слоем [awds-component-focus-selection](../awds-component-focus-selection/SKILL.md), вариант **Outside + Accent**: полоса 1…3px снаружи круга. Своих чисел компонент не держит — `focus-selection.css` подключается вместе с `radio.css`.
+- Фокус-кольцо приходит слоем [awds-component-focus-selection](../awds-component-focus-selection/SKILL.md), вариант **Outside + Default** (тёмное `surface-on-highest`, как у кнопок; до 03.12.2026 — Accent, плотное брендовое): полоса 1…3px снаружи круга. Своих чисел компонент не держит — `focus-selection.css` подключается вместе с `radio.css`.
 - Disabled гасится `opacity: var(--awds-state-opacity-control-disabled)` на всей обёртке — макетное поведение, контраст подписи в этом состоянии заведомо ниже AA. Рядом нужен текст-причина, а не только серость.
 - Ставь `checked` на разумный вариант по умолчанию: группа без выбора заставляет пользователя угадывать, а «снять всё» он потом не сможет.
 
@@ -94,10 +97,11 @@ description: Radio ArrowDS (.radio).
 | Вариант | Файл | Что внутри |
 |---|---|---|
 | default | `references/radio.css` | `.radio` base + 4 размера + оба набора × состояния + `.radio-group` |
+| contrast | `references/radio-contrast.css` | только цвета состояний и толщина обводки тона `.radio-contrast`; **подключается после `radio.css`**, без него не работает |
 
 ## Storybook
 
-Открой [references/preview.html](references/preview.html) локально (`file://`) — матрица размеров × состояний, переключатели типа, темы и мода скругления (проверка, что круг остаётся кругом), живые группы с общим `name`.
+Открой [references/preview.html](references/preview.html) локально (`file://`) — матрица размеров × состояний, переключатели тона, типа, темы и мода скругления (проверка, что круг остаётся кругом), живые группы с общим `name`.
 
 ## Refresh
 
@@ -113,7 +117,7 @@ ACB зайдёт в Figma по сохранённой ссылке (см. `compo
 
 1. Проверь, что нужен именно radio: **один** вариант из нескольких, отказаться нельзя. Иначе — checkbox или switch.
 2. Возьми разметку группы из [references/radio-default.md](references/radio-default.md) — вместе с `<fieldset>`/`<legend>` и общим `name`.
-3. Подключи `references/radio.css` (один раз глобально).
+3. Подключи `references/radio.css` (один раз глобально). Для контурного тона — ещё `references/radio-contrast.css` после него и класс `.radio-contrast` на корне каждой радиокнопки группы.
 4. Убедись, что на странице есть DS-токены (`--awds-square-*`, `--awds-rounded-border-radius-full`, `--awds-opacity-*`) и сайтовый `css-variables.css` с цветовыми ролями под классом `.theme-default.theme-light` на `<html>`.
 5. Добавь размерный модификатор `.radio--{N}` (если не указан — действует 400) и `checked` на вариант по умолчанию.
 

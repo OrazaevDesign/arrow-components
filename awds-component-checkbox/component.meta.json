@@ -1,10 +1,10 @@
 {
   "component": "checkbox",
-  "version": "1.0.12",
-  "contract_hash": "sha256:3d8db9e39568dd60d4cc9b9a1625534db7470beb28e750ee3fde9555a05620d3",
-  "artifact_hash": "sha256:7791cce6b901f1573a0d6887576d1817dd76be4b106cae9527184a3654099f9b",
+  "version": "1.1.1",
+  "contract_hash": "sha256:c4ec8e9bde56094aedc7d28183a065dfb45448d8ba7b804bf4ce71b665488caa",
+  "artifact_hash": "sha256:8c6522b6405cda62519e98294e71bfdd4e744e06b05be751be9201e10f25f372",
   "visual_change": true,
-  "released_at": "2026-10-12T13:29:42.228Z",
+  "released_at": "2026-12-03T11:59:48.598Z",
   "own_values": [],
   "figma": {
     "file_key": "470rar5EfRm4n14vHMXbpc",
@@ -17,6 +17,11 @@
       "node_id": "23:2893",
       "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=23-2893",
       "figma_label": "checkbox"
+    },
+    "contrast": {
+      "node_id": "1564:34875",
+      "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=1564-34875",
+      "figma_label": "checkbox / contrast / unselected"
     }
   },
   "shape": "square",
@@ -33,7 +38,7 @@
     "active",
     "disabled"
   ],
-  "states_note": "Ось Figma Type (Selected / Indeterminate / Unselected) — это НЕ CSS-варианты, а состояния нативного input (:checked / :indeterminate / дефолт). Selected и Indeterminate делят палитру check-radio/selected и отличаются только иконкой. Отдельный CSS-вариант один — default.",
+  "states_note": "Ось Figma Type (Selected / Indeterminate / Unselected) — это НЕ CSS-варианты, а состояния нативного input (:checked / :indeterminate / дефолт). Selected и Indeterminate делят палитру check-radio/selected и отличаются только иконкой. CSS-тонов два: базовый (без класса) и contrast (.checkbox-contrast); у contrast своя пара палитр check-radio/contrast/{selected|unselected} и те же три набора в Figma.",
   "color_tokens": [
     "bg",
     "chroma",
@@ -41,7 +46,8 @@
     "color"
   ],
   "css_files": [
-    "checkbox.css"
+    "checkbox.css",
+    "checkbox-contrast.css"
   ],
   "preview": {
     "base_class": "checkbox",
@@ -70,6 +76,14 @@
         ]
       },
       {
+        "id": "tone",
+        "label": "Тон",
+        "options": [
+          "default",
+          "contrast"
+        ]
+      },
+      {
         "id": "type",
         "label": "Тип",
         "options": [
@@ -91,6 +105,10 @@
       {
         "label": "Indeterminate («выбрать всё»)",
         "html": "<label class=\"checkbox checkbox--400\"><input class=\"checkbox__input\" type=\"checkbox\"><!-- input.indeterminate = true из JS --><span class=\"checkbox__box\">…</span><span class=\"checkbox__label\">Выбрать всё</span></label>"
+      },
+      {
+        "label": "Контурный (contrast)",
+        "html": "<label class=\"checkbox checkbox--400 checkbox-contrast\"><input class=\"checkbox__input\" type=\"checkbox\"><span class=\"checkbox__box\">…check + dash svg…</span><span class=\"checkbox__label\">Запомнить меня</span></label>"
       }
     ]
   },
@@ -111,6 +129,7 @@
     "--awds-space-5",
     "--awds-space-6",
     "--awds-space-px",
+    "--extended-transparent",
     "--primary-chroma",
     "--primary-core",
     "--primary-dim",
@@ -119,7 +138,10 @@
     "--secondary-container-core",
     "--secondary-container-dim",
     "--secondary-container-on",
-    "--secondary-container-on-low"
+    "--secondary-container-on-low",
+    "--secondary-core",
+    "--secondary-on",
+    "--secondary-on-dim"
   ],
   "last_synced": "2026-08-13T08:12:23Z",
   "last_synced_by": "claude",
@@ -159,7 +181,11 @@
         "span"
       ]
     },
-    "variant": null,
+    "variant": {
+      "pattern": "checkbox-{variant}",
+      "required": false,
+      "why": "базовый тон класса не имеет (.checkbox-default не существует); класс нужен только тону contrast"
+    },
     "size": {
       "pattern": "checkbox--{size}",
       "required": true,
@@ -225,7 +251,7 @@
       ],
       "required": false
     },
-    "note": "Вариант один и класса не имеет — .checkbox-default не существует, требовать класс варианта нельзя. Нативный <input type=\"checkbox\"> обязателен: состояния (:checked, :indeterminate, :disabled) переключаются его селекторами, без него компонента нет. Обе иконки нужны всегда — они показываются по состоянию, а не подставляются, и базовую геометрию им даёт общий .checkbox__icon. Корень бывает и <span>: внутри .lbl и .fld чекбокс размечается <span class=\"checkbox\">, потому что вложенные <label> невалидны, и размерного класса там не несёт. Порядок input → box обязателен (состояния навешаны сиблинг-селектором +), но файловой проверке без DOM он не виден. Класс .checkbox--disabled в требования НЕ вынесен намеренно: по CSS это запасной вариант для случая, когда инпут не может нести атрибут disabled (aria-disabled), а не парный класс к нему — требовать disabled на .checkbox__input при нём значило бы запретить тот единственный случай, ради которого класс заведён. aria-hidden у иконок в контракт не входит: скилл его не требует, он есть только в примерах."
+    "note": "Базовый тон класса не имеет — .checkbox-default не существует; тон contrast добавляет .checkbox-contrast, поэтому класс варианта необязателен. Нативный <input type=\"checkbox\"> обязателен: состояния (:checked, :indeterminate, :disabled) переключаются его селекторами, без него компонента нет. Обе иконки нужны всегда — они показываются по состоянию, а не подставляются, и базовую геометрию им даёт общий .checkbox__icon. Корень бывает и <span>: внутри .lbl и .fld чекбокс размечается <span class=\"checkbox\">, потому что вложенные <label> невалидны, и размерного класса там не несёт. Порядок input → box обязателен (состояния навешаны сиблинг-селектором +), но файловой проверке без DOM он не виден. Класс .checkbox--disabled в требования НЕ вынесен намеренно: по CSS это запасной вариант для случая, когда инпут не может нести атрибут disabled (aria-disabled), а не парный класс к нему — требовать disabled на .checkbox__input при нём значило бы запретить тот единственный случай, ради которого класс заведён. aria-hidden у иконок в контракт не входит: скилл его не требует, он есть только в примерах."
   },
   "family": "forms",
   "summary": "Чекбокс на нативном input: состояния checked и indeterminate",
@@ -244,6 +270,7 @@
     "primary": true
   },
   "questions": [],
+  "variants_note": "Тон contrast — надстройка: checkbox-contrast.css правит только цвета состояний и толщину обводки (outline/width = 2px) и требует checkbox.css. Сборщик секций блоков (sync-component-css) всегда кладёт базовый checkbox.css рядом с файлом варианта. В Figma у тона три набора, как у базы: checkbox / contrast / unselected 1564:34875 (node_id), selected 1561:202369, indeterminate 1564:34786.",
   "uses": {
     "awds-component-focus-selection": "2.0.3"
   },
@@ -255,6 +282,7 @@
       "checkbox--400",
       "checkbox--500",
       "checkbox--disabled",
+      "checkbox-contrast",
       "checkbox__box",
       "checkbox__icon",
       "checkbox__icon--check",
@@ -266,6 +294,7 @@
     "elements": [],
     "public_vars": [],
     "variants": [
+      "contrast",
       "default"
     ],
     "sizes": [

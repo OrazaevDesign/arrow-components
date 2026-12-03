@@ -22,7 +22,7 @@
 
 Палитра покоя — роли `tertiary-container-*`. Hover двигает рамку в `tertiary-container-on`, active возвращает к `on-low`.
 
-При фокусе синяя подсветка полностью уступает брендовой (`primary-*`), как у остальных цветных вариантов. Мелкое отличие от Default: при фокусе цвет иконок в слотах уходит в `primary-container-on-highest`, а не `on-high` — так в макете.
+При фокусе синие фон и рамка уступают фокусным (`focus-container-base`, `surface-on-highest`), как у остальных цветных вариантов. Текст, метка, шеврон и иконки с 03.12.2026 остаются ролями `tertiary-container-*`, как в покое (до этого уходили в `focus-container-on-*`).
 
 Всё остальное совпадает с Default и описано в [select-combi-default.md](select-combi-default.md).
 
@@ -53,7 +53,7 @@
 | Rest | `.scombi-autofill` |
 | Hover | `.scombi-autofill:hover:not(:focus-within):has(.scombi__field:enabled)` |
 | Active | `.scombi-autofill:active:not(:focus-within):has(.scombi__field:enabled)` |
-| Focus | `.scombi-autofill:focus-within` — брендовая подсветка |
+| Focus | `.scombi-autofill:focus-within` — фон `focus-container-base`, рамка `surface-on-highest`, текст как в покое |
 | Открыт список | `.scombi.scombi-autofill:has(.scombi__field:open)` (в своём `@supports`) |
 | Disabled | `.scombi:has(.scombi__field:disabled)` — на базе, общее для вариантов |
 

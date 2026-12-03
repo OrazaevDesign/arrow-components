@@ -16,7 +16,7 @@
 
 Палитра покоя — роли `error-container-*`. Hover двигает рамку в `error-container-on`, active возвращает к `on-low`.
 
-**При фокусе красная подсветка полностью уступает брендовой** — ошибка при этом не теряется, её держит текст причины под полем.
+**При фокусе красные фон и рамка уступают фокусным**, текст остаётся ролями `error-container-*` (с 03.12.2026) — ошибка при этом не теряется, её держит текст причины под полем.
 
 Одного цвета мало: нужны `aria-invalid="true"` и текст причины, связанный через `aria-describedby`. У многострочного поля это особенно важно — ошибка часто про длину или содержание, и объяснить её цветом невозможно:
 
@@ -47,7 +47,7 @@
 | Rest | `.txa-error` |
 | Hover | `.txa-error:hover:not(:focus-within):has(.txa__field:enabled)` |
 | Active | `.txa-error:active:not(:focus-within):has(.txa__field:enabled)` |
-| Focus | `.txa-error:focus-within — брендовая подсветка` |
+| Focus | `.txa-error:focus-within — фон focus-container-base, рамка surface-on-highest, текст как в покое` |
 | Disabled | `.txa:has(.txa__field:disabled)` — на базе, общее для вариантов |
 
 Ручка ресайза отдельного правила не имеет: она красится `--awds-txa-color` этого варианта при opacity 30% и меняет цвет вместе с текстом.

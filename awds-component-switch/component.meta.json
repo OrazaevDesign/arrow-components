@@ -1,10 +1,10 @@
 {
   "component": "switch",
-  "version": "1.0.11",
-  "contract_hash": "sha256:5bb7fca129f6ba8600f29f1d3ec04389a8f512e00f2b9ecaf361ab122b08b28b",
-  "artifact_hash": "sha256:ac49cb27ec250789ae8a828160c7db0108048349e9210d873665324ea9e4b3c1",
+  "version": "1.1.1",
+  "contract_hash": "sha256:b270790d7ed39da125ead8590d319b39eae6bba1f5b57474d7bfd50f5e7113d0",
+  "artifact_hash": "sha256:a16c47d25efc49a9c67f35f7a8b0486b3898e8f5d44ffa76c7a85b71723bf871",
   "visual_change": true,
-  "released_at": "2026-10-12T13:29:43.415Z",
+  "released_at": "2026-12-03T11:59:48.697Z",
   "own_values": [],
   "figma": {
     "file_key": "470rar5EfRm4n14vHMXbpc",
@@ -17,6 +17,11 @@
       "node_id": "23:3738",
       "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=23-3738",
       "figma_label": "switch"
+    },
+    "contrast": {
+      "node_id": "1569:151",
+      "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=1569-151",
+      "figma_label": "switch / contrast / unselected"
     }
   },
   "shape": "square",
@@ -34,7 +39,7 @@
     "active",
     "disabled"
   ],
-  "states_note": "Ось Figma Type (Selected / Unselected) — состояние нативного input (:checked / дефолт). Ось Var (Default / Icon) выражена НАЛИЧИЕМ иконок в разметке, отдельного CSS-класса нет: правила в CSS одни и те же. Отдельный CSS-вариант один — default. Скругление трека и бегунка фиксированное (border-radius/full → var(--awds-rounded-border-radius-full)), в size-аккумуляторах его нет.",
+  "states_note": "Ось Figma Type (Selected / Unselected) — состояние нативного input (:checked / дефолт). Ось Var (Default / Icon) выражена НАЛИЧИЕМ иконок в разметке, отдельного CSS-класса нет: правила в CSS одни и те же. CSS-тонов два: базовый (без класса) и contrast (.switch-contrast); у contrast своя пара палитр check-radio/contrast/{selected|unselected}, общая с чекбоксом и радиокнопкой. Скругление трека и бегунка фиксированное (border-radius/full → var(--awds-rounded-border-radius-full)), в size-аккумуляторах его нет.",
   "color_tokens": [
     "bg",
     "chroma",
@@ -43,7 +48,8 @@
     "icon-color"
   ],
   "css_files": [
-    "switch.css"
+    "switch.css",
+    "switch-contrast.css"
   ],
   "based_on": "awds-component-checkbox / awds-component-radio (палитра check-radio и прогрессия состояний те же); отличия — горизонтальная геометрия с едущим бегунком, размер 600, ось Var, роль handle и иконка, выбитая цветом трека",
   "geometry_note": "Трек = square/{N}/switch-width × (icon + 2×padding). Круг бегунка = icon − 2×space-0-5. Ход = switch-width − 2×padding − icon (в макете это ширина распорки «space»; отдельного токена нет, считается в CSS).",
@@ -72,6 +78,14 @@
         "options": [
           "light",
           "dark"
+        ]
+      },
+      {
+        "id": "tone",
+        "label": "Тон",
+        "options": [
+          "default",
+          "contrast"
         ]
       },
       {
@@ -134,6 +148,7 @@
     "--awds-space-8",
     "--awds-space-9",
     "--awds-space-px",
+    "--extended-transparent",
     "--primary-chroma",
     "--primary-core",
     "--primary-dim",
@@ -142,7 +157,10 @@
     "--secondary-container-core",
     "--secondary-container-dim",
     "--secondary-container-on",
-    "--secondary-container-on-low"
+    "--secondary-container-on-low",
+    "--secondary-core",
+    "--secondary-on",
+    "--secondary-on-dim"
   ],
   "last_synced": "2026-08-13T08:57:28Z",
   "last_synced_by": "claude",
@@ -182,7 +200,11 @@
         "span"
       ]
     },
-    "variant": null,
+    "variant": {
+      "pattern": "switch-{variant}",
+      "required": false,
+      "why": "базовый тон класса не имеет (.switch-default не существует); класс нужен только тону contrast"
+    },
     "size": {
       "pattern": "switch--{size}",
       "required": true,
@@ -251,7 +273,7 @@
       ],
       "required": false
     },
-    "note": "Вариант один и класса не имеет — .switch-default не существует. Нативный <input type=\"checkbox\" role=\"switch\"> обязателен вместе с ролью. Бегунок .switch__handle обязателен наравне с треком: без него переключать нечего, а геометрия хода считается на нём. Иконки .switch__icon--on / --off в требования НЕ входят: ось show-icon отдельного класса не имеет и выражена самим наличием иконок в разметке, то есть законны обе разметки — с иконками и без. Когда иконки есть, нужны ОБЕ: они переключаются по состоянию. Корень бывает и <span>: внутри .lbl и .fld тумблер размечается <span class=\"switch\">, потому что вложенные <label> невалидны, и размерного класса там не несёт. Порядок input → track обязателен (сиблинг-селектор +), файловой проверке он не виден. Раскладка строки настроек (подпись слева, тумблер справа) — зона потребителя, в компоненте её нет. Класс .switch--disabled в требования не вынесен: по CSS это запасной вариант для случая, когда инпут не может нести атрибут disabled. До 26.09.2026 требование роли стояло с ключом \"class\" вместо \"child\" и потому не проверялось вовсе: скрипт читает у child_attrs только поле child."
+    "note": "Базовый тон класса не имеет — .switch-default не существует; тон contrast добавляет .switch-contrast, поэтому класс варианта необязателен. Нативный <input type=\"checkbox\" role=\"switch\"> обязателен вместе с ролью. Бегунок .switch__handle обязателен наравне с треком: без него переключать нечего, а геометрия хода считается на нём. Иконки .switch__icon--on / --off в требования НЕ входят: ось show-icon отдельного класса не имеет и выражена самим наличием иконок в разметке, то есть законны обе разметки — с иконками и без. Когда иконки есть, нужны ОБЕ: они переключаются по состоянию. Корень бывает и <span>: внутри .lbl и .fld тумблер размечается <span class=\"switch\">, потому что вложенные <label> невалидны, и размерного класса там не несёт. Порядок input → track обязателен (сиблинг-селектор +), файловой проверке он не виден. Раскладка строки настроек (подпись слева, тумблер справа) — зона потребителя, в компоненте её нет. Класс .switch--disabled в требования не вынесен: по CSS это запасной вариант для случая, когда инпут не может нести атрибут disabled. До 26.09.2026 требование роли стояло с ключом \"class\" вместо \"child\" и потому не проверялось вовсе: скрипт читает у child_attrs только поле child."
   },
   "family": "forms",
   "summary": "Тумблер вкл/выкл: размеры, состояния, подпись",
@@ -269,6 +291,7 @@
     "parent_task": "💠 3 · forms",
     "primary": true
   },
+  "variants_note": "Тон contrast — надстройка: switch-contrast.css правит только цвета состояний и толщину обводки (outline/width = 2px) и требует switch.css. Сборщик секций блоков (sync-component-css) всегда кладёт базовый switch.css рядом с файлом варианта. В Figma у тона два набора: switch / contrast / unselected 1569:151 (node_id), selected 1569:15. Иконка выключенного — своя ячейка check-radio/contrast/unselected/color (secondary-core), а не фон трека: трек у тона прозрачный.",
   "uses": {
     "awds-component-focus-selection": "2.0.3"
   },
@@ -281,6 +304,7 @@
       "switch--500",
       "switch--600",
       "switch--disabled",
+      "switch-contrast",
       "switch__handle",
       "switch__icon",
       "switch__icon--off",
@@ -293,6 +317,7 @@
     "elements": [],
     "public_vars": [],
     "variants": [
+      "contrast",
       "default"
     ],
     "sizes": [

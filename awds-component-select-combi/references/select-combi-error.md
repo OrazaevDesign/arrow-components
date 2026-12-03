@@ -41,7 +41,7 @@
 
 Палитра покоя — роли `error-container-*`. Hover двигает рамку в `error-container-on`, active возвращает к `on-low`.
 
-**При фокусе красная подсветка полностью уступает брендовой** — так в макете: пока пользователь в контроле, важнее «где я». Ошибка при этом не теряется — её держит текст под контролом.
+**При фокусе красные фон и рамка уступают фокусным**, текст остаётся ролями `error-container-*` (с 03.12.2026) — так в макете: пока пользователь в контроле, важнее «где я». Ошибка при этом не теряется — её держит текст под контролом.
 
 Всё остальное совпадает с Default и описано в [select-combi-default.md](select-combi-default.md).
 
@@ -52,7 +52,7 @@
 | Rest | `.scombi-error` |
 | Hover | `.scombi-error:hover:not(:focus-within):has(.scombi__field:enabled)` |
 | Active | `.scombi-error:active:not(:focus-within):has(.scombi__field:enabled)` |
-| Focus | `.scombi-error:focus-within` — брендовая подсветка |
+| Focus | `.scombi-error:focus-within` — фон `focus-container-base`, рамка `surface-on-highest`, текст как в покое |
 | Открыт список | `.scombi.scombi-error:has(.scombi__field:open)` (в своём `@supports`) |
 | Disabled | `.scombi:has(.scombi__field:disabled)` — на базе, общее для вариантов |
 

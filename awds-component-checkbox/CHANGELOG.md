@@ -1,5 +1,17 @@
 # checkbox — журнал версий
 
+## 1.1.1 — 2026-12-03 — PATCH · visual
+Кольцо фокуса — тон default (--awds-focus-color, surface-on-highest) вместо accent: тёмное, как у кнопок. Рамка тона contrast 1px (outline/offset) вместо 2px (outline/width) — единая толщина рамки кнопок и полей.
+Потребителю: Пересобрать секции в блоках (component-rollout). Разметка прежняя. Вид: кольцо фокуса тёмное вместо жёлтого; обводка contrast тоньше.
+
+## 1.1.0 — 2026-12-01 — MINOR · visual
+Тон contrast: контурный чекбокс .checkbox-contrast, файл checkbox-contrast.css поверх checkbox.css — обводка 2px ролью secondary-on, выбранный залит цветом обводки, галка secondary-core; ячейки check-radio/contrast/*, наборы Figma checkbox / contrast / *. Толщина обводки вынесена в --awds-checkbox-border-width (база space-px, contrast space-0-5); сверка 120 ячеек — 0 расхождений
+Потребителю: Базовый чекбокс не меняется. Контурный — класс checkbox-contrast на корне и checkbox-contrast.css после checkbox.css (секция блока: sync-component-css --variants contrast)
+
+## 1.0.13 — 2026-11-26 — PATCH
+Refresh из Figma 26.11.2026: 60 ячеек совпали с макетом без правок CSS. Превью не прокручивается вбок на узких экранах — таблицы матрицы в обёртке с собственной прокруткой
+Потребителю: Ничего: CSS и разметка чекбокса прежние, обновлены стенд и снимок макета
+
 ## 1.0.12 — 2026-10-12 — PATCH · visual
 Hover под гейтом @media (hover: hover) and (pointer: fine): на таче состояние больше не залипает после тапа; transition на токенах движения вместо 0.15s ease-out; десктоп без изменений
 Потребителю: Секции в блоках догоняются пересборкой (component-rollout); на сайте ничего не меняется до перепубликации блоков

@@ -36,7 +36,7 @@
    меняется: макет так и посчитан.
 
    Оси Figma → чем выражены в CSS:
-     Size  = 300 / 400 / 500 / 600 → .icombi--{N} (shape rectangle)
+     Size  = 300 / 400 / 500 / 600 / 700 / 800 → .icombi--{N} (shape rectangle)
      State = Rest / Hover / Focus / Active / Disabled → :hover / :focus-within /
              :active / :disabled
 
@@ -46,8 +46,8 @@
    (компонентные токены чужого компонента) — sanity-check публикации ложно блокирует.
    Тот же приём, что у button-overhung → .obtn.
 
-   РАЗМЕРОВ ЧЕТЫРЕ, А НЕ СЕМЬ. У обычного input их 7 (50…600), здесь Figma даёт
-   только 300…600, и это не упущение макета: combi-ячейки у 50/100/200 в теме
+   РАЗМЕРОВ ШЕСТЬ, А НЕ ДЕВЯТЬ. У обычного input их 9 (50…800), здесь Figma даёт
+   только 300…800, и это не упущение макета: combi-ячейки у 50/100/200 в теме
    стоят в space-0 (метке некуда уезжать — на высоте 32/24/20 px две строки не живут).
    Меньше 300 компонент не масштабируется, брать нужно обычный input с подписью
    снаружи.
@@ -55,18 +55,26 @@
    ГЕОМЕТРИЯ. Высота не задаётся явно и совпадает с обычным input того же размера:
 
      Size │ padding │ input-top │ input-bottom │ label-top │ fs/lh │ метка  │ высота
+     800  │ 20      │ 28        │ 12           │ 12        │ 18/24 │ 13/16  │ 64
+     700  │ 18      │ 24        │ 12           │ 8         │ 18/24 │ 13/16  │ 60
      600  │ 16      │ 24        │ 8            │ 8         │ 16/20 │ 12/16  │ 52
      500  │ 12      │ 20        │ 4            │ 4         │ 16/20 │ 12/16  │ 44
      400  │ 10      │ 16        │ 4            │ 4         │ 14/20 │ 11/16  │ 40
      300  │ 8       │ 14        │ 2            │ 2         │ 14/20 │ 11/16  │ 36
 
-   Закономерность из макета (проверена на всех четырёх размерах):
+   Закономерность из макета (проверена на 300…600 и 800; 700 — исключение, ниже):
      input-top    = padding + Δ        Δ = 8 у 500/600, 6 у 300/400
      input-bottom = padding − Δ
      label-top    = padding − Δ  (то есть равен input-bottom)
    Отсюда input-top + line-height + input-bottom = 2×padding + line-height — высота
    та же, что у обычного поля. Строку значения сдвигают вниз на Δ, освобождая место
    метке, а не растягивают контрол.
+
+   700 — ИСКЛЮЧЕНИЕ. По закономерности вышло бы 26 / 10 / 10, а ступени 26 (space-6-5) в
+   шкале нет. Владелец выбрал 30.11.2026 вариант 8 / 24 / 12 (label-top / input-top /
+   input-bottom): метка у верхнего края, как на 600, строка значения на 6 px ниже центра.
+   Отвергнуты 12 / 28 / 8 (строка на 10 px ниже центра) и новая ступень space-6-5 ради
+   одной ячейки. Высота сходится: 24 + 24 + 12 = 60.
 
    Считать Δ в CSS не нужно: все три числа приходят ячейками
    rectangle/{N}/combi/{label-top , input-top , input-bottom} — в коде стоит их цель,
@@ -113,11 +121,10 @@
    другим: ячейкой таблицы, строкой списка, панелью. С плавающей меткой это ещё
    заметнее, чем у обычного input: в покое виден ровно один серый текст на пустом месте.
 
-   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Default и Outside + Formcontrol
+   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Default
    (снято с инстанса FocusSelection в макете). Значения приходят переменными
    --awds-focus-*, своих чисел файл не держит: геометрия кольца правится в слое.
-   Formcontrol — брендовое кольцо при 50%: рамка поля в фокусе уже брендовая,
-   и плотное кольцо поверх неё слилось бы с ней в одну полосу.
+   С 03.12.2026 кольцо у всех тонов нейтральное, как у кнопок (до того — брендовое при 50%).
 
    Приватные var:
      State: --awds-icombi-bg, -border, -color, -placeholder, -icon-color
@@ -470,6 +477,38 @@
   --awds-icombi-label-ls:     var(--awds-control-letter-spacing-200);
 }
 
+.icombi--700 {
+  --awds-icombi-padding:      var(--awds-space-4-5);   /* #cell rectangle/700/padding */
+  --awds-icombi-icon:         var(--awds-space-6);   /* #cell rectangle/700/icon */
+  --awds-icombi-rounded:      var(--awds-rounded-border-radius-700);   /* #cell rectangle/700/rounded */
+  --awds-icombi-fs:           var(--awds-control-font-size-800);   /* #cell rectangle/700/typography */
+  --awds-icombi-lh:           var(--awds-control-line-height-800);
+  --awds-icombi-ls:           var(--awds-control-letter-spacing-800);
+  --awds-icombi-text-gap:     var(--awds-space-5);   /* #cell rectangle/700/text-gap */
+  --awds-icombi-label-top:    var(--awds-space-2);   /* #cell rectangle/700/combi/label-top */
+  --awds-icombi-input-top:    var(--awds-space-6);   /* #cell rectangle/700/combi/input-top */
+  --awds-icombi-input-bottom: var(--awds-space-3);   /* #cell rectangle/700/combi/input-bottom */
+  --awds-icombi-label-fs:     var(--awds-control-font-size-300);
+  --awds-icombi-label-lh:     var(--awds-control-line-height-300);
+  --awds-icombi-label-ls:     var(--awds-control-letter-spacing-300);
+}
+
+.icombi--800 {
+  --awds-icombi-padding:      var(--awds-space-5);   /* #cell rectangle/800/padding */
+  --awds-icombi-icon:         var(--awds-space-6);   /* #cell rectangle/800/icon */
+  --awds-icombi-rounded:      var(--awds-rounded-border-radius-800);   /* #cell rectangle/800/rounded */
+  --awds-icombi-fs:           var(--awds-control-font-size-800);   /* #cell rectangle/800/typography */
+  --awds-icombi-lh:           var(--awds-control-line-height-800);
+  --awds-icombi-ls:           var(--awds-control-letter-spacing-800);
+  --awds-icombi-text-gap:     var(--awds-space-5-5);   /* #cell rectangle/800/text-gap */
+  --awds-icombi-label-top:    var(--awds-space-3);   /* #cell rectangle/800/combi/label-top */
+  --awds-icombi-input-top:    var(--awds-space-7);   /* #cell rectangle/800/combi/input-top */
+  --awds-icombi-input-bottom: var(--awds-space-3);   /* #cell rectangle/800/combi/input-bottom */
+  --awds-icombi-label-fs:     var(--awds-control-font-size-300);
+  --awds-icombi-label-lh:     var(--awds-control-line-height-300);
+  --awds-icombi-label-ls:     var(--awds-control-letter-spacing-300);
+}
+
 
 /* === Variant: Ghost ===
    Цвета живут на классе варианта, а не на базе — как .btn-primary у кнопки.
@@ -507,11 +546,11 @@
   --awds-icombi-placeholder:  rgb(var(--secondary-container-on-high));   /* #cell form-control/ghost/placeholder-focus */
   --awds-icombi-icon-color: rgb(var(--secondary-container-on-highest));   /* #cell form-control/ghost/icon-focus */
 
-  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Formcontrol
-     (снято с инстанса FocusSelection в макете): кольцо брендовое при 50% — рамка поля в фокусе
-     уже брендовая, и плотное кольцо поверх неё слилось бы с ней в одну полосу.
-     Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
-  outline: var(--awds-focus-width) solid var(--awds-focus-color-muted);
+  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Default (снято с инстанса FocusSelection в макете): с 03.12.2026 кольцо
+        нейтральное, как у кнопок, — surface-on-highest, той же ролью, что и рамка поля в фокусе.
+        Брендовое кольцо на теме 4Partners было жёлтым и на белом почти не читалось.
+        Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
+  outline: var(--awds-focus-width) solid var(--awds-focus-color);
   outline-offset: var(--awds-focus-offset);
 }
 

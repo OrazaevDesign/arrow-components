@@ -19,21 +19,28 @@
    берётся из arrow-design-system/references/component-token-map.json.
 
      Size │ значение │ метка │ input-top / bottom │ label-top │ высота
+     800  │ 18 / 24  │ 13    │ 28 / 12            │ 12        │ 112
+     700  │ 18 / 24  │ 13    │ 24 / 12            │ 8         │ 108
      600  │ 16 / 20  │ 12    │ 24 / 8             │ 8         │ 92
      500  │ 16 / 20  │ 12    │ 20 / 4             │ 4         │ 84
      400  │ 14 / 20  │ 11    │ 16 / 4             │ 4         │ 80
      300  │ 14 / 20  │ 11    │ 14 / 2             │ 2         │ 76
 
-   Высота = input-top + 3 × line-height + input-bottom, сверено по всем четырём
+   Высота = input-top + 3 × line-height + input-bottom, сверено по всем шести
    ступеням. Это min-block-size, а не height: три строки — минимум, который
    увеличивает атрибут rows или сам пользователь ресайзом.
 
-   Ступеней четыре, а не семь: у 50/100/200 комби-ячейки в теме стоят в space-0 —
+   700 и 800 добавлены 30.11.2026 вслед за input-combi и на тех же ячейках
+   rectangle/{N}/combi: у 700 вертикали 8 / 24 / 12, это решение владельца для
+   input-combi (ступени 26 в шкале нет), здесь оно переносится как есть. Высота
+   совпадает с обычным textarea той же ступени: 108 и 112.
+
+   Ступеней шесть, а не девять: у 50/100/200 комби-ячейки в теме стоят в space-0 —
    метке некуда уезжать. Ниже 300 нужен обычный textarea с подписью снаружи.
 
    Горизонтальный отступ — всегда text-gap: слотов у textarea-combi нет.
 
-   Фокус: слой awds-component-focus-selection, вариант offset=outside, tone=muted.
+   Фокус: слой awds-component-focus-selection, вариант offset=outside, tone=default (с 03.12.2026, как у кнопок).
    ============================================================================= */
 
 /* Polish (MIFB): цветовые аккумуляторы как <color>, чтобы смена состояния
@@ -97,7 +104,7 @@
 /* Метка стоит НАД полем и не плавает — см. шапку.
    Позиционируем абсолютно, как в макете: там label и input — два наложенных кадра.
    Причина не косметическая. Межстрочник метки везде 16px, а места сверху
-   (input-top − label-top) хватает только у ступеней 500 и 600 — ровно 16. У 300 и
+   (input-top − label-top) хватает у ступеней 500…800 — ровно 16. У 300 и
    400 его 12, и строка метки заходит на область значения на 4px; глифы при этом не
    сталкиваются (кегль 11 в строке 16). Положи метку потоком — эти 4px вытолкнут
    поле вниз, и ступени 300 и 400 станут на 4px выше макета. Проверено замером. */
@@ -191,7 +198,7 @@
 }
 
 
-/* === Размеры (shape = rectangle, ступени 300…600) === */
+/* === Размеры (shape = rectangle, ступени 300…800) === */
 
 .tcombi--300 {
   --awds-tcombi-rounded:      var(--awds-rounded-border-radius-300);   /* #cell rectangle/300/rounded */
@@ -249,6 +256,34 @@
   --awds-tcombi-label-ls:     var(--awds-control-letter-spacing-200);
 }
 
+.tcombi--700 {
+  --awds-tcombi-rounded:      var(--awds-rounded-border-radius-700);   /* #cell rectangle/700/rounded */
+  --awds-tcombi-text-gap:     var(--awds-space-5);   /* #cell rectangle/700/text-gap */
+  --awds-tcombi-input-top:    var(--awds-space-6);   /* #cell rectangle/700/combi/input-top */
+  --awds-tcombi-input-bottom: var(--awds-space-3);   /* #cell rectangle/700/combi/input-bottom */
+  --awds-tcombi-label-top:    var(--awds-space-2);   /* #cell rectangle/700/combi/label-top */
+  --awds-tcombi-fs:           var(--awds-control-font-size-800);   /* #cell rectangle/700/typography */
+  --awds-tcombi-lh:           var(--awds-control-line-height-800);
+  --awds-tcombi-ls:           var(--awds-control-letter-spacing-800);
+  --awds-tcombi-label-fs:     var(--awds-control-font-size-300);
+  --awds-tcombi-label-lh:     var(--awds-control-line-height-300);
+  --awds-tcombi-label-ls:     var(--awds-control-letter-spacing-300);
+}
+
+.tcombi--800 {
+  --awds-tcombi-rounded:      var(--awds-rounded-border-radius-800);   /* #cell rectangle/800/rounded */
+  --awds-tcombi-text-gap:     var(--awds-space-5-5);   /* #cell rectangle/800/text-gap */
+  --awds-tcombi-input-top:    var(--awds-space-7);   /* #cell rectangle/800/combi/input-top */
+  --awds-tcombi-input-bottom: var(--awds-space-3);   /* #cell rectangle/800/combi/input-bottom */
+  --awds-tcombi-label-top:    var(--awds-space-3);   /* #cell rectangle/800/combi/label-top */
+  --awds-tcombi-fs:           var(--awds-control-font-size-800);   /* #cell rectangle/800/typography */
+  --awds-tcombi-lh:           var(--awds-control-line-height-800);
+  --awds-tcombi-ls:           var(--awds-control-letter-spacing-800);
+  --awds-tcombi-label-fs:     var(--awds-control-font-size-300);
+  --awds-tcombi-label-lh:     var(--awds-control-line-height-300);
+  --awds-tcombi-label-ls:     var(--awds-control-letter-spacing-300);
+}
+
 
 /* === Тон: light === */
 
@@ -281,13 +316,13 @@
    и рамка обязана загораться при клике мышью. */
 .tcombi-light:focus-within {
   --awds-tcombi-bg:          rgb(var(--surface-bright));   /* #cell form-control/light/bg */
-  --awds-tcombi-border:      rgb(var(--focus-dim));   /* #cell form-control/light/border-focus */
-  --awds-tcombi-color:       rgb(var(--focus-container-on-highest));   /* #cell form-control/light/color-focus */
-  --awds-tcombi-label:       rgb(var(--focus-container-on-high));   /* #cell form-control/light/placeholder-focus */
+  --awds-tcombi-border:      rgb(var(--surface-on-highest));   /* #cell form-control/light/border-focus */
+  --awds-tcombi-color:       rgb(var(--secondary-container-on-highest));   /* #cell form-control/light/color-focus */
+  --awds-tcombi-label:       rgb(var(--secondary-container-on-high));   /* #cell form-control/light/placeholder-focus */
 
   /* Кольцо фокуса — слой awds-component-focus-selection, вариант offset=outside,
-     tone=muted. Только ссылки на --awds-focus-*. */
-  outline: var(--awds-focus-width) solid var(--awds-focus-color-muted);
+     tone=default (с 03.12.2026, как у кнопок). Только ссылки на --awds-focus-*. */
+  outline: var(--awds-focus-width) solid var(--awds-focus-color);
   outline-offset: var(--awds-focus-offset);
 }
 

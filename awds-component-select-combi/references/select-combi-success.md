@@ -16,7 +16,7 @@
 
 Палитра покоя — роли `success-container-*`: фон, рамка, текст, метка и шеврон. Hover двигает рамку в `success-container-on`, active возвращает к `on-low`.
 
-**При фокусе зелёная подсветка полностью уступает брендовой** — фон, рамка, текст, метка и шеврон уходят в `primary-*`, как у Default. Так в макете: пока пользователь в контроле, важнее «где я», а не «что со значением».
+**При фокусе зелёные фон и рамка уступают фокусным** — фон `focus-container-base`, рамка `surface-on-highest`, как у Default; текст, метка и шеврон с 03.12.2026 остаются ролями `success-container-*`. Так в макете: пока пользователь в контроле, важнее «где я», а не «что со значением».
 
 Всё остальное — разметка с обёрткой `__body`, пустой `<option value="">`, плавающая метка, четыре размера, геометрия, стилизованный попап, доступность — совпадает с Default и описано в [select-combi-default.md](select-combi-default.md).
 
@@ -44,7 +44,7 @@
 | Rest | `.scombi-success` |
 | Hover | `.scombi-success:hover:not(:focus-within):has(.scombi__field:enabled)` |
 | Active | `.scombi-success:active:not(:focus-within):has(.scombi__field:enabled)` |
-| Focus | `.scombi-success:focus-within` — брендовая подсветка |
+| Focus | `.scombi-success:focus-within` — фон `focus-container-base`, рамка `surface-on-highest`, текст как в покое |
 | Открыт список | `.scombi.scombi-success:has(.scombi__field:open)` (в своём `@supports`) |
 | Disabled | `.scombi:has(.scombi__field:disabled)` — на базе, общее для вариантов |
 

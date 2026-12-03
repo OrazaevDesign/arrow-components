@@ -37,10 +37,10 @@
 |---|---|---|---|---|
 | Rest | `surface-bright` | `secondary-container-on-low` | `secondary-container-on-highest` | `secondary-container-on-high` |
 | Hover | `surface-bright` | `secondary-container-on` | `secondary-container-on-highest` | `secondary-container-on-high` |
-| Focus | `surface-bright` | `primary-dim` | `primary-container-on-highest` | `primary-container-on-high` |
+| Focus | `surface-bright` | `surface-on-highest` | `secondary-container-on-highest` | `secondary-container-on-high` |
 | Active | `surface-bright` | `secondary-container-on-low` | `secondary-container-on-highest` | `secondary-container-on-high` |
 
-Плейсхолдер: `secondary-container-on-high` → `primary-container-on-high`.
+Плейсхолдер: `secondary-container-on-high` во всех состояниях, в фокусе тоже (до 03.12.2026 в фокусе уходил в `focus-container-on-high`). Текст и шеврон в фокусе тоже остаются ролями покоя.
 
 ## Замечания
 
@@ -54,7 +54,7 @@
 
 ## Геометрия, слоты, попап, доступность
 
-Общие для всех вариантов и описаны в [SKILL.md](../SKILL.md): высота `2 × padding + line-height`, семь размеров, шеврон-псевдоэлемент, переключение горизонтали текста, слой `@supports (appearance: base-select)` с пунктами на `list-item`, кольцо фокуса `primary-core` при 50%.
+Общие для всех вариантов и описаны в [SKILL.md](../SKILL.md): высота `2 × padding + line-height`, семь размеров, шеврон-псевдоэлемент, переключение горизонтали текста, слой `@supports (appearance: base-select)` с пунктами на `list-item`, кольцо фокуса `surface-on-highest`, как у кнопок.
 
 ## Refresh
 

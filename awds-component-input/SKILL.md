@@ -25,7 +25,8 @@ description: Input ArrowDS (.input).
 | Что | Источник | Где живёт |
 |---|---|---|
 | Цвета состояний (bg/border/текст/placeholder/иконка) | роли `rgb(var(--secondary-container-*))`, `rgb(var(--primary-container-*))`, `rgb(var(--surface-bright))` inline, с якорем ячейки в той же строке | `references/input-{вариант}.css` |
-| Кольцо фокуса | `var(--awds-focus-color-muted)`, вариант Outside + Formcontrol | слой `awds-component-focus-selection` + `opacity/50` |
+| Кольцо фокуса | `var(--awds-focus-color)` (= `surface-on-highest`), вариант Outside + Default, как у кнопок; до 03.12.2026 было `--awds-focus-color-muted` (Formcontrol, брендовое при 50%) | слой `awds-component-focus-selection` |
+| Толщина рамки | `var(--awds-space-px)` (шаг `outline/offset`, 1px) у всех тонов, включая contrast, во всех состояниях | `references/input-{вариант}.css` |
 | Геометрия (padding/icon/rounded) | базовые шкалы `var(--awds-space-*)`, `var(--awds-rounded-border-radius-*)` | ячейки `rectangle/{N}/*`, цель в `component-token-map.json` → `map.size.rectangle` |
 | Горизонтальный отступ текста | `var(--awds-space-*)` по ячейке `rectangle/{N}/text-gap`, а со слотом — по `rectangle/{N}/padding` | Figma: ось `padding-icon` у части `. / content-input` |
 | Типографика | `var(--awds-control-font-size-{M})` и парные line-height / letter-spacing | ячейка `rectangle/{N}/typography` ведёт на `control-{M}` |
@@ -43,18 +44,20 @@ description: Input ArrowDS (.input).
 | `input--200` | 32px | 13/16 | Панели, боковые фильтры |
 | `input--300` | 36px | 14/20 | Плотные формы |
 | `input--400` | 40px | 14/20 | **По умолчанию** — обычные формы |
-| `input--500` | 48px | 16/20 | Поиск, ключевые поля |
+| `input--500` | 44px | 16/20 | Поиск, ключевые поля |
 | `input--600` | 52px | 16/20 | Тач-интерфейсы, крупные формы |
+| `input--700` | 60px | 18/24 | Крупная форма рядом с кнопкой `btn--700` |
+| `input--800` | 64px | 18/24 | Поле в одну строку с кнопкой `btn--800`: поиск или подписка на главной |
 
-Высота не задаётся явно — она равна `2 × padding + line-height` и совпадает со слотами и без них (на каждом размере иконка равна line-height). Ширина — `100%`; 320px в макете это ширина демо-фрейма, а не свойство компонента.
+Высота не задаётся явно — она равна `2 × padding + line-height` и совпадает со слотами и без них (на каждом размере иконка равна line-height). Ступени 700 и 800 совпадают по высоте с кнопкой тех же ступеней (решение владельца 30.11.2026), чтобы поле и кнопка вставали в один ряд. Отступ текста без иконки (`text-gap`) на них 20 и 22 px: padding + 2, как на 600. Ширина — `100%`; 320px в макете это ширина демо-фрейма, а не свойство компонента.
 
 ## Пять вещей, которые легко сделать неправильно
 
 1. **Padding — на слотах, а не на контейнере.** Так в auto-layout макета: «край → иконка» даёт padding слота, «иконка → текст» — padding поля. Перенесёшь padding на контейнер — при иконке зазор удвоится.
 2. **Горизонтальный отступ текста — `text-gap`, если с этой стороны нет иконки.** Не тот же `padding`: у голого текста от края до буквы должно быть больше воздуха, чем от иконки до буквы. `text-gap` шире — 18/18/16/14/14/10/8 против `padding` 16/14/10/8/8/4/2. Переключается **по стороне** (`:has(> .input__prefix)` / `:has(> .input__suffix)`), потому что поле с одной иконкой — самый частый случай. Вертикаль всегда `padding`, высота не меняется.
 3. **Типографика — шкала `control`, не `typography`.** Figma даёт `font-size/600 = 16` при `line-height/600 = 20`; у `typography-600` line-height 26. Ячейка `rectangle/{N}/typography` ведёт на нужный `control-{M}`, и после перевода на цели в CSS стоит сам `control-{M}` — из какой ячейки он пришёл, говорит якорь `#cell` в той же строке.
-4. **Фокус-кольцо у input своё.** Брендовое `primary-core` при 50% прозрачности, а не тёмное `surface-on-highest` как у button / checkbox / radio / switch. Не копируй кольцо из соседнего компонента.
-5. **Фокус гасит hover через `:not(:focus-within)`, а не порядком правил.** `:has()` в hover-селекторе поднимает специфичность выше, чем у `:focus-within`, — без `:not()` наведение на сфокусированное поле подменяло бы брендовую рамку серой.
+4. **Фокус тёмный, как у кнопок.** Кольцо — `var(--awds-focus-color)` = `surface-on-highest`, 2px с зазором 1px; рамка в фокусе у default, light, success, error, autofill, clean — тоже `surface-on-highest`, 1px. До 03.12.2026 кольцо было брендовым `primary-core` при 50%, рамка — `focus-dim`: на теме 4Partners брендовый цвет жёлтый, и на белом фокус почти не читался.
+5. **Фокус гасит hover через `:not(:focus-within)`, а не порядком правил.** `:has()` в hover-селекторе поднимает специфичность выше, чем у `:focus-within`, — без `:not()` наведение на сфокусированное поле подменяло бы тёмную рамку фокуса серой.
 
 ## Доступность
 
@@ -73,6 +76,8 @@ description: Input ArrowDS (.input).
 |---|---|---|---|
 | **default** | `.input-default` | `secondary-container-core` — серый | Поле на белой странице |
 | **light** | `.input-light` | `surface-bright` — белый | Поле на сером блоке: карточка, панель фильтров, модалка |
+| **clean** | `.input-clean` | `surface-bright`, рамка в цвет фона | Поле на сером блоке без лишней линии: рамка в цвет фона, на hover темнеет фон, рамка проявляется только в фокусе |
+| **contrast** | `.input-contrast` | прозрачный, рамка `secondary-on` | Контурное поле, как checkbox / radio / switch contrast: рамка 1px `secondary-on` (светлая тема — почти чёрная, тёмная — светлая), фон прозрачный, в фокусе рамка остаётся контурной |
 | **success** | `.input-success` | `success-container-core` — зелёный | Значение прошло валидацию |
 | **error** | `.input-error` | `error-container-core` — красный | Значение не прошло валидацию |
 | **autofill** | `.input-autofill` | `tertiary-container-core` — синий | Значение подставил браузер, а не пользователь |
@@ -81,12 +86,14 @@ description: Input ArrowDS (.input).
 
 **success / error / autofill — это состояния значения**, а не виды контрола: класс вешается и снимается по ходу валидации. У `error` цвета мало — нужны `aria-invalid` и текст причины (см. [input-error.md](references/input-error.md)).
 
-**Два варианта ведут себя не как все**, и это сверено по ячейкам макета:
+**Три варианта ведут себя не как все**, и это сверено по ячейкам макета:
 
 - **ghost** — на hover **ничего не подсвечивается** (в макете rest / hover / active одинаково прозрачны), поэтому правило hover в CSS отсутствует намеренно. Не годится как единственное поле формы: не видно, куда писать.
-- **secondary** — hover меняет **фон**, а не рамку (рамка в цвет фона), и кольцо фокуса **тёмное** `surface-on-highest` без альфы, а не брендовое при 50% как у остальных шести.
+- **secondary** — hover меняет **фон**, а не рамку (рамка в цвет фона), рамка в фокусе остаётся `secondary-core`. Кольцо фокуса с 03.12.2026 у всех вариантов одно — тёмное `surface-on-highest`; раньше тёмным оно было только у secondary.
+- **clean** — как light, но рамка в цвет фона: на hover темнеет **фон** (`surface-surface`), рамка проявляется только в фокусе — тёмной `surface-on-highest`. Тон заведён 30.11.2026.
+- **contrast** — контурное поле: фон прозрачный (`extended-transparent`), рамка 1px `secondary-on`; на hover рамка `secondary-on-dim`, в фокусе рамка остаётся `secondary-on`, фокус показывает кольцо. Тон заведён 01.12.2026, как у checkbox / radio / switch; до 03.12.2026 рамка была 2px (шаг `outline/width`).
 
-У остальных пяти вариантов при фокусе подсветка (зелёная / красная / синяя / серая) **полностью уступает брендовой** — фокус важнее статуса значения.
+У остальных вариантов при фокусе подсветка (зелёная / красная / синяя / серая) **полностью уступает фокусной**: фон уходит в `focus-container-base`, рамка — в `surface-on-highest`. Текст, плейсхолдер и иконки с 03.12.2026 остаются ролями тона, как в покое (раньше — `focus-container-on-*`, коричневые на теме 4Partners). Фокус важнее статуса значения, но цвет текста статус сохраняет.
 
 Цвета живут на классе варианта, база `.input` бесцветна (как `.btn` / `.btn-primary` у кнопки), поэтому класс варианта обязателен: `class="input input-default input--400"`.
 
@@ -96,6 +103,8 @@ description: Input ArrowDS (.input).
 |---|---|---|
 | default | `references/input-default.css` | [input-default.md](references/input-default.md) |
 | light | `references/input-light.css` | [input-light.md](references/input-light.md) |
+| clean | `references/input-clean.css` | [input-clean.md](references/input-clean.md) |
+| contrast | `references/input-contrast.css` | [input-contrast.md](references/input-contrast.md) |
 | success | `references/input-success.css` | [input-success.md](references/input-success.md) |
 | error | `references/input-error.css` | [input-error.md](references/input-error.md) |
 | autofill | `references/input-autofill.css` | [input-autofill.md](references/input-autofill.md) |

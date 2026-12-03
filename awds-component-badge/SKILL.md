@@ -83,6 +83,7 @@ State темы студии. См. скилл `arrow-design-system`.
 - **Лейбл** — `<span class="badge__label">-30%</span>` (overflow/ellipsis не задевает иконки).
 - **Иконки-слоты** — `<svg class="badge__icon">` или прямой `<svg>` ребёнок. Можно prefix (до лейбла), suffix (после), или оба.
 - **Type=Icon** (только иконка) — пилюля без `__label` и с классом `badge--icon-only`: квадрат с одинаковым отступом со всех сторон. Без класса бейдж шире макета на 4–16px — отступ по бокам у текстового вида больше.
+- **Шрифт заголовков** — модификатор `badge--font-heading` ставит надписи гарнитуру заголовков (`--awds-font-family-heading`), как `btn--font-heading` у кнопки. Кегль и высота остаются от ступени, бейдж становится шире. Для промо-страниц, где плашка стоит рядом с заголовком; на карточке товара не нужен.
 
 Gap между слотами и горизонтальный padding управляются токенами размера — руками отступы не ставим.
 
@@ -98,6 +99,7 @@ Gap между слотами и горизонтальный padding управ
    - только процент: `<span class="badge badge-market-percent badge--400"><span class="badge__label">-30%</span></span>`
    - с иконкой слева: `<span class="badge badge-market-percent badge--400"><svg class="badge__icon" ...></svg><span class="badge__label">-30%</span></span>`
    - только иконка: `<span class="badge badge-market-percent badge--200 badge--icon-only"><svg class="badge__icon" ...></svg></span>`
+   - шрифтом заголовков: `<span class="badge badge-system-success badge--300 badge--font-heading"><span class="badge__label">более 500 тыс. товаров</span></span>`
 2. Выбери размер `badge--{N}` под контекст (на карточке товара обычно 200–400).
 3. Позиционирование в углу карточки/фото — на стороне потребителя: контейнер `position: relative`, бейдж `position: absolute; top/left`.
 4. Подключи `references/badge.css`. Нужны ячейки слоя State темы (`--awds-state-badge-*`) и базовые токены DS (`--awds-size-rectangle-*`, `--awds-control-*`, `--awds-font-*`).

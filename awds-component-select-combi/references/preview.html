@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="../../awds-component-focus-selection/references/focus-selection.css">
   <link rel="stylesheet" href="./select-combi-default.css">
   <link rel="stylesheet" href="./select-combi-light.css">
+  <link rel="stylesheet" href="./select-combi-clean.css">
+  <link rel="stylesheet" href="./select-combi-contrast.css">
   <link rel="stylesheet" href="./select-combi-success.css">
   <link rel="stylesheet" href="./select-combi-error.css">
   <link rel="stylesheet" href="./select-combi-ghost.css">
@@ -35,13 +37,15 @@
       padding: 12px 16px; background: rgb(var(--surface-container-low) / 1);
       border: 1px solid rgb(var(--surface-container-high) / 1); border-radius: 8px; flex-wrap: wrap;
     }
-    .toolbar label { font-weight: 600; cursor: pointer; }
+    .toolbar label { font-weight: 600; cursor: pointer; min-width: 0; max-width: 100%; }
     .toolbar select {
+      max-width: 100%;
       font: inherit; padding: 6px 10px; border-radius: 6px;
       border: 1px solid rgb(var(--surface-container-high) / 1);
       background: rgb(var(--surface-container-lowest) / 1); color: inherit; cursor: pointer;
     }
 
+    .matrix-scroll { overflow-x: auto; }
     table.matrix {
       border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; width: 100%;
@@ -108,6 +112,12 @@
       outline: var(--awds-focus-width) solid var(--awds-focus-color-muted);
       outline-offset: var(--awds-focus-offset);
     }
+    .scombi-clean.is-hover { --awds-scombi-bg: rgb(var(--surface-surface)); --awds-scombi-border: rgb(var(--surface-surface)); }
+    .scombi-clean.is-active { --awds-scombi-bg: rgb(var(--surface-bright)); --awds-scombi-border: rgb(var(--surface-bright)); }
+    .scombi-clean.is-focus { --awds-scombi-bg: rgb(var(--surface-bright)); --awds-scombi-border: rgb(var(--focus-dim)); --awds-scombi-color: rgb(var(--focus-container-on-highest)); --awds-scombi-placeholder: rgb(var(--focus-container-on-high)); --awds-scombi-chevron: rgb(var(--focus-container-on-high)); --awds-scombi-icon-color: rgb(var(--focus-container-on-high)); outline: var(--awds-focus-width) solid var(--awds-focus-color-muted); outline-offset: var(--awds-focus-offset); }
+    .scombi-contrast.is-hover { --awds-scombi-bg:          rgb(var(--extended-transparent)); --awds-scombi-border:      rgb(var(--secondary-on-dim)); }
+    .scombi-contrast.is-active { --awds-scombi-bg:          rgb(var(--extended-transparent)); --awds-scombi-border:      rgb(var(--secondary-on)); }
+    .scombi-contrast.is-focus { --awds-scombi-bg:          rgb(var(--extended-transparent)); --awds-scombi-border:      rgb(var(--secondary-on)); --awds-scombi-color:       rgb(var(--focus-container-on-highest)); --awds-scombi-placeholder:   rgb(var(--focus-container-on-high)); --awds-scombi-chevron:     rgb(var(--focus-container-on-high)); --awds-scombi-icon-color:  rgb(var(--focus-container-on-high)); outline: var(--awds-focus-width) solid var(--awds-focus-color-muted); outline-offset: var(--awds-focus-offset); }
 
     .scombi-success.is-hover {
       --awds-scombi-border:     rgb(var(--success-container-on));
@@ -177,13 +187,15 @@
 <body>
 
   <h1>select-combi / storybook</h1>
-  <p class="sub">Выбор из списка с <b>плавающей меткой</b>: нативный <code>&lt;select&gt;</code> и шеврон — от <code>awds-component-select</code>, подпись внутри рамки — от <code>awds-component-input-combi</code>. Оси Figma: <code>Size</code> 300–600 (четыре) × <code>State</code> Rest / Hover / Focus / Active / Disabled. Высота выводится как <code>input-top + line-height + input-bottom</code> и совпадает с обычным селектом того же размера: строку значения сдвигают вниз, а не растягивают контрол. Ничего не выбрано — метка стоит по центру в кегле значения; выбрано — уезжает наверх в шкалу <code>control-200</code> (500/600) или <code>control-100</code> (300/400). Шесть вариантов — палитра <code>form-control/*</code> общая с <code>select</code> и <code>input</code>: <b>default</b> на белой странице, <b>light</b> на сером блоке, <b>success</b> / <b>error</b> / <b>autofill</b> — состояния значения, <b>ghost</b> — когда рамку рисует окружение.</p>
+  <p class="sub">Выбор из списка с <b>плавающей меткой</b>: нативный <code>&lt;select&gt;</code> и шеврон — от <code>awds-component-select</code>, подпись внутри рамки — от <code>awds-component-input-combi</code>. Оси Figma: <code>Size</code> 300–800 (шесть) × <code>State</code> Rest / Hover / Focus / Active / Disabled. Высота выводится как <code>input-top + line-height + input-bottom</code> и совпадает с обычным селектом того же размера: строку значения сдвигают вниз, а не растягивают контрол. Ничего не выбрано — метка стоит по центру в кегле значения; выбрано — уезжает наверх в шкалу <code>control-300</code> (700/800), <code>control-200</code> (500/600) или <code>control-100</code> (300/400). Шесть вариантов — палитра <code>form-control/*</code> общая с <code>select</code> и <code>input</code>: <b>default</b> на белой странице, <b>light</b> на сером блоке, <b>success</b> / <b>error</b> / <b>autofill</b> — состояния значения, <b>ghost</b> — когда рамку рисует окружение.</p>
 
   <div class="toolbar">
     <label>Вариант:
       <select id="variant">
         <option value="default" selected>default</option>
         <option value="light">light</option>
+        <option value="clean">clean</option>
+        <option value="contrast">contrast</option>
         <option value="success">success</option>
         <option value="error">error</option>
         <option value="ghost">ghost</option>
@@ -220,12 +232,14 @@
   </div>
 
   <h2>Размер × состояние</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr><th>Size</th><th>Rest</th><th>Hover</th><th>Focus</th><th>Active</th><th>Disabled</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>Метка на месте подписи снаружи (Size 400)</h2>
   <div class="ctx">
@@ -297,7 +311,7 @@
   <p class="note">Мультивыбор и поиск внутри списка — для этого нужен кастомный listbox, отдельный компонент. Слоты <code>prefix</code> / <code>suffix</code> здесь <b>декоративные</b> (<code>pointer-events: none</code>): у нативного контрола кликабельному элементу внутри взяться неоткуда. И отдельно: при использовании <code>suffix</code> клик по шеврону перестаёт открывать список — полосу под ним резервирует обёртка, а не поле; переключи «Слоты → prefix + suffix» и попробуй. Без JS это неустранимо, практический вывод — суффикс в селекте лучше не использовать.</p>
 
   <script>
-    const SIZES  = [600, 500, 400, 300];
+    const SIZES  = [800, 700, 600, 500, 400, 300];
     const STATES = ['rest', 'hover', 'focus', 'active', 'disabled'];
 
     const IC_CARD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>';
@@ -346,7 +360,7 @@
 
     // Живые экземпляры (демо и форма) переключаются вместе с матрицей — иначе
     // варианты можно было бы посмотреть только в зеркалах, без настоящего фокуса.
-    const VARIANTS = ['default', 'light', 'success', 'error', 'ghost', 'autofill'];
+    const VARIANTS = ['default', 'light', 'clean', 'contrast', 'success', 'error', 'ghost', 'autofill'];
     function applyVariantToLive() {
       const V = document.querySelector('#variant').value;
       document.querySelectorAll('.ctx .scombi').forEach(el => {

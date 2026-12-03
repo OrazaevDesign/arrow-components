@@ -1,10 +1,10 @@
 {
   "component": "radio",
-  "version": "1.0.12",
-  "contract_hash": "sha256:2a1517d2bd3f783b554ceb88f46e9a814c046055cdc538b74d7415e2526dcbca",
-  "artifact_hash": "sha256:91a70d856c68699eace34d000bd239292fee3cdb33509c3105cf6a4b1c3e3c98",
+  "version": "1.1.1",
+  "contract_hash": "sha256:a3550ab293ff10046a1e539bf615fc35e6c97980a70358adf6dec7c42641b49a",
+  "artifact_hash": "sha256:3c0a05a5c2556cd0b729baa498d6feed750eddc76e67a84052950d9aa5c40e9e",
   "visual_change": true,
-  "released_at": "2026-10-12T13:29:42.918Z",
+  "released_at": "2026-12-03T11:59:48.649Z",
   "own_values": [],
   "figma": {
     "file_key": "470rar5EfRm4n14vHMXbpc",
@@ -17,6 +17,11 @@
       "node_id": "23:3171",
       "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=23-3171",
       "figma_label": "radio"
+    },
+    "contrast": {
+      "node_id": "1566:34949",
+      "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=1566-34949",
+      "figma_label": "radio / contrast / unselected"
     }
   },
   "shape": "square",
@@ -33,7 +38,7 @@
     "active",
     "disabled"
   ],
-  "states_note": "Ось Figma Type (Selected / Unselected) — это НЕ CSS-варианты, а состояние нативного input (:checked / дефолт). Отдельный CSS-вариант один — default. Скругление у всех размеров фиксированное (border-radius/full → var(--awds-rounded-border-radius-full)), в size-аккумуляторах его нет.",
+  "states_note": "Ось Figma Type (Selected / Unselected) — это НЕ CSS-варианты, а состояние нативного input (:checked / дефолт). CSS-тонов два: базовый (без класса) и contrast (.radio-contrast); у contrast своя пара палитр check-radio/contrast/{selected|unselected}, общая с чекбоксом, и те же два набора в Figma. Скругление у всех размеров фиксированное (border-radius/full → var(--awds-rounded-border-radius-full)), в size-аккумуляторах его нет.",
   "color_tokens": [
     "bg",
     "chroma",
@@ -41,7 +46,8 @@
     "color"
   ],
   "css_files": [
-    "radio.css"
+    "radio.css",
+    "radio-contrast.css"
   ],
   "based_on": "awds-component-checkbox (тот же shape square и палитра check-radio; отличия — круглая форма, точка вместо галки, нет Indeterminate, выбор снимается только группой)",
   "preview": {
@@ -68,6 +74,14 @@
         "options": [
           "light",
           "dark"
+        ]
+      },
+      {
+        "id": "tone",
+        "label": "Тон",
+        "options": [
+          "default",
+          "contrast"
         ]
       },
       {
@@ -100,6 +114,10 @@
       {
         "label": "Компактная (в таблице)",
         "html": "<label class=\"radio radio--300\" aria-label=\"Выбрать строку\"><input class=\"radio__input\" type=\"radio\" name=\"row\"><span class=\"radio__box\">…</span></label>"
+      },
+      {
+        "label": "Контурный (contrast)",
+        "html": "<label class=\"radio radio--400 radio-contrast\"><input class=\"radio__input\" type=\"radio\" name=\"delivery\"><span class=\"radio__box\">…dot svg…</span><span class=\"radio__label\">Самовывоз</span></label>"
       }
     ]
   },
@@ -117,6 +135,7 @@
     "--awds-space-5",
     "--awds-space-6",
     "--awds-space-px",
+    "--extended-transparent",
     "--primary-chroma",
     "--primary-core",
     "--primary-dim",
@@ -125,7 +144,10 @@
     "--secondary-container-core",
     "--secondary-container-dim",
     "--secondary-container-on",
-    "--secondary-container-on-low"
+    "--secondary-container-on-low",
+    "--secondary-core",
+    "--secondary-on",
+    "--secondary-on-dim"
   ],
   "last_synced": "2026-08-13T08:41:11Z",
   "last_synced_by": "claude",
@@ -165,7 +187,11 @@
         "span"
       ]
     },
-    "variant": null,
+    "variant": {
+      "pattern": "radio-{variant}",
+      "required": false,
+      "why": "базовый тон класса не имеет (.radio-default не существует); класс нужен только тону contrast"
+    },
     "size": {
       "pattern": "radio--{size}",
       "required": true,
@@ -229,7 +255,7 @@
       ],
       "required": false
     },
-    "note": "Вариант один и класса не имеет — .radio-default не существует. Нативный <input type=\"radio\"> обязателен: выбор одного из группы даёт браузер по общему name. Проверяется ТОЛЬКО наличие атрибута name на инпуте; совпадение значений внутри группы — связь между элементами, а не свойство одного, линтер её не видит. .radio__dot обязателен всегда: без него кружок остаётся пустым и на радиокнопку не похож — это названо первой из «четырёх ошибок» в скилле label. Корень бывает и <span>: внутри .lbl и .fld радио размечается <span class=\"radio\">, потому что вложенные <label> невалидны, и размерного класса там не несёт. Порядок input → box обязателен (сиблинг-селектор +), файловой проверке он не виден. Обёртка <fieldset class=\"radio-group\"> с <legend> (или role=\"radiogroup\" + aria-labelledby) обязательна по скиллу, но это свойство группы, а не инстанса. Класс .radio--disabled в требования не вынесен: по CSS это запасной вариант для случая, когда инпут не может нести атрибут disabled."
+    "note": "Базовый тон класса не имеет — .radio-default не существует; тон contrast добавляет .radio-contrast, поэтому класс варианта необязателен. Нативный <input type=\"radio\"> обязателен: выбор одного из группы даёт браузер по общему name. Проверяется ТОЛЬКО наличие атрибута name на инпуте; совпадение значений внутри группы — связь между элементами, а не свойство одного, линтер её не видит. .radio__dot обязателен всегда: без него кружок остаётся пустым и на радиокнопку не похож — это названо первой из «четырёх ошибок» в скилле label. Корень бывает и <span>: внутри .lbl и .fld радио размечается <span class=\"radio\">, потому что вложенные <label> невалидны, и размерного класса там не несёт. Порядок input → box обязателен (сиблинг-селектор +), файловой проверке он не виден. Обёртка <fieldset class=\"radio-group\"> с <legend> (или role=\"radiogroup\" + aria-labelledby) обязательна по скиллу, но это свойство группы, а не инстанса. Класс .radio--disabled в требования не вынесен: по CSS это запасной вариант для случая, когда инпут не может нести атрибут disabled."
   },
   "family": "forms",
   "summary": "Радиокнопка на нативном input: выбор одного из списка",
@@ -248,6 +274,7 @@
     "primary": true
   },
   "questions": [],
+  "variants_note": "Тон contrast — надстройка: radio-contrast.css правит только цвета состояний и толщину обводки (outline/width = 2px) и требует radio.css. Сборщик секций блоков (sync-component-css) всегда кладёт базовый radio.css рядом с файлом варианта. В Figma у тона два набора, как у базы: radio / contrast / unselected 1566:34949 (node_id), selected 1566:34860.",
   "uses": {
     "awds-component-focus-selection": "2.0.3"
   },
@@ -259,6 +286,7 @@
       "radio--400",
       "radio--500",
       "radio--disabled",
+      "radio-contrast",
       "radio-group",
       "radio__box",
       "radio__dot",
@@ -269,6 +297,7 @@
     "elements": [],
     "public_vars": [],
     "variants": [
+      "contrast",
       "default"
     ],
     "sizes": [

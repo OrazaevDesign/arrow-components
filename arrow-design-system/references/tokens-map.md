@@ -19,12 +19,12 @@ node .agents/skills/design-studio-api/scripts/variables-public.mjs 2 --format cs
 
 | Коллекция | Токенов | Моды | Группы внутри | Пример имени |
 | --- | --- | --- | --- | --- |
-| **state** | 999 | — | list (343), form-control (128), button (99), badge (68), accordion (36), chip (32), check-radio (27), cell (24), … +32 | `--awds-state-accordion-collapsed-bg-rest` |
+| **state** | 1103 | — | list (343), form-control (172), button (131), badge (68), check-radio (55), accordion (36), chip (32), cell (24), … +32 | `--awds-state-accordion-collapsed-bg-rest` |
 | **roles** | 326 | light · dark | surface (34), primary (28), secondary (28), tertiary (28), accent (28), addition (28), info (28), success (28), … +4 | `--primary-core-light` |
-| **typography** | 228 | desktop · tablet · mobile | font-size (57), line-height (57), line-height-compact (57), letter-spacing (57) | `--awds-typography-font-size-50-desktop` |
-| **size** | 224 | — | rectangle (105), square (40), notice (30), nav (15), dropdown (14), tabs (10), range (3), profile-button (3), … +2 | `--awds-size-rectangle-50-padding` |
-| **wysiwyg** | 129 | medium · small · large | font-size (33), line-height (33), letter-spacing (33), gap (30) | `--awds-wysiwyg-font-size-h1-medium` |
-| **rounded** | 72 | smooth · rounded · none | border-radius (36), outline (36) | `--awds-rounded-border-radius-50-smooth` |
+| **size** | 254 | — | rectangle (135), square (40), notice (30), nav (15), dropdown (14), tabs (10), range (3), profile-button (3), … +2 | `--awds-size-rectangle-50-padding` |
+| **typography** | 240 | desktop · tablet · mobile | font-size (60), line-height (60), line-height-compact (60), letter-spacing (60) | `--awds-typography-font-size-50-desktop` |
+| **wysiwyg** | 156 | medium · small · large | font-size (42), line-height (42), letter-spacing (42), gap (30) | `--awds-wysiwyg-font-size-h1-medium` |
+| **rounded** | 84 | smooth · rounded · none | border-radius (42), outline (42) | `--awds-rounded-border-radius-50-smooth` |
 | **layout** | 60 | desktop · tablet · mobile | section (36), card (24) | `--awds-layout-section-width-large-desktop` |
 | **shadow** | 60 | elevation-1 · elevation-2 · elevation-3 · elevation-4 | shadow1 (20), shadow2 (20), shadow3 (20) | `--awds-shadow-shadow1-color-elevation-1` |
 | **space** | 46 | — | 0 (1), 1 (1), 2 (1), 3 (1), 4 (1), 5 (1), 6 (1), 7 (1), … +38 | `--awds-space-0` |
@@ -34,7 +34,7 @@ node .agents/skills/design-studio-api/scripts/variables-public.mjs 2 --format cs
 | **zindex** | 8 | — | dropdown (1), sticky (1), fixed (1), backdrop (1), offcanvas (1), modal (1), popover (1), tooltip (1) | `--awds-zindex-dropdown` |
 | **font** | 8 | — | weight (5), family (3) | `--awds-font-family-system` |
 
-Всего 2229 токенов в 14 коллекциях.
+Всего 2414 токенов в 14 коллекциях.
 
 ## Смысл групп
 
@@ -66,10 +66,10 @@ node .agents/skills/design-studio-api/scripts/variables-public.mjs 2 --format cs
 | `typography` | `letter-spacing` | Межбуквенный интервал |
 | `typography` | `line-height-compact` | Плотный интерлиньяж |
 | `typography` | `line-height` | Интерлиньяж |
-| `wysiwyg` | `font-size` | Кегль роли текста h6. |
+| `wysiwyg` | `font-size` | Кегль роли текста body. |
 | `wysiwyg` | `gap` | Отступ сверху у заголовка h2. |
-| `wysiwyg` | `letter-spacing` | Межбуквенный интервал роли текста h6. |
-| `wysiwyg` | `line-height` | Интерлиньяж роли текста h6. |
+| `wysiwyg` | `letter-spacing` | Межбуквенный интервал роли текста body. |
+| `wysiwyg` | `line-height` | Интерлиньяж роли текста body. |
 | `zindex` | `—` | Слой наложения: 1050 |
 
 ## Как из токена получается имя CSS-переменной

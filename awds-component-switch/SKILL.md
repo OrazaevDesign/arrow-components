@@ -15,6 +15,9 @@ description: Switch ArrowDS (.switch).
 | `show-icon` (BOOLEAN у части `. / handle-*`) | да / нет | **Наличие иконок в разметке.** Отдельного класса нет — правила CSS одни и те же |
 | `Size` | 200 / 300 / 400 / 500 / 600 | `.switch--{N}` |
 | `State` | Rest / Hover / Focus / Active / Disabled | `:hover` / `:focus-visible` / `:active` / `:disabled` |
+| набор `switch / contrast / *` | тон contrast | класс `.switch-contrast` + `references/switch-contrast.css` |
+
+**Тона два.** Базовый — без класса, брендовая заливка `primary`. Контурный `contrast` — класс `.switch-contrast` на корне: обводка 1px ролью `secondary-on` (в светлой теме почти чёрная, в тёмной светлая). Выключенный: трек прозрачный, бегунок цветом обводки, иконка `secondary-core`. Включённый: трек залит цветом обводки, бегунок `secondary-core`, иконка цветом трека. Палитра `check-radio/contrast/*` общая с чекбоксом и радиокнопкой. Подробно — [references/switch-contrast.md](references/switch-contrast.md).
 
 Тумблер обещает **мгновенный** эффект. Если настройка применяется только после «Сохранить» — это чекбокс, а не switch.
 
@@ -22,10 +25,11 @@ description: Switch ArrowDS (.switch).
 
 | Что | Источник | Где живёт |
 |---|---|---|
-| Цвета трека (bg/chroma/border) | `rgb(var(--primary-*))`, `rgb(var(--secondary-container-*))` inline | `references/switch.css` |
+| Цвета трека (bg/chroma/border) | `rgb(var(--primary-*))`, `rgb(var(--secondary-container-*))` inline; у тона contrast — `rgb(var(--secondary-on*))`, `rgb(var(--extended-transparent))`, ячейки `check-radio/contrast/*` | `references/switch.css`, `references/switch-contrast.css` |
+| Толщина обводки | `--awds-switch-border-width`: `var(--awds-space-px)` (ячейка `outline/offset`, 1px) у обоих тонов; до 03.12.2026 у contrast было `var(--awds-space-0-5)` (`outline/width`, 2px) | те же файлы |
 | Цвет бегунка | `rgb(var(--primary-on-dim))` / `rgb(var(--secondary-container-on))` | `component-token-map.json` → `check-radio.*.handle` |
 | Цвет иконки в бегунке | = цвет фона трека (иконка «выбита» в круге) | Figma `check-radio/{type}/bg` |
-| Кольцо фокуса | `var(--awds-focus-*)`, вариант Outside + Accent | слой `awds-component-focus-selection` |
+| Кольцо фокуса | `var(--awds-focus-*)`, вариант Outside + Default: `var(--awds-focus-color)` = `surface-on-highest`, как у кнопок; до 03.12.2026 было Outside + Accent (`--awds-focus-color-accent`, плотное брендовое) | слой `awds-component-focus-selection` |
 | Геометрия (ширина/высота/круг/ход) | `var(--awds-square-{N}-{switch-width,icon,padding})` + `var(--awds-space-0-5)` | `component-token-map.json` → `map.size.square` |
 | Скругление | `var(--awds-rounded-border-radius-full)` — фиксированное, не размерное | Figma `border-radius/full` |
 | Гашение (opacity) | выключенное — `var(--awds-state-opacity-control-disabled)` (40%), включённое — парное `var(--awds-state-opacity-control-enabled)` (100%) | слой State темы, группа `opacity` |
@@ -79,7 +83,7 @@ description: Switch ArrowDS (.switch).
 
 - `role="switch"` на нативном чекбоксе: скринридер объявит «переключатель, вкл/выкл» вместо «флажок, отмечен». Клавиатура, таб-порядок и отправка формы работают сами.
 - Тумблер без видимой подписи обязан нести `aria-label` на `<label>`.
-- Фокус-кольцо приходит слоем [awds-component-focus-selection](../awds-component-focus-selection/SKILL.md), вариант **Outside + Accent**: полоса 1…3px снаружи трека. Своих чисел компонент не держит — `focus-selection.css` подключается вместе с `switch.css`.
+- Фокус-кольцо приходит слоем [awds-component-focus-selection](../awds-component-focus-selection/SKILL.md), вариант **Outside + Default** (тёмное `surface-on-highest`, как у кнопок; до 03.12.2026 — Accent, плотное брендовое): полоса 1…3px снаружи трека. Своих чисел компонент не держит — `focus-selection.css` подключается вместе с `switch.css`.
 - Подпись формулируй утверждением, не отрицанием: «выключено» + «Не показывать…» читается как двойное отрицание.
 - Disabled гасится `opacity: var(--awds-state-opacity-control-disabled)` на всей обёртке — макетное поведение, контраст подписи в этом состоянии заведомо ниже AA. Рядом нужен текст-причина.
 - `@media (prefers-reduced-motion: reduce)` гасит переезд бегунка: состояние остаётся различимым (положение, цвет, иконка), меняется мгновенно.
@@ -89,10 +93,11 @@ description: Switch ArrowDS (.switch).
 | Вариант | Файл | Что внутри |
 |---|---|---|
 | default | `references/switch.css` | `.switch` base + 5 размеров + оба набора × состояния + reduced-motion |
+| contrast | `references/switch-contrast.css` | только цвета состояний и толщина обводки тона `.switch-contrast`; **подключается после `switch.css`**, без него не работает |
 
 ## Storybook
 
-Открой [references/preview.html](references/preview.html) локально (`file://`) — матрица размеров × состояний, переключатели типа, `Var`, темы и мода скругления, живые строки настроек с рабочим переездом бегунка.
+Открой [references/preview.html](references/preview.html) локально (`file://`) — матрица размеров × состояний, переключатели тона, типа, `Var`, темы и мода скругления, живые строки настроек с рабочим переездом бегунка.
 
 ## Refresh
 
@@ -108,7 +113,7 @@ ACB зайдёт в Figma по сохранённой ссылке (см. `compo
 
 1. Проверь, что нужен именно switch: эффект применяется **сразу**. Иначе — checkbox.
 2. Возьми разметку из [references/switch-default.md](references/switch-default.md); для `Var=Icon` нужны **обе** иконки — они переключаются по состоянию.
-3. Подключи `references/switch.css` (один раз глобально).
+3. Подключи `references/switch.css` (один раз глобально). Для контурного тона — ещё `references/switch-contrast.css` после него и класс `.switch-contrast` на корне.
 4. Убедись, что на странице есть DS-токены (`--awds-square-*`, `--awds-rounded-border-radius-full`, `--awds-space-0-5`, `--awds-opacity-*`) и сайтовый `css-variables.css` с цветовыми ролями под классом `.theme-default.theme-light` на `<html>`.
 5. Добавь размерный модификатор `.switch--{N}` (если не указан — действует 400).
 6. Раскладку строки настроек (подпись слева, тумблер у правого края) задай своим классом-обёрткой — в компоненте её нет.

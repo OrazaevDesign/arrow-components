@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../../arrow-design-system/references/derived.css">
   <link rel="stylesheet" href="../../awds-component-focus-selection/references/focus-selection.css">
   <link rel="stylesheet" href="./radio.css">
+  <link rel="stylesheet" href="./radio-contrast.css">
 
   <style>
     body {
@@ -34,6 +35,7 @@
       background: rgb(var(--surface-container-lowest) / 1); color: inherit; cursor: pointer;
     }
 
+    .matrix-scroll { overflow-x: auto; }
     table.matrix {
       border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; width: 100%; max-width: 680px;
@@ -88,21 +90,51 @@
       --awds-radio-color:  rgb(var(--primary-on));
     }
     .radio.is-focus > .radio__input + .radio__box {
-      outline: var(--awds-focus-width) solid var(--awds-focus-color);
+      outline: var(--awds-focus-width) solid var(--awds-focus-color-accent);
       outline-offset: var(--awds-focus-offset);
+    }
+
+    /* Зеркала тона contrast — те же правила, что в radio-contrast.css. */
+    .radio.radio-contrast.is-hover > .radio__input:enabled + .radio__box {
+      --awds-radio-bg:     rgb(var(--extended-transparent));
+      --awds-radio-chroma: rgb(var(--extended-transparent));
+      --awds-radio-border: rgb(var(--secondary-on-dim));
+    }
+    .radio.radio-contrast.is-active > .radio__input:enabled + .radio__box {
+      --awds-radio-bg:     rgb(var(--extended-transparent));
+      --awds-radio-chroma: rgb(var(--extended-transparent));
+      --awds-radio-border: rgb(var(--secondary-on));
+    }
+    .radio.radio-contrast.is-hover > .radio__input:enabled:checked + .radio__box {
+      --awds-radio-bg:     rgb(var(--secondary-on-dim));
+      --awds-radio-chroma: rgb(var(--secondary-on-dim));
+      --awds-radio-border: rgb(var(--secondary-on-dim));
+      --awds-radio-color:  rgb(var(--secondary-core));
+    }
+    .radio.radio-contrast.is-active > .radio__input:enabled:checked + .radio__box {
+      --awds-radio-bg:     rgb(var(--secondary-on));
+      --awds-radio-chroma: rgb(var(--secondary-on));
+      --awds-radio-border: rgb(var(--secondary-on));
+      --awds-radio-color:  rgb(var(--secondary-core));
     }
   </style>
 </head>
 <body>
 
   <h1>radio / storybook</h1>
-  <p class="sub">Радиокнопка на нативном <code>&lt;input type="radio"&gt;</code>. Выбранность в Figma выражена двумя наборами — <code>radio / selected</code> и <code>radio / unselected</code>, — а в коде состоянием инпута, а не CSS-вариантами. Палитра и состояния — те же, что у checkbox (<code>check-radio/*</code>), отличия: скругление фиксированное <code>var(--awds-rounded-border-radius-full)</code> (круг во всех модах Rounded), внутри одна точка, снять выбор кликом нельзя. Размеры — <code>var(--awds-space-*)</code> по ячейкам <code>square/N</code>, круг = иконка + 2×padding (16 / 20 / 24 / 28px).</p>
+  <p class="sub">Радиокнопка на нативном <code>&lt;input type="radio"&gt;</code>. Выбранность в Figma выражена двумя наборами — <code>radio / selected</code> и <code>radio / unselected</code>, — а в коде состоянием инпута, а не CSS-вариантами. Палитра и состояния — те же, что у checkbox (<code>check-radio/*</code>), отличия: скругление фиксированное <code>var(--awds-rounded-border-radius-full)</code> (круг во всех модах Rounded), внутри одна точка, снять выбор кликом нельзя. Размеры — <code>var(--awds-space-*)</code> по ячейкам <code>square/N</code>, круг = иконка + 2×padding (16 / 20 / 24 / 28px). Тон <code>contrast</code> (класс <code>.radio-contrast</code>, файл <code>radio-contrast.css</code> поверх базового) — контур 2px ролью <code>secondary-on</code>, выбранный залит цветом контура, точка <code>secondary-core</code>.</p>
 
   <div class="toolbar">
     <label>Тема:
       <select id="theme">
         <option value="light">light</option>
         <option value="dark">dark</option>
+      </select>
+    </label>
+    <label>Тон:
+      <select id="tone">
+        <option value="">default</option>
+        <option value="contrast">contrast</option>
       </select>
     </label>
     <label>Тип:
@@ -121,20 +153,24 @@
   </div>
 
   <h2>Размер × состояние</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr><th style="width:80px;">Size</th><th>Rest</th><th>Hover</th><th>Focus</th><th>Active</th><th>Disabled</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>Два типа рядом (Size 400)</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="types">
     <thead>
       <tr><th style="width:140px;">Набор</th><th>Rest</th><th>Hover</th><th>Active</th><th>Disabled</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>В контексте — группа (живой интерактив)</h2>
   <div class="ctx">
@@ -192,7 +228,8 @@
       const mirror   = (state === 'rest' || state === 'disabled') ? '' : ' is-' + state;
       const checked  = type === 'selected' ? ' checked' : '';
       const disabled = state === 'disabled' ? ' disabled' : '';
-      return '<label class="radio radio--' + size + mirror + '">' +
+      const tone     = document.querySelector('#tone').value ? ' radio-' + document.querySelector('#tone').value : '';
+      return '<label class="radio radio--' + size + tone + mirror + '">' +
              '<input class="radio__input" type="radio" name="m' + (uid++) + '" tabindex="-1" style="pointer-events:none"' + checked + disabled + '>' +
              '<span class="radio__box">' + DOT + '</span></label>';
     }
@@ -214,6 +251,12 @@
     }
 
     document.querySelector('#type').addEventListener('change', renderMatrix);
+    // Тон перерисовывает обе таблицы и переключает класс у живых примеров.
+    document.querySelector('#tone').addEventListener('change', (e) => {
+      document.querySelectorAll('.ctx .radio').forEach(c => c.classList.toggle('radio-contrast', e.target.value === 'contrast'));
+      renderMatrix();
+      renderTypes();
+    });
     document.querySelector('#theme').addEventListener('change', (e) => {
       document.documentElement.classList.remove('theme-light', 'theme-dark');
       document.documentElement.classList.add('theme-' + e.target.value);

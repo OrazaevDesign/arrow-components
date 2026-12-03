@@ -35,16 +35,18 @@
    arrow-design-system/references/component-token-map.json.
 
    Оси Figma → чем выражены в CSS:
-     Size  = 50 / 100 / 200 / 300 / 400 / 500 / 600 → .input--{N} (shape rectangle)
+     Size  = 50 / 100 / 200 / 300 / 400 / 500 / 600 / 700 / 800 → .input--{N} (shape rectangle)
      State = Rest / Hover / Focus / Active / Disabled → :hover / :focus-within /
              :active / :disabled
 
    ВСЯ геометрия и типографика легли на семантический слой без остатка — ни одного
-   raw-значения. Сверено по всем семи размерам (ячейка Figma → базовая шкала):
+   raw-значения. Сверено по всем девяти размерам (ячейка Figma → базовая шкала):
 
      Size │ padding            │ icon        │ rounded     │ fs/lh   │ высота
+     800  │ space-5    (20)    │ space-6 (24)│ rounded-800 │ 18/24   │ 64
+     700  │ space-4-5  (18)    │ space-6 (24)│ rounded-700 │ 18/24   │ 60
      600  │ space-4    (16)    │ space-5 (20)│ rounded-600 │ 16/20   │ 52
-     500  │ space-3-5  (14)    │ space-5 (20)│ rounded-500 │ 16/20   │ 48
+     500  │ space-3    (12)    │ space-5 (20)│ rounded-500 │ 16/20   │ 44
      400  │ space-2-5  (10)    │ space-5 (20)│ rounded-400 │ 14/20   │ 40
      300  │ space-2    (8)     │ space-5 (20)│ rounded-300 │ 14/20   │ 36
      200  │ space-2    (8)     │ space-4 (16)│ rounded-200 │ 13/16   │ 32
@@ -75,7 +77,7 @@
    тот же padding:
      есть иконка с этой стороны → rectangle-{N}-padding   (отсчёт идёт от иконки)
      иконки нет                 → rectangle-{N}-text-gap  (отсчёт идёт от края)
-   text-gap всегда шире: 18/18/16/14/14/10/8 против padding 16/14/10/8/8/4/2. Смысл
+   text-gap всегда шире: 22/20/18/18/16/14/14/10/8 против padding 20/18/16/12/10/8/8/4/2. Смысл
    в том, что у голого текста от края до буквы должно быть больше воздуха, чем от
    иконки до буквы, — иначе текст выглядит прижатым к рамке.
 
@@ -97,11 +99,10 @@
              placeholder primary-container-on-high
      Disabled = Rest + opacity 40%
 
-   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Default и Outside + Formcontrol
+   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Default
    (снято с инстанса FocusSelection в макете). Значения приходят переменными
    --awds-focus-*, своих чисел файл не держит: геометрия кольца правится в слое.
-   Formcontrol — брендовое кольцо при 50%: рамка поля в фокусе уже брендовая,
-   и плотное кольцо поверх неё слилось бы с ней в одну полосу.
+   С 03.12.2026 кольцо у всех тонов нейтральное, как у кнопок (до того — брендовое при 50%).
 
    Приватные var:
      State: --awds-input-bg, -border, -color, -placeholder, -icon-color
@@ -379,6 +380,26 @@
   --awds-input-text-gap: var(--awds-space-4-5);   /* #cell rectangle/600/text-gap */
 }
 
+.input--700 {
+  --awds-input-padding: var(--awds-space-4-5);   /* #cell rectangle/700/padding */
+  --awds-input-icon:    var(--awds-space-6);   /* #cell rectangle/700/icon */
+  --awds-input-rounded: var(--awds-rounded-border-radius-700);   /* #cell rectangle/700/rounded */
+  --awds-input-fs:      var(--awds-control-font-size-800);   /* #cell rectangle/700/typography */
+  --awds-input-lh:      var(--awds-control-line-height-800);
+  --awds-input-ls:      var(--awds-control-letter-spacing-800);
+  --awds-input-text-gap: var(--awds-space-5);   /* #cell rectangle/700/text-gap */
+}
+
+.input--800 {
+  --awds-input-padding: var(--awds-space-5);   /* #cell rectangle/800/padding */
+  --awds-input-icon:    var(--awds-space-6);   /* #cell rectangle/800/icon */
+  --awds-input-rounded: var(--awds-rounded-border-radius-800);   /* #cell rectangle/800/rounded */
+  --awds-input-fs:      var(--awds-control-font-size-800);   /* #cell rectangle/800/typography */
+  --awds-input-lh:      var(--awds-control-line-height-800);
+  --awds-input-ls:      var(--awds-control-letter-spacing-800);
+  --awds-input-text-gap: var(--awds-space-5-5);   /* #cell rectangle/800/text-gap */
+}
+
 
 /* === Variant: Default ===
    Цвета живут на классе варианта, а не на базе — как .btn-primary у кнопки.
@@ -421,15 +442,15 @@
    мышью, а не только при табе. */
 .input-default:focus-within {
   --awds-input-bg:        rgb(var(--focus-container-base));   /* #cell form-control/default/bg-focus */
-  --awds-input-border:    rgb(var(--focus-dim));   /* #cell form-control/default/border-focus */
-  --awds-input-color:     rgb(var(--focus-container-on-highest));   /* #cell form-control/default/color-focus */
-  --awds-input-placeholder: rgb(var(--focus-container-on-high));   /* #cell form-control/default/placeholder-focus */
+  --awds-input-border:    rgb(var(--surface-on-highest));   /* #cell form-control/default/border-focus */
+  --awds-input-color:     rgb(var(--secondary-container-on-highest));   /* #cell form-control/default/color-focus */
+  --awds-input-placeholder: rgb(var(--secondary-container-on-high));   /* #cell form-control/default/placeholder-focus */
 
-  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Formcontrol
-     (снято с инстанса FocusSelection в макете): кольцо брендовое при 50% — рамка поля в фокусе
-     уже брендовая, и плотное кольцо поверх неё слилось бы с ней в одну полосу.
-     Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
-  outline: var(--awds-focus-width) solid var(--awds-focus-color-muted);
+  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Default (снято с инстанса FocusSelection в макете): с 03.12.2026 кольцо
+        нейтральное, как у кнопок, — surface-on-highest, той же ролью, что и рамка поля в фокусе.
+        Брендовое кольцо на теме 4Partners было жёлтым и на белом почти не читалось.
+        Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
+  outline: var(--awds-focus-width) solid var(--awds-focus-color);
   outline-offset: var(--awds-focus-offset);
 }
 

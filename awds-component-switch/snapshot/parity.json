@@ -1,24 +1,92 @@
 {
-  "_about": "Карта для scripts/component-figma-check.mjs. Два набора макета — unselected / selected; в коде это :checked нативного input с role=switch. Корень сверки — трек: в макете вариант, в коде .switch__track. Бегунок — эллипс Handle в макете против .switch__handle. Наборы switch3 / * (ось origin) в коде не реализованы и не сверяются.",
-  "sets": { "unselected": "23:3738", "selected": "405:51332" },
+  "_about": "Карта для scripts/component-figma-check.mjs. Два набора макета — unselected / selected; в коде это :checked нативного input с role=switch. Корень сверки — трек: в макете вариант, в коде .switch__track. Бегунок — эллипс Handle в макете против .switch__handle. Наборы switch3 / * (ось origin) в коде не реализованы и не сверяются. Тон contrast — два набора contrast-*, в коде класс .switch-contrast поверх той же разметки.",
+  "sets": {
+    "unselected": "23:3738",
+    "selected": "405:51332",
+    "contrast-unselected": "1569:151",
+    "contrast-selected": "1569:15"
+  },
   "dom_root": ".switch__track",
-  "css": ["../../awds-component-focus-selection/references/focus-selection.css", "switch.css"],
+  "css": [
+    "../../awds-component-focus-selection/references/focus-selection.css",
+    "switch.css",
+    "switch-contrast.css"
+  ],
   "tag": "label",
   "class": "switch",
-  "variants": { "selected": { "vars": { "checked": "checked" } } },
+  "variants": {
+    "selected": {
+      "vars": {
+        "checked": "checked"
+      }
+    },
+    "contrast-unselected": {
+      "class": "switch-contrast"
+    },
+    "contrast-selected": {
+      "class": "switch-contrast",
+      "vars": {
+        "checked": "checked"
+      }
+    }
+  },
   "axes": {
-    "size": { "*": { "class": "switch--{value}" } },
+    "size": {
+      "*": {
+        "class": "switch--{value}"
+      }
+    },
     "state": {
       "rest": {},
-      "hover": { "pseudo": ["hover"] },
-      "focus": { "pseudo": ["focus", "focus-visible"], "pseudo_on": ".switch__input" },
-      "active": { "pseudo": ["active"] },
-      "disabled": { "vars": { "disabled": "disabled" } }
+      "hover": {
+        "pseudo": [
+          "hover"
+        ]
+      },
+      "focus": {
+        "pseudo": [
+          "focus",
+          "focus-visible"
+        ],
+        "pseudo_on": ".switch__input"
+      },
+      "active": {
+        "pseudo": [
+          "active"
+        ]
+      },
+      "disabled": {
+        "vars": {
+          "disabled": "disabled"
+        }
+      }
     }
   },
   "html_all": "<input class=\"switch__input\" type=\"checkbox\" role=\"switch\" {checked} {disabled}><span class=\"switch__track\"><span class=\"switch__handle\"></span></span>",
   "parts": {
-    "unselected": { "handle": { "figma": "Handle", "dom": ".switch__handle" } },
-    "selected": { "handle": { "figma": "Handle", "dom": ".switch__handle" } }
+    "unselected": {
+      "handle": {
+        "figma": "Handle",
+        "dom": ".switch__handle"
+      }
+    },
+    "selected": {
+      "handle": {
+        "figma": "Handle",
+        "dom": ".switch__handle"
+      }
+    },
+    "contrast-unselected": {
+      "handle": {
+        "figma": "Handle",
+        "dom": ".switch__handle"
+      }
+    },
+    "contrast-selected": {
+      "handle": {
+        "figma": "Handle",
+        "dom": ".switch__handle"
+      }
+    }
   }
 }

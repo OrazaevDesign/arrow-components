@@ -384,16 +384,16 @@
    скрипт, поэтому класс ставит потребитель на dragenter и снимает на dragleave
    и drop. Цвет тот же, что у поля в фокусе: зона уже готова принять файл. */
 .upl__drop--over .input {
-  --awds-input-border: rgb(var(--focus-dim));   /* #cell form-control/default/border-focus */
+  --awds-input-border: rgb(var(--surface-on-highest));   /* #cell form-control/default/border-focus */
   --awds-input-bg:     rgb(var(--focus-container-base));   /* #cell form-control/default/bg-focus */
 }
 
 /* Видимая часть реагирует на фокус инпута — иначе при табуляции подсветки не было бы. */
 .upl__input:focus-visible + .input {
-  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Formcontrol
-     (снято с инстанса FocusSelection в макете): кольцо брендовое при 50% — рамка поля в фокусе
-     уже брендовая, и плотное кольцо поверх неё слилось бы с ней в одну полосу.
-     Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
-  outline: var(--awds-focus-width) solid var(--awds-focus-color-muted);
+  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Default (снято с инстанса FocusSelection в макете): с 03.12.2026 кольцо
+        нейтральное, как у кнопок, — surface-on-highest, той же ролью, что и рамка поля в фокусе.
+        Брендовое кольцо на теме 4Partners было жёлтым и на белом почти не читалось.
+        Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
+  outline: var(--awds-focus-width) solid var(--awds-focus-color);
   outline-offset: var(--awds-focus-offset);
 }

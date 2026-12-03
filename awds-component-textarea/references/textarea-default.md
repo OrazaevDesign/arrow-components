@@ -63,17 +63,19 @@
 | Rest | `bg secondary-container-core`, рамка `secondary-container-on-low`, текст `secondary-container-on-highest`, плейсхолдер `secondary-container-on-high` | `.txa-default` |
 | Hover | только рамка → `secondary-container-on` | `:hover:not(:focus-within):has(.txa__field:enabled)` |
 | Active | рамка возвращается к `secondary-container-on-low` (в макете Active = Rest; правило нужно, чтобы отменить hover при нажатии) | `:active:not(:focus-within):has(…)` |
-| Focus | `bg primary-container-base`, рамка `primary-dim`, текст `primary-container-on-highest`, плейсхолдер `primary-container-on-high` + кольцо; ручка красится вместе с текстом | `:focus-within` |
+| Focus | `bg focus-container-base`, рамка `surface-on-highest`, текст, плейсхолдер и ручка как в Rest (до 03.12.2026 — `focus-container-on-*`) + кольцо | `:focus-within` |
 | Disabled | Rest + `opacity: var(--awds-opacity-40)` | `:has(.txa__field:disabled)` |
 
-Кольцо фокуса: `outline: var(--awds-focus-width) solid var(--awds-focus-color-muted)`, `outline-offset: var(--awds-focus-offset)` — как у input, select и combi-версий.
+Кольцо фокуса: `outline: var(--awds-focus-width) solid var(--awds-focus-color)`, `outline-offset: var(--awds-focus-offset)` — тёмное `surface-on-highest` без альфы, как у кнопок, input, select и combi-версий. До 03.12.2026 было `--awds-focus-color-muted` (брендовое при 50%), а рамка в фокусе — `focus-dim`.
 
 ## Размеры
 
 | Size | padding | text-gap | fs/lh | высота |
 |---|---|---|---|---|
+| 800 | 20 | 22 | 18/24 | 112 |
+| 700 | 18 | 20 | 18/24 | 108 |
 | 600 | 16 | 18 | 16/20 | 92 |
-| 500 | 14 | 18 | 16/20 | 88 |
+| 500 | 12 | 18 | 16/20 | 84 |
 | 400 | 10 | 16 | 14/20 | 80 |
 | 300 | 8 | 14 | 14/20 | 76 |
 | 200 | 8 | 14 | 13/16 | 64 |
@@ -84,7 +86,7 @@
 
 ## Проверено
 
-Headless Chromium, `getComputedStyle` + `getBoundingClientRect`: 28 экземпляров (7 размеров × {обычный, `--fixed`} × {активный, disabled}), 280 замеров, 0 расхождений с макетом. Живой фокус на размере 500: фон, рамка, текст, плейсхолдер и ручка уходят в focus-роли, кольцо `rgba(250,216,20,.5)` с offset 1, blur возвращает rest.
+Headless Chromium, `getComputedStyle` + `getBoundingClientRect`: 28 экземпляров (7 размеров × {обычный, `--fixed`} × {активный, disabled}), 280 замеров, 0 расхождений с макетом. Живой фокус на размере 500: фон, рамка, текст, плейсхолдер и ручка уходят в focus-роли, кольцо `rgba(250,216,20,.5)` с offset 1 (замер до 03.12.2026; теперь кольцо и рамка `surface-on-highest`, а текст, плейсхолдер и ручка остаются как в покое), blur возвращает rest.
 
 Про ресайз: хит-тест в правом нижнем углу возвращает сам `<textarea>` (псевдоэлемент событий не перехватывает), а обёртка следует за высотой поля — при увеличении поля на 40px её бокс вырос ровно на 40. Саму тягу мышью программно не воспроизвести: нативный ресайз реагирует только на trusted-события, поэтому проверялась механика, а не жест.
 

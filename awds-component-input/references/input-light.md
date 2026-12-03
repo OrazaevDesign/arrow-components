@@ -15,10 +15,10 @@
 | Фон в покое | `secondary-container-core` — серый | `surface-bright` — белый |
 | Рамка, текст, placeholder | одинаковые | одинаковые |
 | Геометрия, типографика, размеры | одинаковые | одинаковые |
-| Фон при фокусе | `primary-container-base` — брендовая подложка | `surface-bright` — остаётся белым |
-| Иконка при фокусе | `secondary-container-on-high` | `primary-container-on-high` |
+| Фон при фокусе | `focus-container-base` — фокусная подложка | `surface-bright` — остаётся белым |
+| Иконка при фокусе | `secondary-container-on-high` | `secondary-container-on-high` (до 03.12.2026 — `primary-container-on-high`) |
 
-Сверено по всем пяти состояниям и по контрольному размеру: расходятся `bg` в покое, `bg` при фокусе и цвет иконки при фокусе. Всё остальное совпадает до значения, поэтому база `.input` в обоих CSS-файлах идентична побайтово.
+Сверено по всем пяти состояниям и по контрольному размеру: расходятся `bg` в покое и `bg` при фокусе (до 03.12.2026 расходился ещё цвет иконки при фокусе). Всё остальное совпадает до значения, поэтому база `.input` в обоих CSS-файлах идентична побайтово.
 
 ## Когда какой
 
@@ -60,7 +60,7 @@
 | Rest | `.input-light` | bg `surface-bright` |
 | Hover | `.input-light:hover:not(:focus-within):has(> .input__field:enabled)` | — |
 | Active | `.input-light:active:not(:focus-within):has(> .input__field:enabled)` | — |
-| Focus | `.input-light:focus-within` | иконка `primary-container-on-high` |
+| Focus | `.input-light:focus-within` | рамка `surface-on-highest`, текст, placeholder и иконка как в Rest (до 03.12.2026 иконка `primary-container-on-high`) |
 | Disabled | `.input:has(> .input__field:disabled)` | — (на базе, общее для вариантов) |
 
 Про `:not(:focus-within)` в hover / active — см. [input-default.md → Состояния](input-default.md#состояния): порядок правил там не работает, потому что `:has()` поднимает специфичность выше фокуса.

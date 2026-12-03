@@ -29,7 +29,7 @@
    их combi-версиями — рядом в одной форме они выглядят одинаково.
 
    Оси Figma → чем выражены в CSS:
-     Size  = 50 / 100 / 200 / 300 / 400 / 500 / 600 → .txa--{N} (shape rectangle)
+     Size  = 50 / 100 / 200 / 300 / 400 / 500 / 600 / 700 / 800 → .txa--{N} (shape rectangle)
      State = Rest / Hover / Focus / Active / Disabled → :hover / :focus-within /
              :active / :disabled
 
@@ -42,15 +42,17 @@
    ГЕОМЕТРИЯ. Высота не задаётся явно и выводится из ТРЁХ СТРОК:
 
      Size │ padding │ text-gap │ fs/lh  │ высота = 2×padding + 3×lh
+     800  │ 20      │ 22       │ 18/24  │ 112
+     700  │ 18      │ 20       │ 18/24  │ 108
      600  │ 16      │ 18       │ 16/20  │ 92
-     500  │ 14      │ 18       │ 16/20  │ 88
+     500  │ 12      │ 18       │ 16/20  │ 84
      400  │ 10      │ 16       │ 14/20  │ 80
      300  │ 8       │ 14       │ 14/20  │ 76
      200  │ 8       │ 14       │ 13/16  │ 64
      100  │ 4       │ 10       │ 13/16  │ 56
      50   │ 2       │ 8        │ 12/16  │ 52
 
-   Сверено по всем семи ячейкам макета. В CSS это min-block-size, а не height: три
+   Сверено по всем девяти ячейкам макета (700 и 800 добавлены 30.11.2026 вслед за кнопкой и полем). В CSS это min-block-size, а не height: три
    строки — МИНИМУМ, ниже которого поле не опускается. Больше — пожалуйста: атрибут
    rows у потребителя или ресайз пользователем. Задавать height было бы неверно: он
    сломал бы и rows, и ручку.
@@ -97,16 +99,10 @@
              текст primary-container-on-highest, плейсхолдер primary-container-on-high
      Disabled = Rest + opacity 40%
 
-   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Formcontrol
-   (снято с инстанса FocusSelection в макете). Значения приходят переменными
-   --awds-focus-*, своих чисел файл не держит: геометрия кольца правится в слое.
-   Formcontrol — брендовое кольцо при 50%: рамка поля в фокусе уже брендовая,
-   и плотное кольцо поверх неё слилось бы с ней в одну полосу.
-
-   Приватные var:
-     State: --awds-txa-bg, -border, -color, -placeholder
-     Size:  --awds-txa-padding, -text-gap, -rounded, -fs, -lh, -ls
-   ============================================================================= */
+   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Default (снято с инстанса FocusSelection в макете): с 03.12.2026 кольцо
+   нейтральное, как у кнопок, — surface-on-highest, той же ролью, что и рамка поля в фокусе.
+   Брендовое кольцо на теме 4Partners было жёлтым и на белом почти не читалось.
+   Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
 
 /* Polish (MIFB): регистрируем цветовые аккумуляторы как <color>, чтобы
    фон и перекраска ИНТЕРПОЛИРОВАЛИСЬ при смене состояния (иначе
@@ -332,6 +328,24 @@
   --awds-txa-ls:       var(--awds-control-letter-spacing-600);
 }
 
+.txa--700 {
+  --awds-txa-padding:  var(--awds-space-4-5);   /* #cell rectangle/700/padding */
+  --awds-txa-text-gap: var(--awds-space-5);   /* #cell rectangle/700/text-gap */
+  --awds-txa-rounded:  var(--awds-rounded-border-radius-700);   /* #cell rectangle/700/rounded */
+  --awds-txa-fs:       var(--awds-control-font-size-800);   /* #cell rectangle/700/typography */
+  --awds-txa-lh:       var(--awds-control-line-height-800);
+  --awds-txa-ls:       var(--awds-control-letter-spacing-800);
+}
+
+.txa--800 {
+  --awds-txa-padding:  var(--awds-space-5);   /* #cell rectangle/800/padding */
+  --awds-txa-text-gap: var(--awds-space-5-5);   /* #cell rectangle/800/text-gap */
+  --awds-txa-rounded:  var(--awds-rounded-border-radius-800);   /* #cell rectangle/800/rounded */
+  --awds-txa-fs:       var(--awds-control-font-size-800);   /* #cell rectangle/800/typography */
+  --awds-txa-lh:       var(--awds-control-line-height-800);
+  --awds-txa-ls:       var(--awds-control-letter-spacing-800);
+}
+
 
 /* === Variant: Error ===
    Красный вариант — текст не прошёл проверку или обязательное поле осталось пустым.
@@ -376,15 +390,15 @@
    а не только при табе. */
 .txa-error:focus-within {
   --awds-txa-bg:         rgb(var(--focus-container-base));   /* #cell form-control/error/bg-focus */
-  --awds-txa-border:     rgb(var(--focus-dim));   /* #cell form-control/error/border-focus */
-  --awds-txa-color:      rgb(var(--focus-container-on-highest));   /* #cell form-control/error/color-focus */
-  --awds-txa-placeholder:  rgb(var(--focus-container-on-high));   /* #cell form-control/error/placeholder-focus */
+  --awds-txa-border:     rgb(var(--surface-on-highest));   /* #cell form-control/error/border-focus */
+  --awds-txa-color:      rgb(var(--error-container-on-highest));   /* #cell form-control/error/color-focus */
+  --awds-txa-placeholder:  rgb(var(--error-container-on-high));   /* #cell form-control/error/placeholder-focus */
 
-  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Formcontrol
-     (снято с инстанса FocusSelection в макете): кольцо брендовое при 50% — рамка поля в фокусе
-     уже брендовая, и плотное кольцо поверх неё слилось бы с ней в одну полосу.
-     Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
-  outline: var(--awds-focus-width) solid var(--awds-focus-color-muted);
+  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Default (снято с инстанса FocusSelection в макете): с 03.12.2026 кольцо
+        нейтральное, как у кнопок, — surface-on-highest, той же ролью, что и рамка поля в фокусе.
+        Брендовое кольцо на теме 4Partners было жёлтым и на белом почти не читалось.
+        Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
+  outline: var(--awds-focus-width) solid var(--awds-focus-color);
   outline-offset: var(--awds-focus-offset);
 }
 

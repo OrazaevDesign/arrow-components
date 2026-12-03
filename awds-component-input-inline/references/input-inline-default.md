@@ -16,7 +16,7 @@
 |---|---|---|
 | Rest | — | цвет значения `color-rest`, плейсхолдера `placeholder-rest` |
 | Hover | `.iinline-{тон}:hover:enabled` | у `default` совпадает с Rest, у `success` и `error` — свой оттенок |
-| Focus | `.iinline-{тон}:focus` | цвет уходит в `primary-container-*`, добавляется кольцо `:focus-visible` |
+| Focus | `.iinline-{тон}:focus` | цвет остаётся как в покое (роли тона; до 03.12.2026 уходил в `focus-container-*`), добавляется кольцо `:focus-visible` |
 | Active | `.iinline-{тон}:active:not(:focus):enabled` | возвращает Rest-окраску при нажатии — иначе осталась бы hover |
 | Disabled | `.iinline:disabled` или `.iinline--disabled` | `opacity: 40%` |
 

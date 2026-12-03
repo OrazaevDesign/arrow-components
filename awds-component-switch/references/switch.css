@@ -80,13 +80,16 @@
    (primary-core → primary-dim); проверено по ячейке Selected/Icon/600/Hover.
    handle при смене состояний НЕ меняется — только при переключении Type.
 
-   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Accent
-   (тон accent — плотный брендовый). Значения приходят переменными
+   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Default
+   (тон default — нейтральный, как у кнопок; до 03.12.2026 был accent). Значения приходят переменными
    --awds-focus-*, своих чисел файл не держит: геометрия кольца правится в слое.
 
    Приватные var:
      State: --awds-switch-bg, -chroma, -border, -handle, -icon-color
-     Size:  --awds-switch-width, -icon, -padding, -gap  (+ производный -travel)
+     Size:  --awds-switch-width, -icon, -padding, -gap, -border-width  (+ производный -travel)
+
+   Тоны: базовый (этот файл, класса нет) и contrast — switch-contrast.css,
+   надстройка поверх этого файла (класс .switch-contrast на корне).
    ============================================================================= */
 
 /* Polish (MIFB): регистрируем цветовые аккумуляторы как <color>, чтобы фон-градиент
@@ -126,6 +129,9 @@
   --awds-switch-icon:    var(--awds-space-5);   /* #cell square/400/icon */
   --awds-switch-padding: var(--awds-space-0-5);   /* #cell square/400/padding */
   --awds-switch-gap:     var(--awds-space-1-5);   /* #cell square/400/gap */
+  /* Толщина обводки трека. В макете базовые наборы привязаны к outline/offset (1px);
+     тон contrast переопределяет её на outline/width (2px) — см. switch-contrast.css. */
+  --awds-switch-border-width: var(--awds-space-px);   /* #cell outline/offset */
 
   box-sizing: border-box;
   position: relative;
@@ -187,7 +193,7 @@
      не влияет на лейаут — inside-stroke как в Figma. */
   border: 0;
   border-radius: var(--awds-rounded-border-radius-full);
-  box-shadow: inset 0 0 0 var(--awds-space-px) var(--awds-switch-border);
+  box-shadow: inset 0 0 0 var(--awds-switch-border-width) var(--awds-switch-border);
   background: linear-gradient(to right, var(--awds-switch-chroma, var(--awds-switch-bg)), var(--awds-switch-bg));
 
   /* Polish (MIFB): смену состояний анимируем явными свойствами — не transition: all.
@@ -352,11 +358,11 @@
 /* === State: Focus === */
 
 .switch__input:focus-visible + .switch__track {
-  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Accent:
-     кольцо в полосе 1…3px снаружи бокса, тон accent — плотный брендовый
-     (--awds-focus-color-accent = primary-core), а не нейтральный surface-on-highest.
+  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Default:
+     кольцо в полосе 1…3px снаружи бокса, тон default — нейтральный surface-on-highest, как у
+     кнопок (до 03.12.2026 был accent: плотный брендовый, на теме 4Partners жёлтый).
      Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
-  outline: var(--awds-focus-width) solid var(--awds-focus-color-accent);
+  outline: var(--awds-focus-width) solid var(--awds-focus-color);
   outline-offset: var(--awds-focus-offset);
 }
 

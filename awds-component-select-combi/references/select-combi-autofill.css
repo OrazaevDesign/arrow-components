@@ -44,7 +44,7 @@
    Высота при этом НЕ меняется: макет так и посчитан.
 
    Оси Figma → чем выражены в CSS:
-     Size  = 300 / 400 / 500 / 600 → .scombi--{N} (shape rectangle)
+     Size  = 300 / 400 / 500 / 600 / 700 / 800 → .scombi--{N} (shape rectangle)
      State = Rest / Hover / Focus / Active / Disabled → :hover / :focus-within /
              :active / :disabled
 
@@ -54,8 +54,8 @@
    компонента — sanity-check публикации ложно блокирует. Тот же приём, что у
    input-combi → .icombi и button-overhung → .obtn.
 
-   РАЗМЕРОВ ЧЕТЫРЕ, А НЕ СЕМЬ. У обычного select их 7 (50…600), здесь Figma даёт
-   только 300…600, ровно как у input-combi, и это не упущение макета: combi-токены у
+   РАЗМЕРОВ ШЕСТЬ, А НЕ ДЕВЯТЬ. У обычного select их 9 (50…800), здесь Figma даёт
+   только 300…800, ровно как у input-combi, и это не упущение макета: combi-токены у
    50/100/200 в css-global стоят в space-0 — метке некуда уезжать, на высоте
    32/24/20 px две строки не живут. Ниже 300 компонент не масштабируется: там нужен
    обычный select с подписью снаружи.
@@ -63,13 +63,17 @@
    ГЕОМЕТРИЯ. Высота не задаётся явно и совпадает с обычным select того же размера:
 
      Size │ padding │ input-top │ input-bottom │ label-top │ fs/lh │ метка  │ высота
+     800  │ 20      │ 28        │ 12           │ 12        │ 18/24 │ 13/16  │ 64
+     700  │ 18      │ 24        │ 12           │ 8         │ 18/24 │ 13/16  │ 60
      600  │ 16      │ 24        │ 8            │ 8         │ 16/20 │ 12/16  │ 52
      500  │ 12      │ 20        │ 4            │ 4         │ 16/20 │ 12/16  │ 44
      400  │ 10      │ 16        │ 4            │ 4         │ 14/20 │ 11/16  │ 40
      300  │ 8       │ 14        │ 2            │ 2         │ 14/20 │ 11/16  │ 36
 
    input-top + line-height + input-bottom = 2 × padding + line-height — то есть строку
-   значения СДВИГАЮТ вниз, освобождая место метке, а не растягивают контрол. Считать
+   значения СДВИГАЮТ вниз, освобождая место метке, а не растягивают контрол.
+   700 — исключение, как у input-combi: 8 / 24 / 12 вместо симметричных 26 / 10 / 10,
+   ступени 26 в шкале нет (решение владельца 30.11.2026). Считать
    ничего не надо: все три числа лежат в css-global семантическим слоем —
    --awds-rectangle-{N}-combi-{label-top , input-top , input-bottom}.
 
@@ -120,18 +124,10 @@
              текст primary-container-on-highest, метка и шеврон primary-container-on-high
      Disabled = Rest + opacity 40%
 
-   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Formcontrol
-   (снято с инстанса FocusSelection в макете). Значения приходят переменными
-   --awds-focus-*, своих чисел файл не держит: геометрия кольца правится в слое.
-   Formcontrol — брендовое кольцо при 50%: рамка поля в фокусе уже брендовая,
-   и плотное кольцо поверх неё слилось бы с ней в одну полосу.
-
-   Приватные var:
-     State: --awds-scombi-bg, -border, -color, -placeholder, -chevron, -icon-color
-     Size:  --awds-scombi-padding, -icon, -rounded, -fs, -lh, -ls, -text-gap,
-            -label-top, -input-top, -input-bottom, -label-fs, -label-lh, -label-ls,
-            -picker-… , -opt-…
-   ============================================================================= */
+   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Default (снято с инстанса FocusSelection в макете): с 03.12.2026 кольцо
+   нейтральное, как у кнопок, — surface-on-highest, той же ролью, что и рамка поля в фокусе.
+   Брендовое кольцо на теме 4Partners было жёлтым и на белом почти не читалось.
+   Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
 
 /* Polish (MIFB): регистрируем цветовые аккумуляторы как <color>, чтобы
    фон и перекраска ИНТЕРПОЛИРОВАЛИСЬ при смене состояния (иначе
@@ -460,7 +456,7 @@
 
 
 /* === Sizes (shape = rectangle, map.size.rectangle.{N}) ===
-   Размеров четыре: у 50/100/200 combi-токены нулевые — см. шапку файла.
+   Размеров шесть: у 50/100/200 combi-токены нулевые — см. шапку файла.
    opt-… — ступень пункта в попапе: она на одну НИЖЕ размера контрола (так в макете
    / dropdown), считать её потребителю не нужно. */
 
@@ -572,6 +568,66 @@
   --awds-scombi-opt-text-gap: var(--awds-space-4-5);   /* #cell rectangle/500/text-gap */
   --awds-scombi-opt-icon:     var(--awds-space-5);   /* #cell rectangle/500/icon */
   --awds-scombi-opt-desc-fs:  var(--awds-control-font-size-400);   /* #cell rectangle/500/description */
+  --awds-scombi-opt-desc-lh:  var(--awds-control-line-height-400);
+  --awds-scombi-opt-desc-ls:  var(--awds-control-letter-spacing-400);
+}
+
+.scombi--700 {
+  --awds-scombi-padding:      var(--awds-space-4-5);   /* #cell rectangle/700/padding */
+  --awds-scombi-icon:         var(--awds-space-6);   /* #cell rectangle/700/icon */
+  --awds-scombi-rounded:      var(--awds-rounded-border-radius-700);   /* #cell rectangle/700/rounded */
+  --awds-scombi-fs:           var(--awds-control-font-size-800);   /* #cell rectangle/700/typography */
+  --awds-scombi-lh:           var(--awds-control-line-height-800);
+  --awds-scombi-ls:           var(--awds-control-letter-spacing-800);
+  --awds-scombi-text-gap:     var(--awds-space-5);   /* #cell rectangle/700/text-gap */
+  --awds-scombi-label-top:    var(--awds-space-2);   /* #cell rectangle/700/combi/label-top */
+  --awds-scombi-input-top:    var(--awds-space-6);   /* #cell rectangle/700/combi/input-top */
+  --awds-scombi-input-bottom: var(--awds-space-3);   /* #cell rectangle/700/combi/input-bottom */
+  --awds-scombi-label-fs:     var(--awds-control-font-size-300);
+  --awds-scombi-label-lh:     var(--awds-control-line-height-300);
+  --awds-scombi-label-ls:     var(--awds-control-letter-spacing-300);
+  /* Панель списка: в макете dropdown на 700/800 нет, берётся ступень 600, как у select
+     (решение 30.11.2026). */
+  --awds-scombi-picker-rounded: var(--awds-rounded-border-radius-600);   /* #cell dropdown/600/border-radius */
+  --awds-scombi-picker-padding: var(--awds-space-1);   /* #cell dropdown/600/padding */
+  --awds-scombi-opt-padding:  var(--awds-space-4);   /* #cell rectangle/600/padding */
+  --awds-scombi-opt-rounded:  var(--awds-rounded-border-radius-600);   /* #cell rectangle/600/rounded */
+  --awds-scombi-opt-fs:       var(--awds-control-font-size-600);   /* #cell rectangle/600/typography */
+  --awds-scombi-opt-lh:       var(--awds-control-line-height-600);
+  --awds-scombi-opt-ls:       var(--awds-control-letter-spacing-600);
+  --awds-scombi-opt-text-gap: var(--awds-space-4-5);   /* #cell rectangle/600/text-gap */
+  --awds-scombi-opt-icon:     var(--awds-space-5);   /* #cell rectangle/600/icon */
+  --awds-scombi-opt-desc-fs:  var(--awds-control-font-size-400);   /* #cell rectangle/600/description */
+  --awds-scombi-opt-desc-lh:  var(--awds-control-line-height-400);
+  --awds-scombi-opt-desc-ls:  var(--awds-control-letter-spacing-400);
+}
+
+.scombi--800 {
+  --awds-scombi-padding:      var(--awds-space-5);   /* #cell rectangle/800/padding */
+  --awds-scombi-icon:         var(--awds-space-6);   /* #cell rectangle/800/icon */
+  --awds-scombi-rounded:      var(--awds-rounded-border-radius-800);   /* #cell rectangle/800/rounded */
+  --awds-scombi-fs:           var(--awds-control-font-size-800);   /* #cell rectangle/800/typography */
+  --awds-scombi-lh:           var(--awds-control-line-height-800);
+  --awds-scombi-ls:           var(--awds-control-letter-spacing-800);
+  --awds-scombi-text-gap:     var(--awds-space-5-5);   /* #cell rectangle/800/text-gap */
+  --awds-scombi-label-top:    var(--awds-space-3);   /* #cell rectangle/800/combi/label-top */
+  --awds-scombi-input-top:    var(--awds-space-7);   /* #cell rectangle/800/combi/input-top */
+  --awds-scombi-input-bottom: var(--awds-space-3);   /* #cell rectangle/800/combi/input-bottom */
+  --awds-scombi-label-fs:     var(--awds-control-font-size-300);
+  --awds-scombi-label-lh:     var(--awds-control-line-height-300);
+  --awds-scombi-label-ls:     var(--awds-control-letter-spacing-300);
+  /* Панель списка: в макете dropdown на 700/800 нет, берётся ступень 600, как у select
+     (решение 30.11.2026). */
+  --awds-scombi-picker-rounded: var(--awds-rounded-border-radius-600);   /* #cell dropdown/600/border-radius */
+  --awds-scombi-picker-padding: var(--awds-space-1);   /* #cell dropdown/600/padding */
+  --awds-scombi-opt-padding:  var(--awds-space-4);   /* #cell rectangle/600/padding */
+  --awds-scombi-opt-rounded:  var(--awds-rounded-border-radius-600);   /* #cell rectangle/600/rounded */
+  --awds-scombi-opt-fs:       var(--awds-control-font-size-600);   /* #cell rectangle/600/typography */
+  --awds-scombi-opt-lh:       var(--awds-control-line-height-600);
+  --awds-scombi-opt-ls:       var(--awds-control-letter-spacing-600);
+  --awds-scombi-opt-text-gap: var(--awds-space-4-5);   /* #cell rectangle/600/text-gap */
+  --awds-scombi-opt-icon:     var(--awds-space-5);   /* #cell rectangle/600/icon */
+  --awds-scombi-opt-desc-fs:  var(--awds-control-font-size-400);   /* #cell rectangle/600/description */
   --awds-scombi-opt-desc-lh:  var(--awds-control-line-height-400);
   --awds-scombi-opt-desc-ls:  var(--awds-control-letter-spacing-400);
 }
@@ -759,17 +815,17 @@
    а не только при табе. */
 .scombi-autofill:focus-within {
   --awds-scombi-bg:          rgb(var(--focus-container-base));   /* #cell form-control/autofill/bg-focus */
-  --awds-scombi-border:      rgb(var(--focus-dim));   /* #cell form-control/autofill/border-focus */
-  --awds-scombi-color:       rgb(var(--focus-container-on-highest));   /* #cell form-control/autofill/color-focus */
-  --awds-scombi-placeholder:   rgb(var(--focus-container-on-high));   /* #cell form-control/autofill/placeholder-focus */
-  --awds-scombi-chevron:     rgb(var(--focus-container-on-high));   /* #cell form-control/autofill/chevron-focus */
-  --awds-scombi-icon-color:  rgb(var(--focus-container-on-highest));   /* #cell form-control/autofill/icon-focus */
+  --awds-scombi-border:      rgb(var(--surface-on-highest));   /* #cell form-control/autofill/border-focus */
+  --awds-scombi-color:       rgb(var(--tertiary-container-on-highest));   /* #cell form-control/autofill/color-focus */
+  --awds-scombi-placeholder:   rgb(var(--tertiary-container-on-high));   /* #cell form-control/autofill/placeholder-focus */
+  --awds-scombi-chevron:     rgb(var(--tertiary-container-on-high));   /* #cell form-control/autofill/chevron-focus */
+  --awds-scombi-icon-color:  rgb(var(--tertiary-container-on-high));   /* #cell form-control/autofill/icon-focus */
 
-  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Formcontrol
-     (снято с инстанса FocusSelection в макете): кольцо брендовое при 50% — рамка поля в фокусе
-     уже брендовая, и плотное кольцо поверх неё слилось бы с ней в одну полосу.
-     Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
-  outline: var(--awds-focus-width) solid var(--awds-focus-color-muted);
+  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Default (снято с инстанса FocusSelection в макете): с 03.12.2026 кольцо
+        нейтральное, как у кнопок, — surface-on-highest, той же ролью, что и рамка поля в фокусе.
+        Брендовое кольцо на теме 4Partners было жёлтым и на белом почти не читалось.
+        Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
+  outline: var(--awds-focus-width) solid var(--awds-focus-color);
   outline-offset: var(--awds-focus-offset);
 }
 
@@ -783,17 +839,17 @@
 @supports (appearance: base-select) {
   .scombi.scombi-autofill:has(.scombi__field:open):has(.scombi__field:enabled) {
     --awds-scombi-bg:          rgb(var(--focus-container-base));   /* #cell form-control/autofill/bg-focus */
-    --awds-scombi-border:      rgb(var(--focus-dim));   /* #cell form-control/autofill/border-focus */
-    --awds-scombi-color:       rgb(var(--focus-container-on-highest));   /* #cell form-control/autofill/color-focus */
-    --awds-scombi-placeholder:   rgb(var(--focus-container-on-high));   /* #cell form-control/autofill/placeholder-focus */
-    --awds-scombi-chevron:     rgb(var(--focus-container-on-high));   /* #cell form-control/autofill/chevron-focus */
-    --awds-scombi-icon-color:  rgb(var(--focus-container-on-highest));   /* #cell form-control/autofill/icon-focus */
+    --awds-scombi-border:      rgb(var(--surface-on-highest));   /* #cell form-control/autofill/border-focus */
+    --awds-scombi-color:       rgb(var(--tertiary-container-on-highest));   /* #cell form-control/autofill/color-focus */
+    --awds-scombi-placeholder:   rgb(var(--tertiary-container-on-high));   /* #cell form-control/autofill/placeholder-focus */
+    --awds-scombi-chevron:     rgb(var(--tertiary-container-on-high));   /* #cell form-control/autofill/chevron-focus */
+    --awds-scombi-icon-color:  rgb(var(--tertiary-container-on-high));   /* #cell form-control/autofill/icon-focus */
 
-    /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Formcontrol
-       (снято с инстанса FocusSelection в макете): кольцо брендовое при 50% — рамка поля в фокусе
-       уже брендовая, и плотное кольцо поверх неё слилось бы с ней в одну полосу.
-       Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
-    outline: var(--awds-focus-width) solid var(--awds-focus-color-muted);
+    /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Default (снято с инстанса FocusSelection в макете): с 03.12.2026 кольцо
+          нейтральное, как у кнопок, — surface-on-highest, той же ролью, что и рамка поля в фокусе.
+          Брендовое кольцо на теме 4Partners было жёлтым и на белом почти не читалось.
+          Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
+    outline: var(--awds-focus-width) solid var(--awds-focus-color);
     outline-offset: var(--awds-focus-offset);
   }
 }

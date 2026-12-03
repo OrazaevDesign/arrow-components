@@ -37,14 +37,14 @@
 |---|---|---|---|---|
 | Rest | `success-container-core` | `success-container-on-low` | `success-container-on-highest` | `success-container-on-high` |
 | Hover | `success-container-core` | `success-container-on` | `success-container-on-highest` | `success-container-on-high` |
-| Focus | `primary-container-base` | `primary-dim` | `primary-container-on-highest` | `primary-container-on-high` |
+| Focus | `focus-container-base` | `surface-on-highest` | `success-container-on-highest` | `success-container-on-high` |
 | Active | `success-container-core` | `success-container-on-low` | `success-container-on-highest` | `success-container-on-high` |
 
-Плейсхолдер: `success-container-on-high` → `primary-container-on-high`.
+Плейсхолдер: `success-container-on-high` во всех состояниях, в фокусе тоже (до 03.12.2026 в фокусе уходил в `focus-container-on-high`). Текст и шеврон в фокусе тоже остаются ролями покоя.
 
 ## Замечания
 
-**При фокусе вариант теряет зелёный** — фон уходит в `primary-container-base`, рамка в `primary-dim`, как у всех остальных вариантов. Пока пользователь работает с контролом, состояние валидации не показывается: оно про результат, а не про процесс.
+**При фокусе вариант теряет зелёный** — фон уходит в `focus-container-base`, рамка в `surface-on-highest` (до 03.12.2026 — `focus-dim`), как у всех остальных вариантов. Текст, плейсхолдер и шеврон остаются зелёными ролями `success-container-*`. Пока пользователь работает с контролом, состояние валидации не показывается: оно про результат, а не про процесс.
 
 **Цвет — не сообщение.** Рядом нужен текст («Доставка в этот город есть»), иначе для человека с дальтонизмом и для скринридера состояние не существует.
 
@@ -54,7 +54,7 @@
 
 ## Геометрия, слоты, попап, доступность
 
-Общие для всех вариантов и описаны в [SKILL.md](../SKILL.md): высота `2 × padding + line-height`, семь размеров, шеврон-псевдоэлемент, переключение горизонтали текста, слой `@supports (appearance: base-select)` с пунктами на `list-item`, кольцо фокуса `primary-core` при 50%.
+Общие для всех вариантов и описаны в [SKILL.md](../SKILL.md): высота `2 × padding + line-height`, семь размеров, шеврон-псевдоэлемент, переключение горизонтали текста, слой `@supports (appearance: base-select)` с пунктами на `list-item`, кольцо фокуса `surface-on-highest`, как у кнопок.
 
 ## Refresh
 

@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="../../awds-component-focus-selection/references/focus-selection.css">
   <link rel="stylesheet" href="./textarea-default.css">
   <link rel="stylesheet" href="./textarea-light.css">
+  <link rel="stylesheet" href="./textarea-clean.css">
+  <link rel="stylesheet" href="./textarea-contrast.css">
   <link rel="stylesheet" href="./textarea-success.css">
   <link rel="stylesheet" href="./textarea-error.css">
   <link rel="stylesheet" href="./textarea-ghost.css">
@@ -39,6 +41,7 @@
       background: rgb(var(--surface-container-lowest) / 1); color: inherit; cursor: pointer;
     }
 
+    .matrix-scroll { overflow-x: auto; }
     table.matrix {
       border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; width: 100%;
@@ -97,6 +100,12 @@
       outline: var(--awds-focus-width) solid var(--awds-focus-color-muted);
       outline-offset: var(--awds-focus-offset);
     }
+    .txa-clean.is-hover { --awds-txa-bg: rgb(var(--surface-surface)); --awds-txa-border: rgb(var(--surface-surface)); }
+    .txa-clean.is-active { --awds-txa-bg: rgb(var(--surface-bright)); --awds-txa-border: rgb(var(--surface-bright)); }
+    .txa-clean.is-focus { --awds-txa-bg: rgb(var(--surface-bright)); --awds-txa-border: rgb(var(--focus-dim)); --awds-txa-color: rgb(var(--focus-container-on-highest)); --awds-txa-placeholder: rgb(var(--focus-container-on-high)); outline: var(--awds-focus-width) solid var(--awds-focus-color-muted); outline-offset: var(--awds-focus-offset); }
+    .txa-contrast.is-hover { --awds-txa-bg:         rgb(var(--extended-transparent)); --awds-txa-border:     rgb(var(--secondary-on-dim)); }
+    .txa-contrast.is-active { --awds-txa-bg:         rgb(var(--extended-transparent)); --awds-txa-border:     rgb(var(--secondary-on)); }
+    .txa-contrast.is-focus { --awds-txa-bg:         rgb(var(--extended-transparent)); --awds-txa-border:     rgb(var(--secondary-on)); --awds-txa-color:      rgb(var(--focus-container-on-highest)); --awds-txa-placeholder:  rgb(var(--focus-container-on-high)); outline: var(--awds-focus-width) solid var(--awds-focus-color-muted); outline-offset: var(--awds-focus-offset); }
 
     .txa-success.is-hover  { --awds-txa-border: rgb(var(--success-container-on)); }
     .txa-success.is-active { --awds-txa-border: rgb(var(--success-container-on-low)); }
@@ -146,13 +155,15 @@
 <body>
 
   <h1>textarea / storybook</h1>
-  <p class="sub">Многострочное поле: тот же контрол-прямоугольник, что и <code>awds-component-input</code>, но на три строки и с ручкой ресайза. Оси Figma: <code>Size</code> 50–600 (семь) × <code>State</code> Rest / Hover / Focus / Active / Disabled. Высота выводится как <code>2×padding + 3×line-height</code> и задана через <code>min-block-size</code> — то есть это минимум, который увеличивают <code>rows</code> или сам пользователь. Горизонтальный отступ текста всегда <code>text-gap</code>: слотов у этого контрола нет. Ручка — иконка из макета поверх нативного ресайза; системный уголок Chromium скрыт, тяга работает. Шесть вариантов — палитра <code>form-control/*</code> общая с <code>input</code> и <code>select</code>: <b>default</b> на белой странице, <b>light</b> на сером блоке, <b>success</b> / <b>error</b> / <b>autofill</b> — состояния значения, <b>ghost</b> — когда рамку рисует окружение.</p>
+  <p class="sub">Многострочное поле: тот же контрол-прямоугольник, что и <code>awds-component-input</code>, но на три строки и с ручкой ресайза. Оси Figma: <code>Size</code> 50–800 (девять) × <code>State</code> Rest / Hover / Focus / Active / Disabled. Высота выводится как <code>2×padding + 3×line-height</code> и задана через <code>min-block-size</code> — то есть это минимум, который увеличивают <code>rows</code> или сам пользователь. Горизонтальный отступ текста всегда <code>text-gap</code>: слотов у этого контрола нет. Ручка — иконка из макета поверх нативного ресайза; системный уголок Chromium скрыт, тяга работает. Шесть вариантов — палитра <code>form-control/*</code> общая с <code>input</code> и <code>select</code>: <b>default</b> на белой странице, <b>light</b> на сером блоке, <b>success</b> / <b>error</b> / <b>autofill</b> — состояния значения, <b>ghost</b> — когда рамку рисует окружение.</p>
 
   <div class="toolbar">
     <label>Вариант:
       <select id="variant">
         <option value="default" selected>default</option>
         <option value="light">light</option>
+        <option value="clean">clean</option>
+        <option value="contrast">contrast</option>
         <option value="success">success</option>
         <option value="error">error</option>
         <option value="ghost">ghost</option>
@@ -188,12 +199,14 @@
   </div>
 
   <h2>Размер × состояние</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr><th>Size</th><th>Rest</th><th>Hover</th><th>Focus</th><th>Active</th><th>Disabled</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>Рядом с однострочным полем (Size 400)</h2>
   <div class="ctx">
@@ -245,7 +258,7 @@
   <p class="note">Не считает символы и не показывает лимит — счётчик ставится снаружи и связывается через <code>aria-describedby</code>. Не растёт под содержимое сам (это делал бы <code>field-sizing: content</code>, в макете такого поведения нет). Не носит подпись внутри рамки — для этого в макете есть отдельное семейство <code>Textarea Combi</code>, оно пока не реализовано. И не тянется по горизонтали: <code>resize: vertical</code>, иначе поле шириной 100% можно было бы вытащить за пределы формы.</p>
 
   <script>
-    const SIZES  = [600, 500, 400, 300, 200, 100, 50];
+    const SIZES  = [800, 700, 600, 500, 400, 300, 200, 100, 50];
     const STATES = ['rest', 'hover', 'focus', 'active', 'disabled'];
 
     const TEXTS = {
@@ -287,7 +300,7 @@
 
     // Живые экземпляры переключаются вместе с матрицей — иначе варианты можно было бы
     // посмотреть только в зеркалах, без настоящего фокуса и ввода.
-    const VARIANTS = ['default', 'light', 'success', 'error', 'ghost', 'autofill'];
+    const VARIANTS = ['default', 'light', 'clean', 'contrast', 'success', 'error', 'ghost', 'autofill'];
     function applyVariantToLive() {
       const V = document.querySelector('#variant').value;
       document.querySelectorAll('.ctx .txa').forEach(el => {

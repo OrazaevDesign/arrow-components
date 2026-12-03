@@ -32,6 +32,8 @@ description: Textarea Combi ArrowDS (.tcombi).
 |---|---|
 | `.tcombi-default` | Обычное поле на светлом фоне |
 | `.tcombi-light` | Поле на сером блоке: фон белый, иначе контрол сольётся с подложкой |
+| `.tcombi-clean` | Поле на сером блоке без лишней линии: рамка в цвет фона, на hover темнеет фон, рамка проявляется только в фокусе |
+| `.tcombi-contrast` | Контурное поле, как checkbox / radio / switch contrast: рамка 1px `secondary-on` (светлая тема — почти чёрная, тёмная — светлая), фон прозрачный, в фокусе рамка остаётся контурной |
 | `.tcombi-success` | Значение принято |
 | `.tcombi-error` | Значение не принято |
 | `.tcombi-ghost` | Без фона и рамки — тон несёт только текст |
@@ -45,12 +47,16 @@ description: Textarea Combi ArrowDS (.tcombi).
 |---|---|---|---|
 | `.tcombi--300` | 14 / 20 | 11 | 76px |
 | `.tcombi--400` | 14 / 20 | 11 | **по умолчанию**, 80px |
-| `.tcombi--500` | 16 / 20 | 12 | 88px |
+| `.tcombi--500` | 16 / 20 | 12 | 84px |
 | `.tcombi--600` | 16 / 20 | 12 | 92px |
+| `.tcombi--700` | 18 / 24 | 13 | 108px |
+| `.tcombi--800` | 18 / 24 | 13 | 112px |
 
 Высота = `input-top + 3 × line-height + input-bottom` и задана как `min-block-size`: три строки — минимум, который увеличивает атрибут `rows` или сам пользователь ресайзом.
 
-Ступеней четыре, а не семь: у 50, 100 и 200 комби-ячейки в теме стоят в `space-0` — метке некуда уезжать при высоте контрола 32px и ниже.
+700 и 800 добавлены 30.11.2026 на тех же ячейках `rectangle/{N}/combi`, что у `input-combi`, и по высоте совпадают с обычным `textarea`.
+
+Ступеней шесть, а не девять: у 50, 100 и 200 комби-ячейки в теме стоят в `space-0` — метке некуда уезжать при высоте контрола 32px и ниже.
 
 ## Откуда берутся значения
 
@@ -59,7 +65,7 @@ description: Textarea Combi ArrowDS (.tcombi).
 | Цвета состояний (bg / border / текст / метка) | роли с якорем ячейки `form-control/{тон}/…` | `references/textarea-combi-{тон}.css` |
 | Вертикали метки и значения | `var(--awds-space-*)` по ячейкам `rectangle/{N}/combi/{label-top, input-top, input-bottom}` | `map.size.rectangle` |
 | Горизонтальный отступ | `var(--awds-space-*)` по ячейке `rectangle/{N}/text-gap` — всегда, слотов нет | там же |
-| Кольцо фокуса | `var(--awds-focus-color-muted)`, вариант `offset=outside · tone=muted` | слой `awds-component-focus-selection` |
+| Кольцо фокуса | `var(--awds-focus-color)` (= `surface-on-highest`), вариант `offset=outside · tone=default`, как у кнопок; до 03.12.2026 было `tone=muted` (`--awds-focus-color-muted`, брендовое при 50%) | слой `awds-component-focus-selection` |
 | Гашение | `var(--awds-opacity-40)` | ячейка `opacity/control/disabled` |
 
 ## Три вещи, которые легко сделать неправильно
@@ -71,17 +77,17 @@ description: Textarea Combi ArrowDS (.tcombi).
 ## Доступность
 
 - Корень `<label>` связывает метку и поле без атрибутов; если корень не `<label>`, нужен `aria-label` на `<textarea>`.
-- Фокус виден при любом способе входа (`:focus-within`), кольцо — брендовое при 50%.
+- Фокус виден при любом способе входа (`:focus-within`), кольцо тёмное `surface-on-highest`, рамка в фокусе тоже `surface-on-highest` (до 03.12.2026 — брендовое кольцо при 50% и рамка `focus-dim`).
 - Выключенное гасится до 40%: контраст ниже AA, рядом нужен текст-причина.
 - Ресайз только вертикальный: горизонтальный ломал бы раскладку формы.
 
 ## Файлы
 
-[default](references/textarea-combi-default.css) · [light](references/textarea-combi-light.css) · [success](references/textarea-combi-success.css) · [error](references/textarea-combi-error.css) · [ghost](references/textarea-combi-ghost.css) · [autofill](references/textarea-combi-autofill.css) — каждый самодостаточен: база плюс свой тон.
+[default](references/textarea-combi-default.css) · [light](references/textarea-combi-light.css) · [clean](references/textarea-combi-clean.css) · [contrast](references/textarea-combi-contrast.css) · [success](references/textarea-combi-success.css) · [error](references/textarea-combi-error.css) · [ghost](references/textarea-combi-ghost.css) · [autofill](references/textarea-combi-autofill.css) — каждый самодостаточен: база плюс свой тон.
 
 Разметка и состояния — [textarea-combi-default.md](references/textarea-combi-default.md). Визуальная QA — [preview.html](references/preview.html).
 
 ## Соседи
 
-- **[awds-component-textarea](../awds-component-textarea/SKILL.md)** — то же поле с подписью снаружи, семь ступеней.
+- **[awds-component-textarea](../awds-component-textarea/SKILL.md)** — то же поле с подписью снаружи, девять ступеней.
 - **[awds-component-input-combi](../awds-component-input-combi/SKILL.md)** — однострочный комби-контрол, где метка плавает.

@@ -107,8 +107,10 @@
 
 | Size | Высота | padding | icon | rounded | fs/lh | Полоса шеврона |
 |---|---|---|---|---|---|---|
+| 800 | 64 | 20 | 24 | 16 | 18/24 | 64 |
+| 700 | 60 | 18 | 24 | 12 | 18/24 | 60 |
 | 600 | 52 | 16 | 20 | 10 | 16/20 | 52 |
-| 500 | 48 | 14 | 20 | 8 | 16/20 | 48 |
+| 500 | 44 | 12 | 20 | 8 | 16/20 | 44 |
 | 400 | 40 | 10 | 20 | 8 | 14/20 | 40 |
 | 300 | 36 | 8 | 20 | 6 | 14/20 | 36 |
 | 200 | 32 | 8 | 16 | 6 | 13/16 | 32 |
@@ -132,19 +134,21 @@
 | Плейсхолдер | `.select__field:has(option[value=""]:checked)` |
 | Disabled | `.select:has(> .select__field:disabled)` |
 
-`:not(:focus-within)` в hover и active — не перестраховка. `:has()` добавляет вес своего аргумента: hover-селектор весит (0,4,0) против (0,2,0) у `:focus-within`, и порядок правил в файле не спас бы. Без него самый обычный сценарий — кликнул мышью в контрол, курсор остался над ним — подменял бы брендовую рамку серой hover-овой.
+`:not(:focus-within)` в hover и active — не перестраховка. `:has()` добавляет вес своего аргумента: hover-селектор весит (0,4,0) против (0,2,0) у `:focus-within`, и порядок правил в файле не спас бы. Без него самый обычный сценарий — кликнул мышью в контрол, курсор остался над ним — подменял бы тёмную рамку фокуса серой hover-овой.
 
 ## Цвета
 
 | | Rest / Active | Hover | Focus |
 |---|---|---|---|
-| Фон | `secondary-container-core` | = Rest | `primary-container-base` |
-| Рамка | `secondary-container-on-low` | `secondary-container-on` | `primary-dim` |
-| Текст | `secondary-container-on-highest` | = Rest | `primary-container-on-highest` |
-| Плейсхолдер | `secondary-container-on-high` | = Rest | `primary-container-on-high` |
-| **Шеврон** | `secondary-container-on-high` | = Rest | `primary-container-on-high` |
+| Фон | `secondary-container-core` | = Rest | `focus-container-base` |
+| Рамка | `secondary-container-on-low` | `secondary-container-on` | `surface-on-highest` |
+| Текст | `secondary-container-on-highest` | = Rest | = Rest (до 03.12.2026 — `focus-container-on-highest`) |
+| Плейсхолдер | `secondary-container-on-high` | = Rest | = Rest (до 03.12.2026 — `focus-container-on-high`) |
+| **Шеврон** | `secondary-container-on-high` | = Rest | = Rest (до 03.12.2026 — `focus-container-on-high`) |
 
-Кольцо фокуса — слой [awds-component-focus-selection](../../awds-component-focus-selection/SKILL.md), вариант **Outside + Formcontrol**: `primary-core` при 50% прозрачности, зазор 1px. Это **не** тёмное `surface-on-highest`, как у button / checkbox / radio / switch (там вариант Default): у контролов ввода рамка в фокусе уже брендовая, и плотное кольцо слилось бы с ней в одну полосу.
+Кольцо фокуса — слой [awds-component-focus-selection](../../awds-component-focus-selection/SKILL.md), вариант **Outside + Default**: тёмное `surface-on-highest` без альфы, 2px, зазор 1px — как у button / checkbox / radio / switch. Рамка в фокусе той же ролью, 1px; зазор разводит их в две полосы.
+
+До 03.12.2026 здесь был вариант Formcontrol: кольцо `primary-core` при 50% и рамка `focus-dim`. На теме 4Partners брендовый цвет жёлтый, и такой фокус на белом почти не читался.
 
 ## CSS
 

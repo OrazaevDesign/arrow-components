@@ -1,10 +1,10 @@
 {
   "component": "input-combi",
-  "version": "1.0.19",
-  "contract_hash": "sha256:7c2a2ea3cdb3933b48b3ce1982aff1d09d70e2499a7e80765258712334ee150d",
-  "artifact_hash": "sha256:5b6e6aca2422424a702af4e326c08026e75736915342f69e130209f015c2585a",
+  "version": "1.3.2",
+  "contract_hash": "sha256:a97abf6c0a90bc8b3f4dc6b2e88c8918c09c1a5da4268d8e06a3476654519d52",
+  "artifact_hash": "sha256:4ce05dcd47e5785bfea2b02b15ce8fccf716f6d2362d0ce92f22c4f74fcb72fe",
   "visual_change": true,
-  "released_at": "2026-10-12T13:29:42.484Z",
+  "released_at": "2026-12-03T12:12:04.195Z",
   "own_values": [],
   "figma": {
     "file_key": "470rar5EfRm4n14vHMXbpc",
@@ -22,6 +22,16 @@
       "node_id": "34:36539",
       "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=34-36539",
       "figma_label": "input-combi / light"
+    },
+    "clean": {
+      "node_id": "1559:196035",
+      "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=1559-196035",
+      "figma_label": "input-combi / clean"
+    },
+    "contrast": {
+      "node_id": "1575:21",
+      "url": "https://www.figma.com/design/470rar5EfRm4n14vHMXbpc/%F0%9F%92%A0-arrow-%E2%86%AA-components?node-id=1575-21",
+      "figma_label": "input-combi / contrast"
     },
     "success": {
       "node_id": "34:36624",
@@ -54,7 +64,9 @@
     300,
     400,
     500,
-    600
+    600,
+    700,
+    800
   ],
   "size_scale_note": "Четыре размера, а не семь как у awds-component-input. У 50/100/200 combi-токены в css-global стоят в space-0 — метке некуда уезжать на высоте 32/24/20 px. Ниже 300 компонент не масштабируется: там нужен обычный input с подписью снаружи.",
   "states": [
@@ -76,6 +88,8 @@
   "css_files": [
     "input-combi-default.css",
     "input-combi-light.css",
+    "input-combi-clean.css",
+    "input-combi-contrast.css",
     "input-combi-success.css",
     "input-combi-error.css",
     "input-combi-autofill.css",
@@ -110,6 +124,8 @@
       "disabled"
     ],
     "matrix_sizes": [
+      800,
+      700,
       600,
       500,
       400,
@@ -130,6 +146,8 @@
         "options": [
           "default",
           "light",
+          "clean",
+          "contrast",
           "success",
           "error",
           "autofill",
@@ -192,16 +210,22 @@
   "ds_token_dependencies": [
     "--awds-control-font-size-100",
     "--awds-control-font-size-200",
+    "--awds-control-font-size-300",
     "--awds-control-font-size-400",
     "--awds-control-font-size-600",
+    "--awds-control-font-size-800",
     "--awds-control-letter-spacing-100",
     "--awds-control-letter-spacing-200",
+    "--awds-control-letter-spacing-300",
     "--awds-control-letter-spacing-400",
     "--awds-control-letter-spacing-600",
+    "--awds-control-letter-spacing-800",
     "--awds-control-line-height-100",
     "--awds-control-line-height-200",
+    "--awds-control-line-height-300",
     "--awds-control-line-height-400",
     "--awds-control-line-height-600",
+    "--awds-control-line-height-800",
     "--awds-font-family-system",
     "--awds-font-weight-regular",
     "--awds-motion-duration-state",
@@ -213,6 +237,8 @@
     "--awds-rounded-border-radius-50",
     "--awds-rounded-border-radius-500",
     "--awds-rounded-border-radius-600",
+    "--awds-rounded-border-radius-700",
+    "--awds-rounded-border-radius-800",
     "--awds-space-0-5",
     "--awds-space-1",
     "--awds-space-2",
@@ -222,17 +248,17 @@
     "--awds-space-4",
     "--awds-space-4-5",
     "--awds-space-5",
+    "--awds-space-5-5",
     "--awds-space-6",
+    "--awds-space-7",
     "--awds-space-px",
     "--error-container-core",
     "--error-container-on",
     "--error-container-on-high",
     "--error-container-on-highest",
     "--error-container-on-low",
+    "--extended-transparent",
     "--focus-container-base",
-    "--focus-container-on-high",
-    "--focus-container-on-highest",
-    "--focus-dim",
     "--secondary-container-core",
     "--secondary-container-on",
     "--secondary-container-on-high",
@@ -248,6 +274,8 @@
     "--success-container-on-highest",
     "--success-container-on-low",
     "--surface-bright",
+    "--surface-on-highest",
+    "--surface-surface",
     "--tertiary-container-core",
     "--tertiary-container-on",
     "--tertiary-container-on-high",
@@ -428,8 +456,12 @@
       "icombi--400",
       "icombi--500",
       "icombi--600",
+      "icombi--700",
+      "icombi--800",
       "icombi--disabled",
       "icombi-autofill",
+      "icombi-clean",
+      "icombi-contrast",
       "icombi-default",
       "icombi-error",
       "icombi-ghost",
@@ -450,6 +482,8 @@
     "public_vars": [],
     "variants": [
       "autofill",
+      "clean",
+      "contrast",
       "default",
       "error",
       "ghost",
@@ -461,7 +495,9 @@
       "300",
       "400",
       "500",
-      "600"
+      "600",
+      "700",
+      "800"
     ],
     "states": [
       "active",

@@ -427,10 +427,10 @@
   --surface-chromatic-end-dark: 32 34 33;
   --surface-chromatic-end: var(--surface-chromatic-end-light);
   --surface-on-highest-light: 20 20 20;
-  --surface-on-highest-dark: 245 245 245;
+  --surface-on-highest-dark: 255 255 255;
   --surface-on-highest: var(--surface-on-highest-light);
   --surface-on-high-light: 33 33 33;
-  --surface-on-high-dark: 226 226 226;
+  --surface-on-high-dark: 245 245 245;
   --surface-on-high: var(--surface-on-high-light);
   --surface-on-light: 52 52 52;
   --surface-on-dark: 213 213 213;
@@ -661,56 +661,56 @@
   --awds-opacity-95: 95%;  /* Прозрачность 95%. Для альфы роли: rgb(var(--role) / var(--awds-opacity-95)). Шкала начинается с 5% — более тонкая альфа пишется литералом, ячейки под неё нет. */
   /* Прозрачность 100%. Для альфы роли: rgb(var(--role) / var(--awds-opacity-100)). Шкала начинается с 5% — более тонкая альфа пишется литералом, ячейки под неё нет. */
   --awds-opacity-100: 100%;  /* Прозрачность 100%. Для альфы роли: rgb(var(--role) / var(--awds-opacity-100)). Шкала начинается с 5% — более тонкая альфа пишется литералом, ячейки под неё нет. */
-  /* Скругление ступени 50: smooth 4px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  /* Скругление ступени 50: smooth 4px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
   --awds-rounded-border-radius-50-smooth: 4px;
-  --awds-rounded-border-radius-50-rounded: 26px;
+  --awds-rounded-border-radius-50-rounded: 52px;
   --awds-rounded-border-radius-50-none: 0px;
-  --awds-rounded-border-radius-50: var(--awds-rounded-border-radius-50-smooth);  /* Скругление ступени 50: smooth 4px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
-  /* Скругление ступени 100: smooth 6px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  --awds-rounded-border-radius-50: var(--awds-rounded-border-radius-50-smooth);  /* Скругление ступени 50: smooth 4px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  /* Скругление ступени 100: smooth 6px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
   --awds-rounded-border-radius-100-smooth: 6px;
-  --awds-rounded-border-radius-100-rounded: 26px;
+  --awds-rounded-border-radius-100-rounded: 52px;
   --awds-rounded-border-radius-100-none: 0px;
-  --awds-rounded-border-radius-100: var(--awds-rounded-border-radius-100-smooth);  /* Скругление ступени 100: smooth 6px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
-  /* Скругление ступени 200: smooth 6px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  --awds-rounded-border-radius-100: var(--awds-rounded-border-radius-100-smooth);  /* Скругление ступени 100: smooth 6px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  /* Скругление ступени 200: smooth 6px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
   --awds-rounded-border-radius-200-smooth: 6px;
-  --awds-rounded-border-radius-200-rounded: 26px;
+  --awds-rounded-border-radius-200-rounded: 52px;
   --awds-rounded-border-radius-200-none: 0px;
-  --awds-rounded-border-radius-200: var(--awds-rounded-border-radius-200-smooth);  /* Скругление ступени 200: smooth 6px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
-  /* Скругление ступени 300: smooth 6px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  --awds-rounded-border-radius-200: var(--awds-rounded-border-radius-200-smooth);  /* Скругление ступени 200: smooth 6px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  /* Скругление ступени 300: smooth 6px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
   --awds-rounded-border-radius-300-smooth: 6px;
-  --awds-rounded-border-radius-300-rounded: 26px;
+  --awds-rounded-border-radius-300-rounded: 52px;
   --awds-rounded-border-radius-300-none: 0px;
-  --awds-rounded-border-radius-300: var(--awds-rounded-border-radius-300-smooth);  /* Скругление ступени 300: smooth 6px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
-  /* Скругление ступени 400: smooth 8px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  --awds-rounded-border-radius-300: var(--awds-rounded-border-radius-300-smooth);  /* Скругление ступени 300: smooth 6px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  /* Скругление ступени 400: smooth 8px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
   --awds-rounded-border-radius-400-smooth: 8px;
-  --awds-rounded-border-radius-400-rounded: 26px;
+  --awds-rounded-border-radius-400-rounded: 52px;
   --awds-rounded-border-radius-400-none: 0px;
-  --awds-rounded-border-radius-400: var(--awds-rounded-border-radius-400-smooth);  /* Скругление ступени 400: smooth 8px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
-  /* Скругление ступени 500: smooth 8px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  --awds-rounded-border-radius-400: var(--awds-rounded-border-radius-400-smooth);  /* Скругление ступени 400: smooth 8px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  /* Скругление ступени 500: smooth 8px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
   --awds-rounded-border-radius-500-smooth: 8px;
-  --awds-rounded-border-radius-500-rounded: 26px;
+  --awds-rounded-border-radius-500-rounded: 52px;
   --awds-rounded-border-radius-500-none: 0px;
-  --awds-rounded-border-radius-500: var(--awds-rounded-border-radius-500-smooth);  /* Скругление ступени 500: smooth 8px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
-  /* Скругление ступени 600: smooth 10px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  --awds-rounded-border-radius-500: var(--awds-rounded-border-radius-500-smooth);  /* Скругление ступени 500: smooth 8px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  /* Скругление ступени 600: smooth 10px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
   --awds-rounded-border-radius-600-smooth: 10px;
-  --awds-rounded-border-radius-600-rounded: 26px;
+  --awds-rounded-border-radius-600-rounded: 52px;
   --awds-rounded-border-radius-600-none: 0px;
-  --awds-rounded-border-radius-600: var(--awds-rounded-border-radius-600-smooth);  /* Скругление ступени 600: smooth 10px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
-  /* Скругление ступени 700: smooth 12px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  --awds-rounded-border-radius-600: var(--awds-rounded-border-radius-600-smooth);  /* Скругление ступени 600: smooth 10px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  /* Скругление ступени 700: smooth 12px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
   --awds-rounded-border-radius-700-smooth: 12px;
-  --awds-rounded-border-radius-700-rounded: 26px;
+  --awds-rounded-border-radius-700-rounded: 52px;
   --awds-rounded-border-radius-700-none: 0px;
-  --awds-rounded-border-radius-700: var(--awds-rounded-border-radius-700-smooth);  /* Скругление ступени 700: smooth 12px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
-  /* Скругление ступени 800: smooth 16px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  --awds-rounded-border-radius-700: var(--awds-rounded-border-radius-700-smooth);  /* Скругление ступени 700: smooth 12px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  /* Скругление ступени 800: smooth 16px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
   --awds-rounded-border-radius-800-smooth: 16px;
-  --awds-rounded-border-radius-800-rounded: 26px;
+  --awds-rounded-border-radius-800-rounded: 52px;
   --awds-rounded-border-radius-800-none: 0px;
-  --awds-rounded-border-radius-800: var(--awds-rounded-border-radius-800-smooth);  /* Скругление ступени 800: smooth 16px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
-  /* Скругление ступени 900: smooth 20px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  --awds-rounded-border-radius-800: var(--awds-rounded-border-radius-800-smooth);  /* Скругление ступени 800: smooth 16px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  /* Скругление ступени 900: smooth 20px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
   --awds-rounded-border-radius-900-smooth: 20px;
-  --awds-rounded-border-radius-900-rounded: 26px;
+  --awds-rounded-border-radius-900-rounded: 52px;
   --awds-rounded-border-radius-900-none: 0px;
-  --awds-rounded-border-radius-900: var(--awds-rounded-border-radius-900-smooth);  /* Скругление ступени 900: smooth 20px, rounded 26px, none 0px. Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  --awds-rounded-border-radius-900: var(--awds-rounded-border-radius-900-smooth);  /* Скругление ступени 900: smooth 20px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
   /* Полное скругление (600px): пилюля и круг. Одинаково во всех модах. */
   --awds-rounded-border-radius-full-smooth: 600px;
   --awds-rounded-border-radius-full-rounded: 600px;
@@ -721,56 +721,56 @@
   --awds-rounded-border-radius-none-rounded: 0px;
   --awds-rounded-border-radius-none-none: 0px;
   --awds-rounded-border-radius-none: var(--awds-rounded-border-radius-none-smooth);  /* Нулевое скругление во всех модах: явный прямой угол. */
-  /* Радиус кольца фокуса ступени 50: smooth 5px, rounded 26px, none 0px. На 1px больше border-radius/50 — кольцо рисуется снаружи рамки. */
+  /* Радиус кольца фокуса ступени 50: smooth 5px, rounded 53px, none 0px. На 1px больше border-radius/50 — кольцо рисуется снаружи рамки. */
   --awds-rounded-outline-50-smooth: 5px;
-  --awds-rounded-outline-50-rounded: 27px;
+  --awds-rounded-outline-50-rounded: 53px;
   --awds-rounded-outline-50-none: 0px;
-  --awds-rounded-outline-50: var(--awds-rounded-outline-50-smooth);  /* Радиус кольца фокуса ступени 50: smooth 5px, rounded 26px, none 0px. На 1px больше border-radius/50 — кольцо рисуется снаружи рамки. */
-  /* Радиус кольца фокуса ступени 100: smooth 7px, rounded 26px, none 0px. На 1px больше border-radius/100 — кольцо рисуется снаружи рамки. */
+  --awds-rounded-outline-50: var(--awds-rounded-outline-50-smooth);  /* Радиус кольца фокуса ступени 50: smooth 5px, rounded 53px, none 0px. На 1px больше border-radius/50 — кольцо рисуется снаружи рамки. */
+  /* Радиус кольца фокуса ступени 100: smooth 7px, rounded 53px, none 0px. На 1px больше border-radius/100 — кольцо рисуется снаружи рамки. */
   --awds-rounded-outline-100-smooth: 7px;
-  --awds-rounded-outline-100-rounded: 27px;
+  --awds-rounded-outline-100-rounded: 53px;
   --awds-rounded-outline-100-none: 0px;
-  --awds-rounded-outline-100: var(--awds-rounded-outline-100-smooth);  /* Радиус кольца фокуса ступени 100: smooth 7px, rounded 26px, none 0px. На 1px больше border-radius/100 — кольцо рисуется снаружи рамки. */
-  /* Радиус кольца фокуса ступени 200: smooth 7px, rounded 26px, none 0px. На 1px больше border-radius/200 — кольцо рисуется снаружи рамки. */
+  --awds-rounded-outline-100: var(--awds-rounded-outline-100-smooth);  /* Радиус кольца фокуса ступени 100: smooth 7px, rounded 53px, none 0px. На 1px больше border-radius/100 — кольцо рисуется снаружи рамки. */
+  /* Радиус кольца фокуса ступени 200: smooth 7px, rounded 53px, none 0px. На 1px больше border-radius/200 — кольцо рисуется снаружи рамки. */
   --awds-rounded-outline-200-smooth: 7px;
-  --awds-rounded-outline-200-rounded: 27px;
+  --awds-rounded-outline-200-rounded: 53px;
   --awds-rounded-outline-200-none: 0px;
-  --awds-rounded-outline-200: var(--awds-rounded-outline-200-smooth);  /* Радиус кольца фокуса ступени 200: smooth 7px, rounded 26px, none 0px. На 1px больше border-radius/200 — кольцо рисуется снаружи рамки. */
-  /* Радиус кольца фокуса ступени 300: smooth 7px, rounded 26px, none 0px. На 1px больше border-radius/300 — кольцо рисуется снаружи рамки. */
+  --awds-rounded-outline-200: var(--awds-rounded-outline-200-smooth);  /* Радиус кольца фокуса ступени 200: smooth 7px, rounded 53px, none 0px. На 1px больше border-radius/200 — кольцо рисуется снаружи рамки. */
+  /* Радиус кольца фокуса ступени 300: smooth 7px, rounded 53px, none 0px. На 1px больше border-radius/300 — кольцо рисуется снаружи рамки. */
   --awds-rounded-outline-300-smooth: 7px;
-  --awds-rounded-outline-300-rounded: 27px;
+  --awds-rounded-outline-300-rounded: 53px;
   --awds-rounded-outline-300-none: 0px;
-  --awds-rounded-outline-300: var(--awds-rounded-outline-300-smooth);  /* Радиус кольца фокуса ступени 300: smooth 7px, rounded 26px, none 0px. На 1px больше border-radius/300 — кольцо рисуется снаружи рамки. */
-  /* Радиус кольца фокуса ступени 400: smooth 9px, rounded 26px, none 0px. На 1px больше border-radius/400 — кольцо рисуется снаружи рамки. */
+  --awds-rounded-outline-300: var(--awds-rounded-outline-300-smooth);  /* Радиус кольца фокуса ступени 300: smooth 7px, rounded 53px, none 0px. На 1px больше border-radius/300 — кольцо рисуется снаружи рамки. */
+  /* Радиус кольца фокуса ступени 400: smooth 9px, rounded 53px, none 0px. На 1px больше border-radius/400 — кольцо рисуется снаружи рамки. */
   --awds-rounded-outline-400-smooth: 9px;
-  --awds-rounded-outline-400-rounded: 27px;
+  --awds-rounded-outline-400-rounded: 53px;
   --awds-rounded-outline-400-none: 0px;
-  --awds-rounded-outline-400: var(--awds-rounded-outline-400-smooth);  /* Радиус кольца фокуса ступени 400: smooth 9px, rounded 26px, none 0px. На 1px больше border-radius/400 — кольцо рисуется снаружи рамки. */
-  /* Радиус кольца фокуса ступени 500: smooth 9px, rounded 26px, none 0px. На 1px больше border-radius/500 — кольцо рисуется снаружи рамки. */
+  --awds-rounded-outline-400: var(--awds-rounded-outline-400-smooth);  /* Радиус кольца фокуса ступени 400: smooth 9px, rounded 53px, none 0px. На 1px больше border-radius/400 — кольцо рисуется снаружи рамки. */
+  /* Радиус кольца фокуса ступени 500: smooth 9px, rounded 53px, none 0px. На 1px больше border-radius/500 — кольцо рисуется снаружи рамки. */
   --awds-rounded-outline-500-smooth: 9px;
-  --awds-rounded-outline-500-rounded: 27px;
+  --awds-rounded-outline-500-rounded: 53px;
   --awds-rounded-outline-500-none: 0px;
-  --awds-rounded-outline-500: var(--awds-rounded-outline-500-smooth);  /* Радиус кольца фокуса ступени 500: smooth 9px, rounded 26px, none 0px. На 1px больше border-radius/500 — кольцо рисуется снаружи рамки. */
-  /* Радиус кольца фокуса ступени 600: smooth 11px, rounded 26px, none 0px. На 1px больше border-radius/600 — кольцо рисуется снаружи рамки. */
+  --awds-rounded-outline-500: var(--awds-rounded-outline-500-smooth);  /* Радиус кольца фокуса ступени 500: smooth 9px, rounded 53px, none 0px. На 1px больше border-radius/500 — кольцо рисуется снаружи рамки. */
+  /* Радиус кольца фокуса ступени 600: smooth 11px, rounded 53px, none 0px. На 1px больше border-radius/600 — кольцо рисуется снаружи рамки. */
   --awds-rounded-outline-600-smooth: 11px;
-  --awds-rounded-outline-600-rounded: 27px;
+  --awds-rounded-outline-600-rounded: 53px;
   --awds-rounded-outline-600-none: 0px;
-  --awds-rounded-outline-600: var(--awds-rounded-outline-600-smooth);  /* Радиус кольца фокуса ступени 600: smooth 11px, rounded 26px, none 0px. На 1px больше border-radius/600 — кольцо рисуется снаружи рамки. */
-  /* Радиус кольца фокуса ступени 700: smooth 13px, rounded 26px, none 0px. На 1px больше border-radius/700 — кольцо рисуется снаружи рамки. */
+  --awds-rounded-outline-600: var(--awds-rounded-outline-600-smooth);  /* Радиус кольца фокуса ступени 600: smooth 11px, rounded 53px, none 0px. На 1px больше border-radius/600 — кольцо рисуется снаружи рамки. */
+  /* Радиус кольца фокуса ступени 700: smooth 13px, rounded 53px, none 0px. На 1px больше border-radius/700 — кольцо рисуется снаружи рамки. */
   --awds-rounded-outline-700-smooth: 13px;
-  --awds-rounded-outline-700-rounded: 27px;
+  --awds-rounded-outline-700-rounded: 53px;
   --awds-rounded-outline-700-none: 0px;
-  --awds-rounded-outline-700: var(--awds-rounded-outline-700-smooth);  /* Радиус кольца фокуса ступени 700: smooth 13px, rounded 26px, none 0px. На 1px больше border-radius/700 — кольцо рисуется снаружи рамки. */
-  /* Радиус кольца фокуса ступени 800: smooth 17px, rounded 26px, none 0px. На 1px больше border-radius/800 — кольцо рисуется снаружи рамки. */
+  --awds-rounded-outline-700: var(--awds-rounded-outline-700-smooth);  /* Радиус кольца фокуса ступени 700: smooth 13px, rounded 53px, none 0px. На 1px больше border-radius/700 — кольцо рисуется снаружи рамки. */
+  /* Радиус кольца фокуса ступени 800: smooth 17px, rounded 53px, none 0px. На 1px больше border-radius/800 — кольцо рисуется снаружи рамки. */
   --awds-rounded-outline-800-smooth: 17px;
-  --awds-rounded-outline-800-rounded: 27px;
+  --awds-rounded-outline-800-rounded: 53px;
   --awds-rounded-outline-800-none: 0px;
-  --awds-rounded-outline-800: var(--awds-rounded-outline-800-smooth);  /* Радиус кольца фокуса ступени 800: smooth 17px, rounded 26px, none 0px. На 1px больше border-radius/800 — кольцо рисуется снаружи рамки. */
-  /* Радиус кольца фокуса ступени 900: smooth 21px, rounded 26px, none 0px. На 1px больше border-radius/900 — кольцо рисуется снаружи рамки. */
+  --awds-rounded-outline-800: var(--awds-rounded-outline-800-smooth);  /* Радиус кольца фокуса ступени 800: smooth 17px, rounded 53px, none 0px. На 1px больше border-radius/800 — кольцо рисуется снаружи рамки. */
+  /* Радиус кольца фокуса ступени 900: smooth 21px, rounded 53px, none 0px. На 1px больше border-radius/900 — кольцо рисуется снаружи рамки. */
   --awds-rounded-outline-900-smooth: 21px;
-  --awds-rounded-outline-900-rounded: 27px;
+  --awds-rounded-outline-900-rounded: 53px;
   --awds-rounded-outline-900-none: 0px;
-  --awds-rounded-outline-900: var(--awds-rounded-outline-900-smooth);  /* Радиус кольца фокуса ступени 900: smooth 21px, rounded 26px, none 0px. На 1px больше border-radius/900 — кольцо рисуется снаружи рамки. */
+  --awds-rounded-outline-900: var(--awds-rounded-outline-900-smooth);  /* Радиус кольца фокуса ступени 900: smooth 21px, rounded 53px, none 0px. На 1px больше border-radius/900 — кольцо рисуется снаружи рамки. */
   /* Полное скругление кольца фокуса (600px) — пара к border-radius/full. */
   --awds-rounded-outline-full-smooth: 600px;
   --awds-rounded-outline-full-rounded: 600px;
@@ -781,6 +781,26 @@
   --awds-rounded-outline-none-rounded: 0px;
   --awds-rounded-outline-none-none: 0px;
   --awds-rounded-outline-none: var(--awds-rounded-outline-none-smooth);  /* Нулевое скругление во всех модах: явный прямой угол. */
+  /* Скругление ступени 1000: smooth 40px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  --awds-rounded-border-radius-1000-smooth: 40px;
+  --awds-rounded-border-radius-1000-rounded: 52px;
+  --awds-rounded-border-radius-1000-none: 0px;
+  --awds-rounded-border-radius-1000: var(--awds-rounded-border-radius-1000-smooth);  /* Скругление ступени 1000: smooth 40px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  /* Скругление ступени 1100: smooth 52px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  --awds-rounded-border-radius-1100-smooth: 52px;
+  --awds-rounded-border-radius-1100-rounded: 52px;
+  --awds-rounded-border-radius-1100-none: 0px;
+  --awds-rounded-border-radius-1100: var(--awds-rounded-border-radius-1100-smooth);  /* Скругление ступени 1100: smooth 52px, rounded 52px, none 0px. В моде rounded все ступени равны верху шкалы smooth (52px): элемент ниже 104px выходит пилюлей, крупный контейнер — максимальным скруглением (решение 01.12.2026). Мод коллекции выбирает сайт; в CSS имя без мода, значение приходит из активного. */
+  /* Радиус кольца фокуса ступени 1000: smooth 41px, rounded 53px, none 0px. На 1px больше border-radius/1000 — кольцо рисуется снаружи рамки. */
+  --awds-rounded-outline-1000-smooth: 41px;
+  --awds-rounded-outline-1000-rounded: 53px;
+  --awds-rounded-outline-1000-none: 0px;
+  --awds-rounded-outline-1000: var(--awds-rounded-outline-1000-smooth);  /* Радиус кольца фокуса ступени 1000: smooth 41px, rounded 53px, none 0px. На 1px больше border-radius/1000 — кольцо рисуется снаружи рамки. */
+  /* Радиус кольца фокуса ступени 1100: smooth 53px, rounded 53px, none 0px. На 1px больше border-radius/1100 — кольцо рисуется снаружи рамки. */
+  --awds-rounded-outline-1100-smooth: 53px;
+  --awds-rounded-outline-1100-rounded: 53px;
+  --awds-rounded-outline-1100-none: 0px;
+  --awds-rounded-outline-1100: var(--awds-rounded-outline-1100-smooth);  /* Радиус кольца фокуса ступени 1100: smooth 53px, rounded 53px, none 0px. На 1px больше border-radius/1100 — кольцо рисуется снаружи рамки. */
   /* Слой 1 композита тени, цвет по ступеням: elevation-1 → extended/shadow-1, elevation-2 → extended/shadow-1, elevation-3 → extended/shadow-1, elevation-4 → extended/shadow-1. Сам по себе не применяется: потребитель берёт готовый --awds-shadow-elevation-{1…4} из слоя производных. */
   --awds-shadow-shadow1-color-elevation-1: var(--extended-shadow-1);
   --awds-shadow-shadow1-color-elevation-2: var(--extended-shadow-1);
@@ -1437,6 +1457,26 @@
   --awds-typography-letter-spacing-1000-tablet: -0.6px;
   --awds-typography-letter-spacing-1000-mobile: -0.6px;
   --awds-typography-letter-spacing-1000: var(--awds-typography-letter-spacing-1000-desktop);  /* Межбуквенный интервал ступени 1000: -0.6px / -0.6px / -0.6px. Крупные ступени идут в минус — это компенсация кегля, а не стиль. */
+  /* Кегль текста, ступень 1100: 80px / 72px / 56px (десктоп / планшет / мобайл). Меняется по вьюпорту через @media. Верх шкалы, нужен роли t1 в моде large. У контролов своя фиксированная шкала control — не эта. */
+  --awds-typography-font-size-1100-desktop: 80px;
+  --awds-typography-font-size-1100-tablet: 72px;
+  --awds-typography-font-size-1100-mobile: 56px;
+  --awds-typography-font-size-1100: var(--awds-typography-font-size-1100-desktop);  /* Кегль текста, ступень 1100: 80px / 72px / 56px (десктоп / планшет / мобайл). Меняется по вьюпорту через @media. Верх шкалы, нужен роли t1 в моде large. У контролов своя фиксированная шкала control — не эта. */
+  /* Интерлиньяж ступени 1100: 128px / 115px / 90px. Обычный вариант для абзаца; плотный — line-height-compact/1100. */
+  --awds-typography-line-height-1100-desktop: 128px;
+  --awds-typography-line-height-1100-tablet: 115px;
+  --awds-typography-line-height-1100-mobile: 90px;
+  --awds-typography-line-height-1100: var(--awds-typography-line-height-1100-desktop);  /* Интерлиньяж ступени 1100: 128px / 115px / 90px. Обычный вариант для абзаца; плотный — line-height-compact/1100. */
+  /* Плотный интерлиньяж ступени 1100: 96px / 86px / 67px. Для заголовков и однострочных подписей, где обычный line-height/1100 даёт лишний воздух. */
+  --awds-typography-line-height-compact-1100-desktop: 96px;
+  --awds-typography-line-height-compact-1100-tablet: 86px;
+  --awds-typography-line-height-compact-1100-mobile: 67px;
+  --awds-typography-line-height-compact-1100: var(--awds-typography-line-height-compact-1100-desktop);  /* Плотный интерлиньяж ступени 1100: 96px / 86px / 67px. Для заголовков и однострочных подписей, где обычный line-height/1100 даёт лишний воздух. */
+  /* Межбуквенный интервал ступени 1100: -0.6px / -0.6px / -0.6px. Крупные ступени идут в минус — это компенсация кегля, а не стиль. */
+  --awds-typography-letter-spacing-1100-desktop: -0.6px;
+  --awds-typography-letter-spacing-1100-tablet: -0.6px;
+  --awds-typography-letter-spacing-1100-mobile: -0.6px;
+  --awds-typography-letter-spacing-1100: var(--awds-typography-letter-spacing-1100-desktop);  /* Межбуквенный интервал ступени 1100: -0.6px / -0.6px / -0.6px. Крупные ступени идут в минус — это компенсация кегля, а не стиль. */
   /* Кегль роли текста h1. Ступени typography по модам масштаба: small → font-size/920, medium → font-size/930, large → font-size/940. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
   --awds-wysiwyg-font-size-h1-medium: var(--awds-typography-font-size-930);
   --awds-wysiwyg-font-size-h1-small: var(--awds-typography-font-size-920);
@@ -1652,6 +1692,51 @@
   --awds-wysiwyg-gap-h6-small: var(--awds-typography-line-height-compact-400);
   --awds-wysiwyg-gap-h6-large: var(--awds-typography-line-height-compact-700);
   --awds-wysiwyg-gap-h6: var(--awds-wysiwyg-gap-h6-medium);  /* Отступ сверху у заголовка h6. По модам масштаба: small → typography/line-height-compact/400, medium → typography/line-height-compact/600, large → typography/line-height-compact/700. Вертикальный ритм текста задаётся здесь, а не в блоке. */
+  /* Кегль роли текста t1 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → font-size/980, medium → font-size/1000, large → font-size/1100. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  --awds-wysiwyg-font-size-t1-medium: var(--awds-typography-font-size-1000);
+  --awds-wysiwyg-font-size-t1-small: var(--awds-typography-font-size-980);
+  --awds-wysiwyg-font-size-t1-large: var(--awds-typography-font-size-1100);
+  --awds-wysiwyg-font-size-t1: var(--awds-wysiwyg-font-size-t1-medium);  /* Кегль роли текста t1 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → font-size/980, medium → font-size/1000, large → font-size/1100. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  /* Кегль роли текста t2 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → font-size/960, medium → font-size/970, large → font-size/980. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  --awds-wysiwyg-font-size-t2-medium: var(--awds-typography-font-size-970);
+  --awds-wysiwyg-font-size-t2-small: var(--awds-typography-font-size-960);
+  --awds-wysiwyg-font-size-t2-large: var(--awds-typography-font-size-980);
+  --awds-wysiwyg-font-size-t2: var(--awds-wysiwyg-font-size-t2-medium);  /* Кегль роли текста t2 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → font-size/960, medium → font-size/970, large → font-size/980. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  /* Кегль роли текста t3 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → font-size/940, medium → font-size/950, large → font-size/960. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  --awds-wysiwyg-font-size-t3-medium: var(--awds-typography-font-size-950);
+  --awds-wysiwyg-font-size-t3-small: var(--awds-typography-font-size-940);
+  --awds-wysiwyg-font-size-t3-large: var(--awds-typography-font-size-960);
+  --awds-wysiwyg-font-size-t3: var(--awds-wysiwyg-font-size-t3-medium);  /* Кегль роли текста t3 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → font-size/940, medium → font-size/950, large → font-size/960. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  /* Интерлиньяж роли текста t1 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → line-height-compact/980, medium → line-height-compact/1000, large → line-height-compact/1100. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  --awds-wysiwyg-line-height-t1-medium: var(--awds-typography-line-height-compact-1000);
+  --awds-wysiwyg-line-height-t1-small: var(--awds-typography-line-height-compact-980);
+  --awds-wysiwyg-line-height-t1-large: var(--awds-typography-line-height-compact-1100);
+  --awds-wysiwyg-line-height-t1: var(--awds-wysiwyg-line-height-t1-medium);  /* Интерлиньяж роли текста t1 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → line-height-compact/980, medium → line-height-compact/1000, large → line-height-compact/1100. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  /* Интерлиньяж роли текста t2 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → line-height-compact/960, medium → line-height-compact/970, large → line-height-compact/980. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  --awds-wysiwyg-line-height-t2-medium: var(--awds-typography-line-height-compact-970);
+  --awds-wysiwyg-line-height-t2-small: var(--awds-typography-line-height-compact-960);
+  --awds-wysiwyg-line-height-t2-large: var(--awds-typography-line-height-compact-980);
+  --awds-wysiwyg-line-height-t2: var(--awds-wysiwyg-line-height-t2-medium);  /* Интерлиньяж роли текста t2 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → line-height-compact/960, medium → line-height-compact/970, large → line-height-compact/980. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  /* Интерлиньяж роли текста t3 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → line-height-compact/940, medium → line-height-compact/950, large → line-height-compact/960. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  --awds-wysiwyg-line-height-t3-medium: var(--awds-typography-line-height-compact-950);
+  --awds-wysiwyg-line-height-t3-small: var(--awds-typography-line-height-compact-940);
+  --awds-wysiwyg-line-height-t3-large: var(--awds-typography-line-height-compact-960);
+  --awds-wysiwyg-line-height-t3: var(--awds-wysiwyg-line-height-t3-medium);  /* Интерлиньяж роли текста t3 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → line-height-compact/940, medium → line-height-compact/950, large → line-height-compact/960. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  /* Межбуквенный интервал роли текста t1 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → letter-spacing/980, medium → letter-spacing/1000, large → letter-spacing/1100. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  --awds-wysiwyg-letter-spacing-t1-medium: var(--awds-typography-letter-spacing-1000);
+  --awds-wysiwyg-letter-spacing-t1-small: var(--awds-typography-letter-spacing-980);
+  --awds-wysiwyg-letter-spacing-t1-large: var(--awds-typography-letter-spacing-1100);
+  --awds-wysiwyg-letter-spacing-t1: var(--awds-wysiwyg-letter-spacing-t1-medium);  /* Межбуквенный интервал роли текста t1 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → letter-spacing/980, medium → letter-spacing/1000, large → letter-spacing/1100. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  /* Межбуквенный интервал роли текста t2 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → letter-spacing/960, medium → letter-spacing/970, large → letter-spacing/980. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  --awds-wysiwyg-letter-spacing-t2-medium: var(--awds-typography-letter-spacing-970);
+  --awds-wysiwyg-letter-spacing-t2-small: var(--awds-typography-letter-spacing-960);
+  --awds-wysiwyg-letter-spacing-t2-large: var(--awds-typography-letter-spacing-980);
+  --awds-wysiwyg-letter-spacing-t2: var(--awds-wysiwyg-letter-spacing-t2-medium);  /* Межбуквенный интервал роли текста t2 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → letter-spacing/960, medium → letter-spacing/970, large → letter-spacing/980. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  /* Межбуквенный интервал роли текста t3 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → letter-spacing/940, medium → letter-spacing/950, large → letter-spacing/960. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
+  --awds-wysiwyg-letter-spacing-t3-medium: var(--awds-typography-letter-spacing-950);
+  --awds-wysiwyg-letter-spacing-t3-small: var(--awds-typography-letter-spacing-940);
+  --awds-wysiwyg-letter-spacing-t3-large: var(--awds-typography-letter-spacing-960);
+  --awds-wysiwyg-letter-spacing-t3: var(--awds-wysiwyg-letter-spacing-t3-medium);  /* Межбуквенный интервал роли текста t3 — титульный заголовок крупнее h1 (герой, промо). Ступени typography по модам масштаба: small → letter-spacing/940, medium → letter-spacing/950, large → letter-spacing/960. В блоке брать эту роль, а не ступень typography — там номера, а не смысл. */
   /* Основной текст интерфейса: Geologica, дальше системный стек. Geologica не системный — @font-face подключает styles каждого форка (scripts/pack-fork-styles.mjs); без него текст упадёт на system-ui. */
   --awds-font-family-system: Geologica, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;  /* Основной текст интерфейса: Geologica, дальше системный стек. Geologica не системный — @font-face подключает styles каждого форка (scripts/pack-fork-styles.mjs); без него текст упадёт на system-ui. */
   /* Заголовки: Unbounded, дальше системный стек. Не системный — @font-face подключает styles каждого форка; без него заголовок отрисуется system-ui. У bjjd (форк 5) переопределено на Geologica. */
@@ -2099,6 +2184,10 @@
   --awds-typography-letter-spacing-970: var(--awds-typography-letter-spacing-970-desktop);
   --awds-typography-letter-spacing-980: var(--awds-typography-letter-spacing-980-desktop);
   --awds-typography-letter-spacing-1000: var(--awds-typography-letter-spacing-1000-desktop);
+  --awds-typography-font-size-1100: var(--awds-typography-font-size-1100-desktop);
+  --awds-typography-line-height-1100: var(--awds-typography-line-height-1100-desktop);
+  --awds-typography-line-height-compact-1100: var(--awds-typography-line-height-compact-1100-desktop);
+  --awds-typography-letter-spacing-1100: var(--awds-typography-letter-spacing-1100-desktop);
 }
 
 @media (max-width: 1023px) { :root { 
@@ -2198,6 +2287,10 @@
   --awds-typography-letter-spacing-970: var(--awds-typography-letter-spacing-970-tablet);
   --awds-typography-letter-spacing-980: var(--awds-typography-letter-spacing-980-tablet);
   --awds-typography-letter-spacing-1000: var(--awds-typography-letter-spacing-1000-tablet);
+  --awds-typography-font-size-1100: var(--awds-typography-font-size-1100-tablet);
+  --awds-typography-line-height-1100: var(--awds-typography-line-height-1100-tablet);
+  --awds-typography-line-height-compact-1100: var(--awds-typography-line-height-compact-1100-tablet);
+  --awds-typography-letter-spacing-1100: var(--awds-typography-letter-spacing-1100-tablet);
  } }
 
 @media (max-width: 615px) { :root { 
@@ -2297,6 +2390,10 @@
   --awds-typography-letter-spacing-970: var(--awds-typography-letter-spacing-970-mobile);
   --awds-typography-letter-spacing-980: var(--awds-typography-letter-spacing-980-mobile);
   --awds-typography-letter-spacing-1000: var(--awds-typography-letter-spacing-1000-mobile);
+  --awds-typography-font-size-1100: var(--awds-typography-font-size-1100-mobile);
+  --awds-typography-line-height-1100: var(--awds-typography-line-height-1100-mobile);
+  --awds-typography-line-height-compact-1100: var(--awds-typography-line-height-compact-1100-mobile);
+  --awds-typography-letter-spacing-1100: var(--awds-typography-letter-spacing-1100-mobile);
  } }
 
 .rounded-smooth {
@@ -2324,6 +2421,10 @@
   --awds-rounded-outline-900: var(--awds-rounded-outline-900-smooth);
   --awds-rounded-outline-full: var(--awds-rounded-outline-full-smooth);
   --awds-rounded-outline-none: var(--awds-rounded-outline-none-smooth);
+  --awds-rounded-border-radius-1000: var(--awds-rounded-border-radius-1000-smooth);
+  --awds-rounded-border-radius-1100: var(--awds-rounded-border-radius-1100-smooth);
+  --awds-rounded-outline-1000: var(--awds-rounded-outline-1000-smooth);
+  --awds-rounded-outline-1100: var(--awds-rounded-outline-1100-smooth);
 }
 
 .rounded-rounded {
@@ -2351,6 +2452,10 @@
   --awds-rounded-outline-900: var(--awds-rounded-outline-900-rounded);
   --awds-rounded-outline-full: var(--awds-rounded-outline-full-rounded);
   --awds-rounded-outline-none: var(--awds-rounded-outline-none-rounded);
+  --awds-rounded-border-radius-1000: var(--awds-rounded-border-radius-1000-rounded);
+  --awds-rounded-border-radius-1100: var(--awds-rounded-border-radius-1100-rounded);
+  --awds-rounded-outline-1000: var(--awds-rounded-outline-1000-rounded);
+  --awds-rounded-outline-1100: var(--awds-rounded-outline-1100-rounded);
 }
 
 .rounded-none {
@@ -2378,6 +2483,10 @@
   --awds-rounded-outline-900: var(--awds-rounded-outline-900-none);
   --awds-rounded-outline-full: var(--awds-rounded-outline-full-none);
   --awds-rounded-outline-none: var(--awds-rounded-outline-none-none);
+  --awds-rounded-border-radius-1000: var(--awds-rounded-border-radius-1000-none);
+  --awds-rounded-border-radius-1100: var(--awds-rounded-border-radius-1100-none);
+  --awds-rounded-outline-1000: var(--awds-rounded-outline-1000-none);
+  --awds-rounded-outline-1100: var(--awds-rounded-outline-1100-none);
 }
 
 .elevation-1 {
@@ -2496,6 +2605,15 @@
   --awds-wysiwyg-gap-h4: var(--awds-wysiwyg-gap-h4-medium);
   --awds-wysiwyg-gap-h5: var(--awds-wysiwyg-gap-h5-medium);
   --awds-wysiwyg-gap-h6: var(--awds-wysiwyg-gap-h6-medium);
+  --awds-wysiwyg-font-size-t1: var(--awds-wysiwyg-font-size-t1-medium);
+  --awds-wysiwyg-font-size-t2: var(--awds-wysiwyg-font-size-t2-medium);
+  --awds-wysiwyg-font-size-t3: var(--awds-wysiwyg-font-size-t3-medium);
+  --awds-wysiwyg-line-height-t1: var(--awds-wysiwyg-line-height-t1-medium);
+  --awds-wysiwyg-line-height-t2: var(--awds-wysiwyg-line-height-t2-medium);
+  --awds-wysiwyg-line-height-t3: var(--awds-wysiwyg-line-height-t3-medium);
+  --awds-wysiwyg-letter-spacing-t1: var(--awds-wysiwyg-letter-spacing-t1-medium);
+  --awds-wysiwyg-letter-spacing-t2: var(--awds-wysiwyg-letter-spacing-t2-medium);
+  --awds-wysiwyg-letter-spacing-t3: var(--awds-wysiwyg-letter-spacing-t3-medium);
 }
 
 .typo-small {
@@ -2542,6 +2660,15 @@
   --awds-wysiwyg-gap-h4: var(--awds-wysiwyg-gap-h4-small);
   --awds-wysiwyg-gap-h5: var(--awds-wysiwyg-gap-h5-small);
   --awds-wysiwyg-gap-h6: var(--awds-wysiwyg-gap-h6-small);
+  --awds-wysiwyg-font-size-t1: var(--awds-wysiwyg-font-size-t1-small);
+  --awds-wysiwyg-font-size-t2: var(--awds-wysiwyg-font-size-t2-small);
+  --awds-wysiwyg-font-size-t3: var(--awds-wysiwyg-font-size-t3-small);
+  --awds-wysiwyg-line-height-t1: var(--awds-wysiwyg-line-height-t1-small);
+  --awds-wysiwyg-line-height-t2: var(--awds-wysiwyg-line-height-t2-small);
+  --awds-wysiwyg-line-height-t3: var(--awds-wysiwyg-line-height-t3-small);
+  --awds-wysiwyg-letter-spacing-t1: var(--awds-wysiwyg-letter-spacing-t1-small);
+  --awds-wysiwyg-letter-spacing-t2: var(--awds-wysiwyg-letter-spacing-t2-small);
+  --awds-wysiwyg-letter-spacing-t3: var(--awds-wysiwyg-letter-spacing-t3-small);
 }
 
 .typo-large {
@@ -2588,5 +2715,14 @@
   --awds-wysiwyg-gap-h4: var(--awds-wysiwyg-gap-h4-large);
   --awds-wysiwyg-gap-h5: var(--awds-wysiwyg-gap-h5-large);
   --awds-wysiwyg-gap-h6: var(--awds-wysiwyg-gap-h6-large);
+  --awds-wysiwyg-font-size-t1: var(--awds-wysiwyg-font-size-t1-large);
+  --awds-wysiwyg-font-size-t2: var(--awds-wysiwyg-font-size-t2-large);
+  --awds-wysiwyg-font-size-t3: var(--awds-wysiwyg-font-size-t3-large);
+  --awds-wysiwyg-line-height-t1: var(--awds-wysiwyg-line-height-t1-large);
+  --awds-wysiwyg-line-height-t2: var(--awds-wysiwyg-line-height-t2-large);
+  --awds-wysiwyg-line-height-t3: var(--awds-wysiwyg-line-height-t3-large);
+  --awds-wysiwyg-letter-spacing-t1: var(--awds-wysiwyg-letter-spacing-t1-large);
+  --awds-wysiwyg-letter-spacing-t2: var(--awds-wysiwyg-letter-spacing-t2-large);
+  --awds-wysiwyg-letter-spacing-t3: var(--awds-wysiwyg-letter-spacing-t3-large);
 }
 

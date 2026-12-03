@@ -82,12 +82,16 @@
 
 | Size | Высота | padding | Значение: сверху / снизу | Метка наверху: отступ / кегль |
 |---|---|---|---|---|
+| 800 | 64 | 20 | 28 / 12 | 12 / 13–16 |
+| 700 | 60 | 18 | 24 / 12 | 8 / 13–16 |
 | 600 | 52 | 16 | 24 / 8 | 8 / 12–16 |
 | 500 | 44 | 12 | 20 / 4 | 4 / 12–16 |
 | 400 | 40 | 10 | 16 / 4 | 4 / 11–16 |
 | 300 | 36 | 8 | 14 / 2 | 2 / 11–16 |
 
-Закономерность макета, проверенная на всех четырёх размерах: `input-top = padding + Δ`, `input-bottom = label-top = padding − Δ`, где Δ = 8 у 500/600 и 6 у 300/400. Строку значения сдвигают вниз, освобождая место метке, и ровно на столько же поднимают низ. Считать это в CSS не нужно — все три числа лежат в ячейках `rectangle/{N}/combi/*`.
+Закономерность макета, проверенная на 300…600 и 800: `input-top = padding + Δ`, `input-bottom = label-top = padding − Δ`, где Δ = 8 у 500/600 и 6 у 300/400. Строку значения сдвигают вниз, освобождая место метке, и ровно на столько же поднимают низ. Считать это в CSS не нужно — все три числа лежат в ячейках `rectangle/{N}/combi/*`.
+
+**700 — исключение.** По закономерности вышло бы 26 / 10 / 10, но ступени 26 в шкале `space` нет. Владелец выбрал 30.11.2026 вариант 8 / 24 / 12: метка у верхнего края, как на 600, строка значения на 6 px ниже центра. Новую ступень `space-6-5` ради одной ячейки заводить не стали.
 
 В покое метка стоит по центру в кегле значения (`top: padding`), поэтому высота сходится и там: `padding + line-height + padding`.
 
@@ -106,7 +110,7 @@
 | Метка наверху | `.icombi:focus-within .icombi__label`, `.icombi__field:not(:placeholder-shown) + .icombi__label` |
 | Disabled | `.icombi:has(.icombi__field:disabled)` |
 
-`:not(:focus-within)` в hover и active — не перестраховка. `:has()` добавляет вес своего аргумента: hover-селектор весит (0,5,0) против (0,2,0) у `:focus-within`, и порядок правил в файле не спас бы. Без него самый обычный сценарий — кликнул мышью в поле, курсор остался над ним — подменял бы брендовую рамку серой hover-овой. Проверено живым наведением: рамка `rgb(115,120,130)` на ховере и `rgb(250,223,66)` при фокусе поверх ховера.
+`:not(:focus-within)` в hover и active — не перестраховка. `:has()` добавляет вес своего аргумента: hover-селектор весит (0,5,0) против (0,2,0) у `:focus-within`, и порядок правил в файле не спас бы. Без него самый обычный сценарий — кликнул мышью в поле, курсор остался над ним — подменял бы рамку фокуса серой hover-овой. Проверено живым наведением: рамка `rgb(115,120,130)` на ховере и `rgb(250,223,66)` при фокусе поверх ховера (замер до 03.12.2026, когда рамка в фокусе была брендовой `focus-dim`; теперь она `surface-on-highest`).
 
 **Состояния «заполнено» в макете нет** — оно выведено. В Figma есть только Rest (пусто, метка по центру) и Focus (метка наверху, под ней значение). Что происходит с заполненным полем после потери фокуса, макет не говорит; единственный осмысленный ответ — метка остаётся наверху, иначе она наложилась бы на значение, а форма потеряла бы все подписи. Отсюда `:not(:placeholder-shown)` в селекторе.
 
@@ -116,12 +120,14 @@
 
 | | Rest / Active | Hover | Focus |
 |---|---|---|---|
-| Фон | `secondary-container-core` | = Rest | `primary-container-base` |
-| Рамка | `secondary-container-on-low` | `secondary-container-on` | `primary-dim` |
-| Текст | `secondary-container-on-highest` | = Rest | `primary-container-on-highest` |
-| Метка | `secondary-container-on-high` | = Rest | `primary-container-on-high` |
+| Фон | `secondary-container-core` | = Rest | `focus-container-base` |
+| Рамка | `secondary-container-on-low` | `secondary-container-on` | `surface-on-highest` |
+| Текст | `secondary-container-on-highest` | = Rest | = Rest (до 03.12.2026 — `focus-container-on-highest`) |
+| Метка | `secondary-container-on-high` | = Rest | = Rest (до 03.12.2026 — `focus-container-on-high`) |
 
-Кольцо фокуса — слой [awds-component-focus-selection](../../awds-component-focus-selection/SKILL.md), вариант **Outside + Formcontrol**: `primary-core` при 50% прозрачности, зазор 1px. Это **не** тёмное `surface-on-highest`, как у button / checkbox / radio / switch (там вариант Default): у полей ввода рамка в фокусе уже брендовая, и плотное кольцо слилось бы с ней в одну полосу.
+Кольцо фокуса — слой [awds-component-focus-selection](../../awds-component-focus-selection/SKILL.md), вариант **Outside + Default**: тёмное `surface-on-highest` без альфы, 2px, зазор 1px — как у button / checkbox / radio / switch. Рамка в фокусе той же ролью, 1px; зазор разводит их в две полосы.
+
+До 03.12.2026 здесь был вариант Formcontrol: кольцо `primary-core` при 50% и рамка `focus-dim`. На теме 4Partners брендовый цвет жёлтый, и такой фокус на белом почти не читался.
 
 ## CSS
 

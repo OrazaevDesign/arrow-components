@@ -43,7 +43,7 @@
    с полем ввода до значения — рядом в форме они выглядят одинаково.
 
    Оси Figma → чем выражены в CSS:
-     Size  = 50 / 100 / 200 / 300 / 400 / 500 / 600 → .select--{N} (shape rectangle)
+     Size  = 50 / 100 / 200 / 300 / 400 / 500 / 600 / 700 / 800 → .select--{N} (shape rectangle)
      State = Rest / Hover / Focus / Active / Disabled → :hover / :focus-within /
              :active / :disabled
 
@@ -79,8 +79,10 @@
    берутся из одних и тех же rectangle-токенов:
 
      Size │ padding           │ icon        │ rounded     │ fs/lh   │ высота
+     800  │ space-5    (20)   │ space-6 (24)│ rounded-800 │ 18/24   │ 64
+     700  │ space-4-5  (18)   │ space-6 (24)│ rounded-700 │ 18/24   │ 60
      600  │ space-4    (16)   │ space-5 (20)│ rounded-600 │ 16/20   │ 52
-     500  │ space-3-5  (14)   │ space-5 (20)│ rounded-500 │ 16/20   │ 48
+     500  │ space-3    (12)   │ space-5 (20)│ rounded-500 │ 16/20   │ 44
      400  │ space-2-5  (10)   │ space-5 (20)│ rounded-400 │ 14/20   │ 40
      300  │ space-2    (8)    │ space-5 (20)│ rounded-300 │ 14/20   │ 36
      200  │ space-2    (8)    │ space-4 (16)│ rounded-200 │ 13/16   │ 32
@@ -122,16 +124,10 @@
              шеврон primary-container-on-high
      Disabled = Rest + opacity 40%
 
-   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Formcontrol
-   (снято с инстанса FocusSelection в макете). Значения приходят переменными
-   --awds-focus-*, своих чисел файл не держит: геометрия кольца правится в слое.
-   Formcontrol — брендовое кольцо при 50%: рамка поля в фокусе уже брендовая,
-   и плотное кольцо поверх неё слилось бы с ней в одну полосу.
-
-   Приватные var:
-     State: --awds-select-bg, -border, -color, -placeholder, -chevron, -icon-color
-     Size:  --awds-select-padding, -icon, -rounded, -fs, -lh, -ls
-   ============================================================================= */
+   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Default (снято с инстанса FocusSelection в макете): с 03.12.2026 кольцо
+   нейтральное, как у кнопок, — surface-on-highest, той же ролью, что и рамка поля в фокусе.
+   Брендовое кольцо на теме 4Partners было жёлтым и на белом почти не читалось.
+   Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
 
 /* Polish (MIFB): регистрируем цветовые аккумуляторы как <color>, чтобы
    фон и перекраска ИНТЕРПОЛИРОВАЛИСЬ при смене состояния (иначе
@@ -509,6 +505,54 @@
   --awds-select-opt-desc-ls: var(--awds-control-letter-spacing-400);
 }
 
+.select--700 {
+  --awds-select-padding: var(--awds-space-4-5);   /* #cell rectangle/700/padding */
+  --awds-select-icon:    var(--awds-space-6);   /* #cell rectangle/700/icon */
+  --awds-select-rounded: var(--awds-rounded-border-radius-700);   /* #cell rectangle/700/rounded */
+  --awds-select-fs:      var(--awds-control-font-size-800);   /* #cell rectangle/700/typography */
+  --awds-select-lh:      var(--awds-control-line-height-800);
+  --awds-select-ls:      var(--awds-control-letter-spacing-800);
+  --awds-select-text-gap: var(--awds-space-5);   /* #cell rectangle/700/text-gap */
+  /* Панель списка: в макете dropdown на 700/800 нет, берётся ступень 600 — список
+     дальше не растёт, пункты на ступень ниже поля, как у 600 (решение 30.11.2026). */
+  --awds-select-picker-rounded: var(--awds-rounded-border-radius-600);   /* #cell dropdown/600/border-radius */
+  --awds-select-picker-padding: var(--awds-space-1);   /* #cell dropdown/600/padding */
+  --awds-select-opt-padding: var(--awds-space-4);   /* #cell rectangle/600/padding */
+  --awds-select-opt-rounded: var(--awds-rounded-border-radius-600);   /* #cell rectangle/600/rounded */
+  --awds-select-opt-fs:      var(--awds-control-font-size-600);   /* #cell rectangle/600/typography */
+  --awds-select-opt-lh:      var(--awds-control-line-height-600);
+  --awds-select-opt-ls:      var(--awds-control-letter-spacing-600);
+  --awds-select-opt-text-gap: var(--awds-space-4-5);   /* #cell rectangle/600/text-gap */
+  --awds-select-opt-icon:    var(--awds-space-5);   /* #cell rectangle/600/icon */
+  --awds-select-opt-desc-fs: var(--awds-control-font-size-400);   /* #cell rectangle/600/description */
+  --awds-select-opt-desc-lh: var(--awds-control-line-height-400);
+  --awds-select-opt-desc-ls: var(--awds-control-letter-spacing-400);
+}
+
+.select--800 {
+  --awds-select-padding: var(--awds-space-5);   /* #cell rectangle/800/padding */
+  --awds-select-icon:    var(--awds-space-6);   /* #cell rectangle/800/icon */
+  --awds-select-rounded: var(--awds-rounded-border-radius-800);   /* #cell rectangle/800/rounded */
+  --awds-select-fs:      var(--awds-control-font-size-800);   /* #cell rectangle/800/typography */
+  --awds-select-lh:      var(--awds-control-line-height-800);
+  --awds-select-ls:      var(--awds-control-letter-spacing-800);
+  --awds-select-text-gap: var(--awds-space-5-5);   /* #cell rectangle/800/text-gap */
+  /* Панель списка: в макете dropdown на 700/800 нет, берётся ступень 600 — список
+     дальше не растёт, пункты на ступень ниже поля, как у 600 (решение 30.11.2026). */
+  --awds-select-picker-rounded: var(--awds-rounded-border-radius-600);   /* #cell dropdown/600/border-radius */
+  --awds-select-picker-padding: var(--awds-space-1);   /* #cell dropdown/600/padding */
+  --awds-select-opt-padding: var(--awds-space-4);   /* #cell rectangle/600/padding */
+  --awds-select-opt-rounded: var(--awds-rounded-border-radius-600);   /* #cell rectangle/600/rounded */
+  --awds-select-opt-fs:      var(--awds-control-font-size-600);   /* #cell rectangle/600/typography */
+  --awds-select-opt-lh:      var(--awds-control-line-height-600);
+  --awds-select-opt-ls:      var(--awds-control-letter-spacing-600);
+  --awds-select-opt-text-gap: var(--awds-space-4-5);   /* #cell rectangle/600/text-gap */
+  --awds-select-opt-icon:    var(--awds-space-5);   /* #cell rectangle/600/icon */
+  --awds-select-opt-desc-fs: var(--awds-control-font-size-400);   /* #cell rectangle/600/description */
+  --awds-select-opt-desc-lh: var(--awds-control-line-height-400);
+  --awds-select-opt-desc-ls: var(--awds-control-letter-spacing-400);
+}
+
 
 /* === Список (попап) — прогрессивное улучшение ===
    ===========================================================================
@@ -582,6 +626,36 @@
 
   .select__field::picker-icon {
     display: none;
+  }
+
+  /* --- Значение в одну строку ---
+
+     Под base-select поле — флекс-кнопка, а текст значения живёт в её теневом
+     DOM. Он переносится по словам, и контрол растёт: на 320 плейсхолдер
+     «Количество заказов в месяц *» (267) в поле 800 давал высоту 88 вместо 64.
+     Системный селект (Safari, Firefox) режет значение в одну строку — здесь то же.
+
+     Обрезать нечем, кроме маски:
+       • overflow и text-overflow на <select> теневой текст не режут вовсе
+         (проверено в Chromium 150: overflow: clip, overflow-clip-margin и
+         ellipsis — текст уходит за рамку);
+       • clip-path отрезал бы и попадание курсора: полоса шеврона — часть поля,
+         клик по ней должен открывать список. Маска на hit-test не влияет.
+     Маска стоит по content-box: справа это край полосы шеврона (padding-right),
+     слева — край слота prefix. Последние space-6 затухают, а не обрубают букву.
+     Попап маской не задет: ::picker(select) рисуется в top layer.
+
+     nowrap наследуют и <option> — они дети <select>, а не попапа. Им перенос
+     возвращаем: длинный пункт в списке по-прежнему идёт в несколько строк. */
+  .select__field {
+    white-space: nowrap;
+    mask-image: linear-gradient(to left, transparent, #000 var(--awds-space-6));
+    mask-origin: content-box;
+    mask-clip: content-box;
+    mask-repeat: no-repeat;
+  }
+  .select__field option {
+    white-space: normal;
   }
 
   /* --- Якорь попапа — ОБЁРТКА, а не сам <select> ---
@@ -742,16 +816,16 @@
    при клике мышью, а не только при табе. */
 .select-default:focus-within {
   --awds-select-bg:      rgb(var(--focus-container-base));   /* #cell form-control/default/bg-focus */
-  --awds-select-border:  rgb(var(--focus-dim));   /* #cell form-control/default/border-focus */
-  --awds-select-color:   rgb(var(--focus-container-on-highest));   /* #cell form-control/default/color-focus */
-  --awds-select-placeholder: rgb(var(--focus-container-on-high));   /* #cell form-control/default/placeholder-focus */
-  --awds-select-chevron: rgb(var(--focus-container-on-high));   /* #cell form-control/default/chevron-focus */
+  --awds-select-border:  rgb(var(--surface-on-highest));   /* #cell form-control/default/border-focus */
+  --awds-select-color:   rgb(var(--secondary-container-on-highest));   /* #cell form-control/default/color-focus */
+  --awds-select-placeholder: rgb(var(--secondary-container-on-high));   /* #cell form-control/default/placeholder-focus */
+  --awds-select-chevron: rgb(var(--secondary-container-on-high));   /* #cell form-control/default/chevron-focus */
 
-  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Formcontrol
-     (снято с инстанса FocusSelection в макете): кольцо брендовое при 50% — рамка поля в фокусе
-     уже брендовая, и плотное кольцо поверх неё слилось бы с ней в одну полосу.
-     Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
-  outline: var(--awds-focus-width) solid var(--awds-focus-color-muted);
+  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Default (снято с инстанса FocusSelection в макете): с 03.12.2026 кольцо
+        нейтральное, как у кнопок, — surface-on-highest, той же ролью, что и рамка поля в фокусе.
+        Брендовое кольцо на теме 4Partners было жёлтым и на белом почти не читалось.
+        Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
+  outline: var(--awds-focus-width) solid var(--awds-focus-color);
   outline-offset: var(--awds-focus-offset);
 }
 
@@ -779,17 +853,17 @@
 @supports (appearance: base-select) {
   .select.select-default:has(> .select__field:open):has(> .select__field:enabled) {
     --awds-select-bg:         rgb(var(--focus-container-base));   /* #cell form-control/default/bg-focus */
-    --awds-select-border:     rgb(var(--focus-dim));   /* #cell form-control/default/border-focus */
-    --awds-select-color:      rgb(var(--focus-container-on-highest));   /* #cell form-control/default/color-focus */
-    --awds-select-placeholder:  rgb(var(--focus-container-on-high));   /* #cell form-control/default/placeholder-focus */
-    --awds-select-chevron:    rgb(var(--focus-container-on-high));   /* #cell form-control/default/chevron-focus */
-    --awds-select-icon-color: rgb(var(--focus-container-on-high));   /* #cell form-control/default/placeholder-focus */
+    --awds-select-border:     rgb(var(--surface-on-highest));   /* #cell form-control/default/border-focus */
+    --awds-select-color:      rgb(var(--secondary-container-on-highest));   /* #cell form-control/default/color-focus */
+    --awds-select-placeholder:  rgb(var(--secondary-container-on-high));   /* #cell form-control/default/placeholder-focus */
+    --awds-select-chevron:    rgb(var(--secondary-container-on-high));   /* #cell form-control/default/chevron-focus */
+    --awds-select-icon-color: rgb(var(--secondary-container-on-high));   /* #cell form-control/default/placeholder-focus */
 
-    /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Formcontrol
-       (снято с инстанса FocusSelection в макете): кольцо брендовое при 50% — рамка поля в фокусе
-       уже брендовая, и плотное кольцо поверх неё слилось бы с ней в одну полосу.
-       Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
-    outline: var(--awds-focus-width) solid var(--awds-focus-color-muted);
+    /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Default (снято с инстанса FocusSelection в макете): с 03.12.2026 кольцо
+          нейтральное, как у кнопок, — surface-on-highest, той же ролью, что и рамка поля в фокусе.
+          Брендовое кольцо на теме 4Partners было жёлтым и на белом почти не читалось.
+          Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
+    outline: var(--awds-focus-width) solid var(--awds-focus-color);
     outline-offset: var(--awds-focus-offset);
   }
 }

@@ -16,7 +16,7 @@
 
 Палитра покоя — роли `tertiary-container-*`. Hover двигает рамку в `tertiary-container-on`, active возвращает к `on-low`.
 
-При фокусе синяя подсветка полностью уступает брендовой (`primary-*`), как у остальных цветных вариантов.
+При фокусе синие фон и рамка уступают фокусным (`focus-container-base`, `surface-on-highest`), как у остальных цветных вариантов; текст и плейсхолдер с 03.12.2026 остаются ролями `tertiary-container-*`.
 
 Всё остальное — разметка, семь размеров, высота в три строки, ручка ресайза и модификатор `.txa--fixed`, геометрия, доступность — совпадает с Default и описано в [textarea-default.md](textarea-default.md).
 
@@ -38,7 +38,7 @@
 | Rest | `.txa-autofill` |
 | Hover | `.txa-autofill:hover:not(:focus-within):has(.txa__field:enabled)` |
 | Active | `.txa-autofill:active:not(:focus-within):has(.txa__field:enabled)` |
-| Focus | `.txa-autofill:focus-within — брендовая подсветка` |
+| Focus | `.txa-autofill:focus-within — фон focus-container-base, рамка surface-on-highest, текст как в покое` |
 | Disabled | `.txa:has(.txa__field:disabled)` — на базе, общее для вариантов |
 
 Ручка ресайза отдельного правила не имеет: она красится `--awds-txa-color` этого варианта при opacity 30% и меняет цвет вместе с текстом.

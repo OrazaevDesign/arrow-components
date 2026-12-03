@@ -87,8 +87,10 @@ CSS сам погасит UA-оформление такой кнопки и о�
 
 | Size | Высота | padding | Иконка | Скругление | Шрифт |
 |---|---|---|---|---|---|
+| 800 | 64 | 20 | 24 | `rounded-800` | 18/24 |
+| 700 | 60 | 18 | 24 | `rounded-700` | 18/24 |
 | 600 | 52 | 16 | 20 | `rounded-600` | 16/20 |
-| 500 | 48 | 14 | 20 | `rounded-500` | 16/20 |
+| 500 | 44 | 12 | 20 | `rounded-500` | 16/20 |
 | 400 | 40 | 10 | 20 | `rounded-400` | 14/20 |
 | 300 | 36 | 8 | 20 | `rounded-300` | 14/20 |
 | 200 | 32 | 8 | 16 | `rounded-200` | 13/16 |
@@ -97,10 +99,10 @@ CSS сам погасит UA-оформление такой кнопки и о�
 
 **Горизонтальный отступ текста зависит от того, есть ли рядом иконка.** Нет слота с этой стороны — отступ `rectangle-{N}-text-gap`, есть — `rectangle-{N}-padding`:
 
-| Size | 600 | 500 | 400 | 300 | 200 | 100 | 50 |
-|---|---|---|---|---|---|---|---|
-| `padding` (есть иконка) | 16 | 14 | 10 | 8 | 8 | 4 | 2 |
-| `text-gap` (иконки нет) | 18 | 18 | 16 | 14 | 14 | 10 | 8 |
+| Size | 800 | 700 | 600 | 500 | 400 | 300 | 200 | 100 | 50 |
+|---|---|---|---|---|---|---|---|---|---|
+| `padding` (есть иконка) | 20 | 18 | 16 | 12 | 10 | 8 | 8 | 4 | 2 |
+| `text-gap` (иконки нет) | 22 | 20 | 18 | 18 | 16 | 14 | 14 | 10 | 8 |
 
 Смысл: у голого текста от края до буквы должно быть больше воздуха, чем от иконки до буквы, иначе текст выглядит прижатым к рамке. В макете это булев проп `Padding Icon` у компонента `Content Input`, и он переключает **оба** горизонтальных паддинга сразу — но в CSS сделано **по стороне**, через `:has(> .input__prefix)` и `:has(> .input__suffix)`. Иначе поле с одной иконкой (поиск слева, кнопки справа нет) получило бы неверный отступ со второй стороны — а это самый частый случай.
 
@@ -121,25 +123,22 @@ CSS сам погасит UA-оформление такой кнопки и о�
 | Rest | `.input-default` | bg `secondary-container-core`, border `secondary-container-on-low`, текст `secondary-container-on-highest`, placeholder и иконка `secondary-container-on-high` |
 | Hover | `.input-default:hover:not(:focus-within):has(> .input__field:enabled)` | border `secondary-container-on` |
 | Active | `.input-default:active:not(:focus-within):has(> .input__field:enabled)` | border `secondary-container-on-low` |
-| Focus | `.input-default:focus-within` | bg `primary-container-base`, border `primary-dim`, текст `primary-container-on-highest`, placeholder `primary-container-on-high` + кольцо |
+| Focus | `.input-default:focus-within` | bg `focus-container-base`, border `surface-on-highest`, текст и placeholder как в Rest (до 03.12.2026 — `focus-container-on-*`) + кольцо |
 | Disabled | `.input:has(> .input__field:disabled)` | `opacity: var(--awds-opacity-40)  /* #cell opacity/control/disabled */` (на базе — не зависит от варианта) |
 
 Три нюанса:
 
 - **Active равен Rest — и правило всё равно нужно.** При нажатии курсор всё ещё над полем, то есть работает `:hover`. Без явного `:active` осталась бы hover-рамка (`secondary-container-on`), а в макете при нажатии рамка возвращается к `on-low`.
-- **Фокус гасит hover и active через `:not(:focus-within)`, а не порядком правил.** Порядок в файле решает только при **равной** специфичности, а она тут не равна: `:has()` добавляет вес своего аргумента, поэтому `…:hover:has(> .input__field:enabled)` весит (0,4,0) против (0,2,0) у `…:focus-within`. Без `:not()` hover перебивал бы фокус — и в самом обычном сценарии (кликнул мышью в поле, курсор остался над ним) брендовая рамка подменялась серой.
+- **Фокус гасит hover и active через `:not(:focus-within)`, а не порядком правил.** Порядок в файле решает только при **равной** специфичности, а она тут не равна: `:has()` добавляет вес своего аргумента, поэтому `…:hover:has(> .input__field:enabled)` весит (0,4,0) против (0,2,0) у `…:focus-within`. Без `:not()` hover перебивал бы фокус — и в самом обычном сценарии (кликнул мышью в поле, курсор остался над ним) тёмная рамка фокуса подменялась серой.
 - **`:focus-within`, а не `:focus-visible`.** У текстового поля «сфокусировано» = активно, и состояние Focus в макете именно про это: рамка и кольцо загораются в том числе при клике мышью.
 
-## Фокус-кольцо — своё, не как у остального набора
+## Фокус-кольцо — общее с кнопками
 
-| | Кольцо |
-|---|---|
-| button, checkbox, radio, switch | `rgb(var(--surface-on-highest))`, без альфы — тёмное |
-| **input** | `rgb(var(--primary-core) / var(--awds-opacity-50))` — брендовое, 50% прозрачности |
+Кольцо тёмное, `surface-on-highest` без альфы, как у button, checkbox, radio и switch. Той же ролью в фокусе красится и рамка поля (1px), кольцо идёт снаружи с зазором 1px.
 
-В макете это слой `FocusSelection` с `opacity 50%` и цветом `focus-selection/outlineVariant` (= `primary-core`), а не `outline` (= `surface-on-highest`).
+До 03.12.2026 у input было своё кольцо — брендовое `primary-core` при 50% (вариант Formcontrol, `--awds-focus-color-muted`), а рамка в фокусе — `focus-dim`. На теме 4Partners брендовый цвет жёлтый, и такой фокус на белом почти не читался, поэтому его перевели на тёмный, как у кнопок.
 
-Кольцо целиком отдано слою [awds-component-focus-selection](../../awds-component-focus-selection/SKILL.md): вариант **Outside + Formcontrol**, `outline: var(--awds-focus-width) solid var(--awds-focus-color-muted)` и `outline-offset: var(--awds-focus-offset)`. Геометрия снята с макета в слое (прямоугольник кольца на 1px наружу, stroke 2px OUTSIDE → полоса 1…3px), радиус CSS считает сам из offset — поэтому здесь чисел нет и `focus-selection.css` подключается вместе с `input-default.css`.
+Кольцо целиком отдано слою [awds-component-focus-selection](../../awds-component-focus-selection/SKILL.md): вариант **Outside + Default**, `outline: var(--awds-focus-width) solid var(--awds-focus-color)` и `outline-offset: var(--awds-focus-offset)`. Геометрия снята с макета в слое (прямоугольник кольца на 1px наружу, stroke 2px OUTSIDE → полоса 1…3px), радиус CSS считает сам из offset — поэтому здесь чисел нет и `focus-selection.css` подключается вместе с `input-default.css`.
 
 ## CSS
 

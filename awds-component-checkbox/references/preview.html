@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../../arrow-design-system/references/derived.css">
   <link rel="stylesheet" href="../../awds-component-focus-selection/references/focus-selection.css">
   <link rel="stylesheet" href="./checkbox.css">
+  <link rel="stylesheet" href="./checkbox-contrast.css">
 
   <style>
     body {
@@ -34,6 +35,8 @@
       background: rgb(var(--surface-container-lowest) / 1); color: inherit; cursor: pointer;
     }
 
+    /* Стенд не прокручивается вбок (preview-template.md): широкую таблицу держит обёртка. */
+    .matrix-scroll { overflow-x: auto; max-width: 680px; border-radius: 12px; }
     table.matrix {
       border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; width: 100%; max-width: 680px;
@@ -89,21 +92,53 @@
       --awds-checkbox-color:  rgb(var(--primary-on));
     }
     .checkbox.is-focus > .checkbox__input + .checkbox__box {
-      outline: var(--awds-focus-width) solid var(--awds-focus-color);
+      outline: var(--awds-focus-width) solid var(--awds-focus-color-accent);
       outline-offset: var(--awds-focus-offset);
+    }
+
+    /* Зеркала тона contrast — те же правила, что в checkbox-contrast.css. */
+    .checkbox.checkbox-contrast.is-hover > .checkbox__input:enabled + .checkbox__box {
+      --awds-checkbox-bg:     rgb(var(--extended-transparent));
+      --awds-checkbox-chroma: rgb(var(--extended-transparent));
+      --awds-checkbox-border: rgb(var(--secondary-on-dim));
+    }
+    .checkbox.checkbox-contrast.is-active > .checkbox__input:enabled + .checkbox__box {
+      --awds-checkbox-bg:     rgb(var(--extended-transparent));
+      --awds-checkbox-chroma: rgb(var(--extended-transparent));
+      --awds-checkbox-border: rgb(var(--secondary-on));
+    }
+    .checkbox.checkbox-contrast.is-hover > .checkbox__input:enabled:checked + .checkbox__box,
+    .checkbox.checkbox-contrast.is-hover > .checkbox__input:enabled:indeterminate + .checkbox__box {
+      --awds-checkbox-bg:     rgb(var(--secondary-on-dim));
+      --awds-checkbox-chroma: rgb(var(--secondary-on-dim));
+      --awds-checkbox-border: rgb(var(--secondary-on-dim));
+      --awds-checkbox-color:  rgb(var(--secondary-core));
+    }
+    .checkbox.checkbox-contrast.is-active > .checkbox__input:enabled:checked + .checkbox__box,
+    .checkbox.checkbox-contrast.is-active > .checkbox__input:enabled:indeterminate + .checkbox__box {
+      --awds-checkbox-bg:     rgb(var(--secondary-on));
+      --awds-checkbox-chroma: rgb(var(--secondary-on));
+      --awds-checkbox-border: rgb(var(--secondary-on));
+      --awds-checkbox-color:  rgb(var(--secondary-core));
     }
   </style>
 </head>
 <body>
 
   <h1>checkbox / storybook</h1>
-  <p class="sub">Чекбокс на нативном <code>&lt;input type="checkbox"&gt;</code>. Выбранность в Figma выражена тремя наборами — <code>checkbox / selected</code>, <code>/ indeterminate</code>, <code>/ unselected</code>, — а в коде состояниями инпута, а не CSS-вариантами: наборы <code>selected</code> и <code>indeterminate</code> делят одну палитру <code>check-radio/selected</code> и отличаются глифом. Размеры — shape-токены <code>var(--awds-space-*) / var(--awds-rounded-*) по ячейкам square/N</code>, бокс = иконка + 2×padding (16 / 20 / 24 / 28px). Переключи тему — палитра подтянется.</p>
+  <p class="sub">Чекбокс на нативном <code>&lt;input type="checkbox"&gt;</code>. Выбранность в Figma выражена тремя наборами — <code>checkbox / selected</code>, <code>/ indeterminate</code>, <code>/ unselected</code>, — а в коде состояниями инпута, а не CSS-вариантами: наборы <code>selected</code> и <code>indeterminate</code> делят одну палитру <code>check-radio/selected</code> и отличаются глифом. Размеры — shape-токены <code>var(--awds-space-*) / var(--awds-rounded-*) по ячейкам square/N</code>, бокс = иконка + 2×padding (16 / 20 / 24 / 28px). Тон <code>contrast</code> (класс <code>.checkbox-contrast</code>, файл <code>checkbox-contrast.css</code> поверх базового) — контур 2px ролью <code>secondary-on</code>, выбранный залит цветом контура. Переключи тему — палитра подтянется.</p>
 
   <div class="toolbar">
     <label>Тема:
       <select id="theme">
         <option value="light">light</option>
         <option value="dark">dark</option>
+      </select>
+    </label>
+    <label>Тон:
+      <select id="tone">
+        <option value="">default</option>
+        <option value="contrast">contrast</option>
       </select>
     </label>
     <label>Тип:
@@ -116,20 +151,24 @@
   </div>
 
   <h2>Размер × состояние</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr><th style="width:80px;">Size</th><th>Rest</th><th>Hover</th><th>Focus</th><th>Active</th><th>Disabled</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>Три типа рядом (Size 400)</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="types">
     <thead>
       <tr><th style="width:180px;">Набор</th><th>Rest</th><th>Hover</th><th>Active</th><th>Disabled</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>В контексте (живой интерактив)</h2>
   <div class="ctx">
@@ -174,7 +213,8 @@
       const mirror   = (state === 'rest' || state === 'disabled') ? '' : ' is-' + state;
       const checked  = type === 'selected' ? ' checked' : '';
       const disabled = state === 'disabled' ? ' disabled' : '';
-      return '<label class="checkbox checkbox--' + size + mirror + '">' +
+      const tone     = document.querySelector('#tone').value ? ' checkbox-' + document.querySelector('#tone').value : '';
+      return '<label class="checkbox checkbox--' + size + tone + mirror + '">' +
              '<input class="checkbox__input" type="checkbox" tabindex="-1" style="pointer-events:none"' + checked + disabled + '>' +
              '<span class="checkbox__box">' + ICONS + '</span></label>';
     }
@@ -208,6 +248,12 @@
     }
 
     document.querySelector('#type').addEventListener('change', renderMatrix);
+    // Тон перерисовывает обе таблицы и переключает класс у живых примеров.
+    document.querySelector('#tone').addEventListener('change', (e) => {
+      document.querySelectorAll('.ctx .checkbox').forEach(c => c.classList.toggle('checkbox-contrast', e.target.value === 'contrast'));
+      renderMatrix();
+      renderTypes();
+    });
     document.querySelector('#theme').addEventListener('change', (e) => {
       document.documentElement.classList.remove('theme-light', 'theme-dark');
       document.documentElement.classList.add('theme-' + e.target.value);

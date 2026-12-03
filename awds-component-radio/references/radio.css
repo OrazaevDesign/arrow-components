@@ -67,13 +67,16 @@
      Focus       = Rest + кольцо accent (primary-core)
      Disabled    = Rest + opacity 40%
 
-   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Accent
-   (тон accent — плотный брендовый). Значения приходят переменными
+   Фокус-обводка: слой awds-component-focus-selection, вариант Outside + Default
+   (тон default — нейтральный, как у кнопок; до 03.12.2026 был accent). Значения приходят переменными
    --awds-focus-*, своих чисел файл не держит: геометрия кольца правится в слое.
 
    Приватные var:
      State: --awds-radio-bg, -chroma, -border, -color
-     Size:  --awds-radio-padding, -icon, -gap
+     Size:  --awds-radio-padding, -icon, -gap, -border-width
+
+   Тоны: базовый (этот файл, класса нет) и contrast — radio-contrast.css,
+   надстройка поверх этого файла (класс .radio-contrast на корне).
    ============================================================================= */
 
 /* Polish (MIFB): регистрируем цветовые аккумуляторы фона как <color>, чтобы
@@ -102,6 +105,9 @@
   --awds-radio-padding: var(--awds-space-0-5);   /* #cell square/400/padding */
   --awds-radio-icon:    var(--awds-space-5);   /* #cell square/400/icon */
   --awds-radio-gap:     var(--awds-space-1-5);   /* #cell square/400/gap */
+  /* Толщина обводки круга. В макете базовые наборы привязаны к outline/offset (1px);
+     тон contrast переопределяет её на outline/width (2px) — см. radio-contrast.css. */
+  --awds-radio-border-width: var(--awds-space-px);   /* #cell outline/offset */
 
   box-sizing: border-box;
   position: relative;
@@ -161,7 +167,7 @@
   border: 0;
   /* Figma border-radius/full — одно значение на все размеры и все моды Rounded. */
   border-radius: var(--awds-rounded-border-radius-full);
-  box-shadow: inset 0 0 0 var(--awds-space-px) var(--awds-radio-border);
+  box-shadow: inset 0 0 0 var(--awds-radio-border-width) var(--awds-radio-border);
   background: linear-gradient(to right, var(--awds-radio-chroma, var(--awds-radio-bg)), var(--awds-radio-bg));
   color: var(--awds-radio-color);
 
@@ -273,11 +279,11 @@
 /* === State: Focus === */
 
 .radio__input:focus-visible + .radio__box {
-  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Accent:
-     кольцо в полосе 1…3px снаружи бокса, тон accent — плотный брендовый
-     (--awds-focus-color-accent = primary-core), а не нейтральный surface-on-highest.
+  /* Кольцо фокуса — слой awds-component-focus-selection, вариант Outside + Default:
+     кольцо в полосе 1…3px снаружи бокса, тон default — нейтральный surface-on-highest, как у
+     кнопок (до 03.12.2026 был accent: плотный брендовый, на теме 4Partners жёлтый).
      Только ссылки на --awds-focus-*: правка макета меняет один файл слоя. */
-  outline: var(--awds-focus-width) solid var(--awds-focus-color-accent);
+  outline: var(--awds-focus-width) solid var(--awds-focus-color);
   outline-offset: var(--awds-focus-offset);
 }
 

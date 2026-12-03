@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="../../awds-component-focus-selection/references/focus-selection.css">
   <link rel="stylesheet" href="./select-default.css">
   <link rel="stylesheet" href="./select-light.css">
+  <link rel="stylesheet" href="./select-clean.css">
+  <link rel="stylesheet" href="./select-contrast.css">
   <link rel="stylesheet" href="./select-success.css">
   <link rel="stylesheet" href="./select-error.css">
   <link rel="stylesheet" href="./select-ghost.css">
@@ -35,13 +37,15 @@
       padding: 12px 16px; background: rgb(var(--surface-container-low) / 1);
       border: 1px solid rgb(var(--surface-container-high) / 1); border-radius: 8px; flex-wrap: wrap;
     }
-    .toolbar label { font-weight: 600; cursor: pointer; }
+    .toolbar label { font-weight: 600; cursor: pointer; min-width: 0; max-width: 100%; }
     .toolbar select {
+      max-width: 100%;
       font: inherit; padding: 6px 10px; border-radius: 6px;
       border: 1px solid rgb(var(--surface-container-high) / 1);
       background: rgb(var(--surface-container-lowest) / 1); color: inherit; cursor: pointer;
     }
 
+    .matrix-scroll { overflow-x: auto; }
     table.matrix {
       border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; width: 100%;
@@ -106,6 +110,12 @@
       outline: var(--awds-focus-width) solid var(--awds-focus-color-muted);
       outline-offset: var(--awds-focus-offset);
     }
+    .select-clean.is-hover { --awds-select-bg: rgb(var(--surface-surface)); --awds-select-border: rgb(var(--surface-surface)); }
+    .select-clean.is-active { --awds-select-bg: rgb(var(--surface-bright)); --awds-select-border: rgb(var(--surface-bright)); }
+    .select-clean.is-focus { --awds-select-bg: rgb(var(--surface-bright)); --awds-select-border: rgb(var(--focus-dim)); --awds-select-color: rgb(var(--focus-container-on-highest)); --awds-select-placeholder: rgb(var(--focus-container-on-high)); --awds-select-chevron: rgb(var(--focus-container-on-high)); --awds-select-icon-color: rgb(var(--focus-container-on-high)); outline: var(--awds-focus-width) solid var(--awds-focus-color-muted); outline-offset: var(--awds-focus-offset); }
+    .select-contrast.is-hover { --awds-select-bg:       rgb(var(--extended-transparent)); --awds-select-border:   rgb(var(--secondary-on-dim)); }
+    .select-contrast.is-active { --awds-select-bg:       rgb(var(--extended-transparent)); --awds-select-border:   rgb(var(--secondary-on)); }
+    .select-contrast.is-focus { --awds-select-bg:       rgb(var(--extended-transparent)); --awds-select-border:   rgb(var(--secondary-on)); --awds-select-color:    rgb(var(--focus-container-on-highest)); --awds-select-placeholder: rgb(var(--focus-container-on-high)); --awds-select-chevron:  rgb(var(--focus-container-on-high)); --awds-select-icon-color: rgb(var(--focus-container-on-high)); outline: var(--awds-focus-width) solid var(--awds-focus-color-muted); outline-offset: var(--awds-focus-offset); }
     .select-success.is-hover {
       --awds-select-border:     rgb(var(--success-container-on));
     }
@@ -170,13 +180,15 @@
 <body>
 
   <h1>select / storybook</h1>
-  <p class="sub">Выбор из списка на <b>нативном</b> <code>&lt;select&gt;</code>: тот же контрол-прямоугольник, что и <code>awds-component-input</code>, плюс шеврон справа. Оси Figma: <code>Size</code> 50–600 (семь) × <code>State</code> Rest / Hover / Focus / Active / Disabled. Геометрия и типографика целиком на семантическом слое <code>var(--awds-rectangle-N-*)</code>, высота выводится как <code>2×padding + line-height</code> — как у поля ввода, поэтому рядом в форме они стоят ровно. Шеврон — псевдоэлемент обёртки с <code>mask</code> (цвет — роль <code>chevron</code>), <code>pointer-events: none</code>: клик по нему открывает список.</p>
+  <p class="sub">Выбор из списка на <b>нативном</b> <code>&lt;select&gt;</code>: тот же контрол-прямоугольник, что и <code>awds-component-input</code>, плюс шеврон справа. Оси Figma: <code>Size</code> 50–800 (девять) × <code>State</code> Rest / Hover / Focus / Active / Disabled. Геометрия и типографика целиком на семантическом слое <code>var(--awds-rectangle-N-*)</code>, высота выводится как <code>2×padding + line-height</code> — как у поля ввода, поэтому рядом в форме они стоят ровно. Шеврон — псевдоэлемент обёртки с <code>mask</code> (цвет — роль <code>chevron</code>), <code>pointer-events: none</code>: клик по нему открывает список.</p>
 
   <div class="toolbar">
     <label>Вариант:
       <select id="variant">
         <option value="default" selected>default</option>
         <option value="light">light</option>
+        <option value="clean">clean</option>
+        <option value="contrast">contrast</option>
         <option value="success">success</option>
         <option value="error">error</option>
         <option value="ghost">ghost</option>
@@ -214,12 +226,14 @@
   </div>
 
   <h2>Размер × состояние</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr><th>Size</th><th>Rest</th><th>Hover</th><th>Focus</th><th>Active</th><th>Disabled</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>Рядом с полем ввода (Size 400)</h2>
   <div class="ctx">
@@ -327,7 +341,7 @@
   <p class="note">Мультивыбор и поиск внутри списка. Нужен такой — это другой компонент (кастомный listbox), а не этот. <b>Произвольная вёрстка пункта, наоборот, теперь есть</b> — её даёт <code>awds-component-list-item</code> внутри <code>&lt;option&gt;</code>, но только там, где движок умеет <code>base-select</code>: в системном попапе пункт схлопнется до одной строки текста. Взамен здесь бесплатно работают клавиатура, поиск по первым буквам, скринридеры и мобильные колёса выбора.<br><br>Слоты <code>prefix</code> / <code>suffix</code> — <b>декоративные</b> (<code>pointer-events: none</code>): у нативного контрола кликабельному элементу внутри взяться неоткуда. И отдельно: при использовании <code>suffix</code> клик по шеврону перестаёт открывать список — полосу под ним резервирует обёртка, а не поле. Переключи «Слоты → prefix + suffix» и попробуй в живой форме выше: это единственная известная мёртвая зона, без JS неустранимая.</p>
 
   <script>
-    const SIZES  = [600, 500, 400, 300, 200, 100, 50];
+    const SIZES  = [800, 700, 600, 500, 400, 300, 200, 100, 50];
     const STATES = ['rest', 'hover', 'focus', 'active', 'disabled'];
 
     const IC_CARD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>';
