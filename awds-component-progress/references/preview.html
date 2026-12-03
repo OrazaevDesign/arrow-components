@@ -20,12 +20,13 @@
       color: rgb(var(--surface-on-highest));
       font-family: var(--awds-font-family-system);
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--awds-space-8);
     }
     h1 { font-size: 20px; margin: 0; }
     h2 { font-size: 14px; margin: 0 0 var(--awds-space-3); opacity: .6; font-weight: 400; }
     .row { display: grid; gap: var(--awds-space-4); max-width: 404px; }
-    .row--circles { display: flex; gap: var(--awds-space-6); max-width: none; align-items: center; }
+    .row--circles { display: flex; flex-wrap: wrap; gap: var(--awds-space-6); max-width: none; align-items: center; }
     .cell { display: grid; gap: var(--awds-space-1); }
     .cell__label { font-size: 12px; opacity: .5; font-variant-numeric: tabular-nums; }
     .dark { padding: var(--awds-space-6); border-radius: var(--awds-rounded-border-radius-400); }

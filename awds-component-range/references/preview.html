@@ -52,6 +52,7 @@
       color: rgb(var(--surface-on) / 1); width: 70px;
     }
     table.matrix td .cell { width: 220px; }
+    .matrix-scroll { overflow-x: auto; }
   </style>
 </head>
 <body>
@@ -69,13 +70,13 @@
   </div>
 
   <h2>Default</h2>
-  <table class="matrix"><thead><tr><th>Size</th><th>Single</th><th>Double</th></tr></thead><tbody id="tb-default"></tbody></table>
+  <div class="matrix-scroll"><table class="matrix"><thead><tr><th>Size</th><th>Single</th><th>Double</th></tr></thead><tbody id="tb-default"></tbody></table></div>
 
   <h2>Light</h2>
-  <table class="matrix"><thead><tr><th>Size</th><th>Single</th><th>Double</th></tr></thead><tbody id="tb-light"></tbody></table>
+  <div class="matrix-scroll"><table class="matrix"><thead><tr><th>Size</th><th>Single</th><th>Double</th></tr></thead><tbody id="tb-light"></tbody></table></div>
 
   <h2>Disabled — атрибут на инпуте, не только класс</h2>
-  <table class="matrix"><thead><tr><th>Что стоит</th><th>Single</th><th>Double</th></tr></thead><tbody id="tb-off"></tbody></table>
+  <div class="matrix-scroll"><table class="matrix"><thead><tr><th>Что стоит</th><th>Single</th><th>Double</th></tr></thead><tbody id="tb-off"></tbody></table></div>
 
   <script>
     const SIZES = [500, 400];

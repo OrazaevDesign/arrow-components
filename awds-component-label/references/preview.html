@@ -39,6 +39,7 @@
       background: rgb(var(--surface-container-lowest) / 1); color: inherit; cursor: pointer;
     }
 
+    .matrix-scroll { overflow-x: auto; border-radius: 12px; }
     table.matrix {
       border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; width: 100%;
@@ -93,12 +94,14 @@
   </div>
 
   <h2>Тип × размер</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr><th>Type</th><th>500</th><th>400</th><th>300</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>В контексте — форма (живой интерактив)</h2>
   <div class="ctx" id="live"></div>

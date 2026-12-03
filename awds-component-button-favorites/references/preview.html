@@ -60,6 +60,7 @@
 
     .live { display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
       padding: 20px 22px; background: rgb(var(--surface-container-lowest) / 1); border-radius: 12px; }
+    .matrix-scroll { overflow-x: auto; }
   </style>
 </head>
 <body>
@@ -90,12 +91,14 @@
   </div>
 
   <h2>Размер × состояние</h2>
+  <div class="matrix-scroll">
   <table class="matrix">
     <thead>
       <tr><th style="width:170px;">Размер</th><th>Rest</th><th>Hover (наведи)</th><th>Selected</th></tr>
     </thead>
     <tbody id="matrix"></tbody>
   </table>
+  </div>
 
   <h2>Живой пример (клик переключает)</h2>
   <div class="live">
@@ -113,7 +116,7 @@
       + `</span>`;
 
     // Габарит icon-only = иконка + 2 × padding: считает CSS, здесь только подпись строки.
-    const SIZES = [['600', 52], ['500', 48], ['400', 40], ['300', 36], ['200', 32], ['100', 24], ['50', 20]];
+    const SIZES = [['800', 64], ['700', 60], ['600', 52], ['500', 44], ['400', 40], ['300', 36], ['200', 32], ['100', 24], ['50', 20]];
 
     function btn(size, { pressed = false, content = 'icon' } = {}) {
       const label = pressed ? 'В избранном' : 'В избранное';

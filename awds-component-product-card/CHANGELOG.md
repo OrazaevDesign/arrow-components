@@ -1,5 +1,13 @@
 # product-card — журнал версий
 
+## 4.2.2 — 2026-11-27 — PATCH · visual
+Плашка логотипа бренда surface-surface вместо surface-dim по макету .brand 27.11.2026: светлее (250 против 245), логотип под multiply темнеет на 2% вместо 4%
+Потребителю: Блоки с show_brand_logo: подтянуть секцию product-card рассылкой; разметка не меняется.
+
+## 4.2.1 — 2026-11-27 — PATCH · visual
+Логотип бренда накладывается на плашку surface-dim через multiply вместо darken, тем же методом, что фото на плашке (макет .brand, blend MULTIPLY, 27.11.2026). Цвета логотипа темнеют на глубину плашки, около 4%
+Потребителю: Блоки с show_brand_logo: подтянуть секцию product-card рассылкой; разметка не меняется.
+
 ## 4.2.0 — 2026-11-21 — MINOR · visual
 Счётчик «в корзине» по макету 21.11.2026: товар в корзине — в основной кнопке notice accent 400 с числом штук по всем вариантам; число и data-cart-state ставит новый product-card-cart.js (корзина /my/shopping-cart/new-data, обновление по awds:cart-change). Вью --added устарела
 Потребителю: В кнопку вью button последним ребёнком <span class="notice notice-accent notice--400 pcard__cart-count" aria-hidden="true"></span>, подключить notice.css и скрипт product-card-cart.js (маркеры awds:component-js product-card); data-cart-count-label на .pcard__cart — фраза для имени кнопки

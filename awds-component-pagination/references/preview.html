@@ -35,6 +35,7 @@
     /* Полоса-линейка: показывает, что шторка перекрывает именно край ленты */
     .narrow { max-width: 520px; }
 
+    .matrix-scroll { overflow-x: auto; }
     table.check { border-collapse: collapse; font-size: 13px; margin-top: 8px; }
     table.check th, table.check td { border: 1px solid rgb(var(--surface-container-high) / 1); padding: 4px 10px; text-align: left; }
     table.check td.ok { color: rgb(var(--success-core, 0 128 0) / 1); }
@@ -134,7 +135,7 @@
 
 <h2>Самопроверка числами</h2>
 <p class="note">Сверяется с макетом: зазор 6, отступ шторки 12, кегль подписи 13/16, высота кнопки 36.</p>
-<table class="check" id="check"></table>
+<div class="matrix-scroll"><table class="check" id="check"></table></div>
 
 <script>
   // Ленту рисует превью — компонент числа не считает (это дело потребителя).

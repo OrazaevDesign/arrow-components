@@ -30,6 +30,7 @@
       padding: 8px 0; margin-bottom: 12px; border-bottom: 1px dashed rgb(var(--surface-container-high) / 1);
     }
     .narrow { max-width: 320px; }
+    .matrix-scroll { overflow-x: auto; }
     table.check { border-collapse: collapse; font-size: 13px; margin-top: 8px; }
     table.check th, table.check td { border: 1px solid rgb(var(--surface-container-high) / 1); padding: 4px 10px; text-align: left; }
     table.check td.ok { color: rgb(var(--success-core, 0 128 0) / 1); }
@@ -79,7 +80,7 @@
 
 <h2>Самопроверка числами</h2>
 <p class="note">Сверяется с макетом: кегль 13, интерлиньяж 16, трекинг 0.1, шеврон 16×16, зазор 0, высота строки 16, цвет текущей = цвет шага в покое = цвет шеврона.</p>
-<table class="check" id="check"></table>
+<div class="matrix-scroll"><table class="check" id="check"></table></div>
 
 <script>
   // Цепочку рисует превью — компонент путь не строит (это дело потребителя).

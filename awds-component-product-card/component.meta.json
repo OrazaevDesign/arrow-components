@@ -1,10 +1,10 @@
 {
   "component": "product-card",
-  "version": "4.2.0",
+  "version": "4.2.2",
   "contract_hash": "sha256:3a6ad688f1024985fa486e87fb79a1f4f51f081939f43c58487fdca83a7d51b8",
-  "artifact_hash": "sha256:5468483bc79a5e63c45c49588472aade59e080e64beed8d168d4a04ac493d48c",
+  "artifact_hash": "sha256:63602dba5e61170e4021207ad646205c63ef4414e09539d97942d067c5780d7e",
   "visual_change": true,
-  "released_at": "2026-11-21T16:37:18.562Z",
+  "released_at": "2026-11-27T07:51:45.173Z",
   "own_values": [],
   "figma": {
     "file_key": "470rar5EfRm4n14vHMXbpc",
@@ -224,10 +224,10 @@
     "--surface-bright",
     "--surface-container-low",
     "--surface-container-lowest",
-    "--surface-dim",
     "--surface-on",
     "--surface-on-high",
     "--surface-on-highest",
+    "--surface-surface",
     "--warning-core"
   ],
   "_dependency_note": "accent-*/primary-* (бейджи) и rectangle-* (бейджи/кнопка) — во внешних компонентах badge.css/button.css/button-favorites.css (см. composes). ТИПОГРАФИКА текста карточки — на РОЛЯХ WYSIWYG-пресетов --awds-type-lead/body/caption-{fs,lh,ls}, а НЕ на жёстком шаге --awds-typography-*: бренд desktop=lead, mobile=body; название=body; фидбэк/рубрика=caption (одинаково во всех вариантах, включая brand-first mobile brand — мигрирован с фикс typography/300 на роль body). Роли масштабируются коллекцией .typo-large/medium/small на секции-предке — карточка едет по той же оси, что типографика блоков (чисто наследует: без .typo-* = :root ≈medium; .typo-small = макет 16/26·14/22·12/19). Прямой --awds-typography-*-400 остался ТОЛЬКО у . Цену во ВСЕХ вариантах даёт компонент awds-component-price БЕЗ размерного класса: размер задаёт карточка правилом .pcard .price на ролях WYSIWYG price-listing/caption — тоже едет по .typo-* карточки, как текст. Флаг 24×24 object-fit:contain. Зона корзины (.pcard__cart, Figma ..addcart 468:59173) — две кнопки awds-component-button: primary (button) и addition (added); своих цветов у зоны нет, степпер удалён в 2.0.0. Refresh product-card по его component-set эту зону НЕ перегенерирует.",

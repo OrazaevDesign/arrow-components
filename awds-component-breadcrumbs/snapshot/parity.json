@@ -1,0 +1,12 @@
+{
+  "_about": "Карта для scripts/component-figma-check.mjs. В макете один компонент без осей (1050:139593): слот list — «Главная» (инстанс button-area / muted, size=100), шеврон ic-a 16×16, «Рубрика». В коде первый шаг — ссылка .btn-area.btn-area-muted.btn-area--100 (CSS button-area подключается рядом), разделитель — <li aria-hidden> с инлайн-SVG, последний шаг — <span class=\"crumbs__current\" aria-current=\"page\">, не ссылка (решение владельца 09.10.2026). Корень сверки — <nav class=\"crumbs\">: макет отдаёт бокс слота по содержимому, в коде nav стоит flex-элементом проверочной ячейки и тоже ужимается по содержимому. Тексты — буквальные строки макета; разметка шага — та же, что в preview.html и html_samples меты.",
+  "css": [
+    "../../awds-component-focus-selection/references/focus-selection.css",
+    "../../awds-component-button-area/references/button-area.css",
+    "breadcrumbs.css"
+  ],
+  "tag": "nav",
+  "class": "crumbs",
+  "attrs": "aria-label=\"Хлебные крошки\"",
+  "html_all": "<ol class=\"crumbs__list\"><li class=\"crumbs__item\"><a class=\"btn-area btn-area-muted btn-area--100\" href=\"#\"><span class=\"btn-area__label\">Главная</span></a></li><li class=\"crumbs__sep\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6.97958 5.76055C7.17476 5.56543 7.49134 5.56557 7.68661 5.76055L9.57235 7.6463C9.76759 7.84154 9.76756 8.15806 9.57235 8.35333L7.68661 10.2391C7.49134 10.4343 7.17481 10.4343 6.97958 10.2391C6.78447 10.0438 6.78443 9.72726 6.97958 9.53204L8.5118 7.99981L6.97958 6.46758C6.78458 6.2723 6.7844 5.95573 6.97958 5.76055Z\" fill=\"currentColor\"/></svg></li><li class=\"crumbs__item\"><span class=\"crumbs__current\" aria-current=\"page\">Рубрика</span></li></ol>"
+}

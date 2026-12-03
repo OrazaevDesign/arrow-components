@@ -31,7 +31,8 @@
     table.matrix th { background: rgb(var(--surface-container-low) / 1); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: rgb(var(--surface-on) / 1); }
     table.matrix td.lbl { font-weight: 600; font-family: var(--awds-font-family-code, ui-monospace), monospace; color: rgb(var(--surface-on) / 1); }
     .fillbox { margin-top: 8px; border: 1px dashed rgb(var(--surface-container-high) / 1); border-radius: 10px; background: rgb(var(--surface-container-lowest) / 1); }
-    .fillbox.x { width: 420px; }
+    .fillbox.x { width: 420px; max-width: 100%; }
+    .matrix-scroll { overflow-x: auto; }
     .fillbox.y { height: 96px; display: flex; width: 200px; }
     .fillbox.padx { display: inline-flex; height: 44px; }
     .fillbox.padx .btn-area { align-self: stretch; --awds-btn-area-padding: 0 var(--awds-space-3); }
@@ -50,8 +51,10 @@
   </div>
 
   <h2 class="pg">Вариант × Размер</h2>
+  <div class="matrix-scroll">
   <table class="matrix"><thead><tr><th>Вариант \ Размер</th><th>500</th><th>400</th><th>100</th><th>50</th></tr></thead>
   <tbody id="matrix"></tbody></table>
+  </div>
 
   <h2 class="pg">Растяжение hit-области (контент центрирован)</h2>
   <div id="fills"></div>

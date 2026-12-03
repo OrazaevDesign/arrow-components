@@ -27,7 +27,10 @@
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-bottom: 24px;
       padding: 12px 16px; border-radius: 12px; background: rgb(var(--surface-container-low) / 1); }
-    .toolbar label { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; }
+    .toolbar label { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 600;
+      min-width: 0; max-width: 100%; }
+    .toolbar select { max-width: 100%; }
+    .matrix-scroll { overflow-x: auto; }
 
     table { border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; }
@@ -41,6 +44,15 @@
 
     .row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
     .note { color: rgb(var(--surface-on) / 1); font-size: 12px; margin-top: 8px; }
+
+    /* Демо-меню стенда — обвязка, не компонент: компонент только триггер, меню даёт потребитель. */
+    .demo-menu { position: fixed; inset: auto; margin: 0;
+      padding: 8px; border: 0; border-radius: 12px; min-width: 200px;
+      background: rgb(var(--surface-container-lowest) / 1); color: inherit;
+      box-shadow: 0 8px 24px rgb(var(--surface-on-highest) / 0.16); }
+    .demo-menu button { display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+      padding: 10px 12px; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+    .demo-menu button:focus-visible { outline: 2px solid rgb(var(--focus-core) / 1); }
   </style>
 </head>
 <body>
@@ -84,12 +96,14 @@
   </div>
 
   <h2 class="pg">Ступень × состояние</h2>
+  <div class="matrix-scroll">
   <table>
     <thead>
       <tr><th>ступень</th><th>rest</th><th>hover</th><th>focus</th><th>active</th><th>disabled</th></tr>
     </thead>
     <tbody id="matrix"></tbody>
   </table>
+  </div>
   <p class="note">Состояния в матрице — зеркала <code>.is-*</code>: копии правил
     <code>:hover</code> / <code>:focus-visible</code> / <code>:active</code> из
     <code>button-menu.css</code>, чтобы матрица показывала всё без интерактива.
@@ -97,6 +111,11 @@
 
   <h2 class="pg">Живой экземпляр</h2>
   <div class="row" id="live"></div>
+  <div id="demo-menu" popover role="menu" aria-label="Демо-меню стенда" class="demo-menu">
+    <button type="button" role="menuitem" popovertarget="demo-menu" popovertargetaction="hide">Профиль</button>
+    <button type="button" role="menuitem" popovertarget="demo-menu" popovertargetaction="hide">Заказы</button>
+    <button type="button" role="menuitem" popovertarget="demo-menu" popovertargetaction="hide">Выйти</button>
+  </div>
   <p class="note">Замеры габаритов и токенов — через <code>getComputedStyle</code> в консоли:
     <code>btnMenuReport()</code>. Ожидаемое по макету: 62×40 / 58×36 / 50×32.</p>
 
@@ -166,7 +185,10 @@
       return `<span class="emb emb-img ${sizeClass}"><img src="${png}" alt=""></span>`;
     }
 
-    function btn(s, state) {
+    // live = true — живая кнопка: открывает демо-меню стенда (#demo-menu, нативный popover) и
+    // ведёт aria-expanded. Ячейки матрицы — статичный образец вида: без атрибутов меню и вне Tab,
+    // иначе это кнопка «открывает меню», которое не открывается (QA 26.11.2026).
+    function btn(s, state, live) {
       const tone = sel('tone').value;
       const cls = ['btn-menu', 'btn-menu-' + tone, 'btn-menu--' + s.step];
       if (state && state !== 'rest') cls.push('is-' + state);
@@ -175,8 +197,10 @@
         : '';
       const label = sel('content').value === 'flag' || sel('content').value === 'langcode'
         ? 'Язык' : 'Профиль';
-      return `<button class="${cls.join(' ')}" type="button" aria-haspopup="menu"`
-        + ` aria-expanded="${tone === 'accent-selected'}" aria-label="${label}">`
+      const a11y = live
+        ? ` aria-haspopup="menu" aria-expanded="false" popovertarget="demo-menu" aria-label="${label}"`
+        : ` tabindex="-1" aria-hidden="true"`;
+      return `<button class="${cls.join(' ')}" type="button"${a11y}>`
         + `<span class="btn-menu__emblem">${embHtml(s.emb)}${badge}</span>${CHEVRON}</button>`;
     }
 
@@ -185,10 +209,37 @@
         `<tr><td class="lbl">btn-menu--${s.step} · ${s.emb} · ${s.box}</td>`
         + STATES.map(st => `<td>${btn(s, st)}</td>`).join('') + '</tr>'
       ).join('');
-      sel('live').innerHTML = STEPS.map(s => btn(s, 'rest')).join('');
+      sel('live').innerHTML = STEPS.map(s => btn(s, 'rest', true)).join('');
     }
 
     for (const id of ['tone', 'content', 'badge']) sel(id).addEventListener('change', render);
+
+    // Демо-меню: встаёт под кнопкой, которая его открыла (иначе popover по центру накрывает
+    // матрицу), у кнопки aria-expanded="true", пока меню открыто. «Назад» закрывает меню, а не
+    // уводит со страницы: на открытие — запись в историю, на popstate — закрыть.
+    const menu = document.getElementById('demo-menu');
+    let opener = null, pushed = false;
+    sel('live').addEventListener('click', (e) => { opener = e.target.closest('button'); });
+    menu.addEventListener('toggle', (e) => {
+      const open = e.newState === 'open';
+      if (opener) opener.setAttribute('aria-expanded', String(open));
+      if (open) {
+        if (opener) {
+          const r = opener.getBoundingClientRect();
+          const w = menu.offsetWidth, vw = document.documentElement.clientWidth;
+          menu.style.top = (r.bottom + 8) + 'px';
+          menu.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + 'px';
+        }
+        history.pushState({ demoMenu: true }, '');
+        pushed = true;
+      } else {
+        if (pushed) { pushed = false; history.back(); }
+        opener = null;
+      }
+    });
+    window.addEventListener('popstate', () => {
+      if (pushed && menu.matches(':popover-open')) { pushed = false; menu.hidePopover(); }
+    });
     sel('theme').addEventListener('change', (e) => {
       document.documentElement.classList.remove('theme-light', 'theme-dark');
       document.documentElement.classList.add('theme-' + e.target.value);

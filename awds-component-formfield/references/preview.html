@@ -50,6 +50,7 @@
       border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; width: 100%;
     }
+    .matrix-scroll { overflow-x: auto; }
     table.matrix th, table.matrix td {
       padding: 16px; text-align: left;
       border-bottom: 1px solid rgb(var(--surface-container-low) / 1); vertical-align: top;
@@ -109,12 +110,14 @@
   </div>
 
   <h2>Размер</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr><th>Size</th><th>Поле</th><th>Высота ячейки в макете</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>В контексте — форма (живой интерактив)</h2>
   <div class="ctx" id="live"></div>

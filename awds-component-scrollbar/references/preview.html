@@ -19,17 +19,20 @@
       color: rgb(var(--surface-on-highest));
       font-family: var(--awds-font-family-system);
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--awds-space-8);
     }
     h1 { font-size: 20px; margin: 0; }
     h2 { font-size: 14px; margin: 0 0 var(--awds-space-3); opacity: .6; font-weight: 400; }
     p.lead { margin: 0; max-width: 64ch; opacity: .7; font-size: 13px; line-height: 1.5; }
     .row { display: flex; gap: var(--awds-space-6); flex-wrap: wrap; align-items: flex-start; }
-    .demo { display: grid; gap: var(--awds-space-2); }
-    .demo__label { font-family: ui-monospace, monospace; font-size: 12px; opacity: .6; }
+    .demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--awds-space-2); min-width: 0; max-width: 100%; }
+    .demo__label { font-family: ui-monospace, monospace; font-size: 12px; opacity: .6; overflow-wrap: anywhere; }
     /* Прокручиваемые области. Компонент их размеров не задаёт — только красит полосу. */
     .box {
       inline-size: 260px;
+      /* На узком экране область сужается, а не растягивает страницу: padding сверху 100%. */
+      max-inline-size: calc(100% - 2 * var(--awds-space-4));
       block-size: 140px;
       overflow: auto;
       padding: var(--awds-space-4);

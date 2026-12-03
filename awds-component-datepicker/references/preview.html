@@ -35,7 +35,13 @@
     }
 
     .row { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
-    .case { display: flex; flex-direction: column; gap: 8px; }
+    .case { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%; }
+    /* период — две панели рядом, шире телефона: прокручивается обёртка, не страница */
+    .matrix-scroll { overflow-x: auto; }
+    .matrix-scroll .case { flex: none; max-width: none; }
+    /* панель дат не уже 280 px (семь колонок по 36 и зазоры): на узком экране поле стенда
+       уже, чтобы она вошла целиком */
+    @media (max-width: 400px) { body { padding-inline: 16px; } }
     .case > .cap {
       font-family: var(--awds-font-family-code, ui-monospace), monospace;
       font-size: 12px; color: rgb(var(--surface-on) / 1);
@@ -49,8 +55,8 @@
     .check b.ok { color: rgb(var(--success-core) / 1); }
     .check b.bad { color: rgb(var(--error-core) / 1); }
     /* панель шириной с макет, чтобы колонки читались как в Figma */
-    .dpick { width: 304px; }
-    .dpick--range { width: auto; }
+    .dpick { width: 304px; max-width: 100%; }
+    .dpick--range { width: auto; max-width: none; }
     .dpick--range .dpick__month { width: 304px; }  /* колонки Start и End в макете — по 304 */
   </style>
 </head>
@@ -76,7 +82,7 @@
 <div class="row" id="views"></div>
 
 <h2>Период</h2>
-<div class="row" id="range"></div>
+<div class="matrix-scroll"><div class="row" id="range"></div></div>
 
 <h2>Состояния ячейки</h2>
 <div class="row" id="states"></div>

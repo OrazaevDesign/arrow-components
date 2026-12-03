@@ -1,17 +1,419 @@
 {
  "fileKey": "470rar5EfRm4n14vHMXbpc",
  "component": "button-favorites",
- "fetched": "2026-10-07",
+ "fetched": "2026-11-28",
  "cells": [
   {
    "variant": "unselected",
+   "name": "content=text, size=800",
+   "props": {
+    "content": "text",
+    "size": "800"
+   },
+   "root": {
+    "w": 210,
+    "h": 64,
+    "r": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "fill": [
+     {
+      "t": "g",
+      "c": [
+       "ffffff00",
+       "ffffff00"
+      ]
+     }
+    ],
+    "stroke": {
+     "c": [
+      {
+       "t": "s",
+       "c": [
+        "ffffff00"
+       ]
+      }
+     ],
+     "w": 1,
+     "align": "INSIDE",
+     "sides": null
+    },
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 64,
+     "y": 20,
+     "w": 116,
+     "h": 24,
+     "chars": "В избранное",
+     "fs": 18,
+     "lh": 24,
+     "ls": 0,
+     "wt": 600,
+     "fam": "Geologica",
+     "c": "212121ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [
+    {
+     "x": 30,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-filled"
+    },
+    {
+     "x": 30,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-regular"
+    }
+   ],
+   "shapes": [],
+   "parts": {
+    "shape-heart-filled": {
+     "x": 30,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "ffffffff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    },
+    "shape-heart-regular": {
+     "x": 30,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "141414ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    }
+   }
+  },
+  {
+   "variant": "unselected",
+   "name": "content=icon, size=800",
+   "props": {
+    "content": "icon",
+    "size": "800"
+   },
+   "root": {
+    "w": 64,
+    "h": 64,
+    "r": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "fill": [
+     {
+      "t": "g",
+      "c": [
+       "ffffff00",
+       "ffffff00"
+      ]
+     }
+    ],
+    "stroke": {
+     "c": [
+      {
+       "t": "s",
+       "c": [
+        "ffffff00"
+       ]
+      }
+     ],
+     "w": 1,
+     "align": "INSIDE",
+     "sides": null
+    },
+    "op": 1,
+    "fx": []
+   },
+   "texts": [],
+   "gfx": [
+    {
+     "x": 20,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-filled"
+    },
+    {
+     "x": 20,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-regular"
+    }
+   ],
+   "shapes": [],
+   "parts": {
+    "shape-heart-filled": {
+     "x": 20,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "ffffffff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    },
+    "shape-heart-regular": {
+     "x": 20,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "141414ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    }
+   }
+  },
+  {
+   "variant": "unselected",
+   "name": "content=text, size=700",
+   "props": {
+    "content": "text",
+    "size": "700"
+   },
+   "root": {
+    "w": 206,
+    "h": 60,
+    "r": [
+     12,
+     12,
+     12,
+     12
+    ],
+    "fill": [
+     {
+      "t": "g",
+      "c": [
+       "ffffff00",
+       "ffffff00"
+      ]
+     }
+    ],
+    "stroke": {
+     "c": [
+      {
+       "t": "s",
+       "c": [
+        "ffffff00"
+       ]
+      }
+     ],
+     "w": 1,
+     "align": "INSIDE",
+     "sides": null
+    },
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 62,
+     "y": 18,
+     "w": 116,
+     "h": 24,
+     "chars": "В избранное",
+     "fs": 18,
+     "lh": 24,
+     "ls": 0,
+     "wt": 600,
+     "fam": "Geologica",
+     "c": "212121ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [
+    {
+     "x": 28,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-filled"
+    },
+    {
+     "x": 28,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-regular"
+    }
+   ],
+   "shapes": [],
+   "parts": {
+    "shape-heart-filled": {
+     "x": 28,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "ffffffff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    },
+    "shape-heart-regular": {
+     "x": 28,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "141414ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    }
+   }
+  },
+  {
+   "variant": "unselected",
+   "name": "content=icon, size=700",
+   "props": {
+    "content": "icon",
+    "size": "700"
+   },
+   "root": {
+    "w": 60,
+    "h": 60,
+    "r": [
+     12,
+     12,
+     12,
+     12
+    ],
+    "fill": [
+     {
+      "t": "g",
+      "c": [
+       "ffffff00",
+       "ffffff00"
+      ]
+     }
+    ],
+    "stroke": {
+     "c": [
+      {
+       "t": "s",
+       "c": [
+        "ffffff00"
+       ]
+      }
+     ],
+     "w": 1,
+     "align": "INSIDE",
+     "sides": null
+    },
+    "op": 1,
+    "fx": []
+   },
+   "texts": [],
+   "gfx": [
+    {
+     "x": 18,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-filled"
+    },
+    {
+     "x": 18,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-regular"
+    }
+   ],
+   "shapes": [],
+   "parts": {
+    "shape-heart-filled": {
+     "x": 18,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "ffffffff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    },
+    "shape-heart-regular": {
+     "x": 18,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "141414ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    }
+   }
+  },
+  {
+   "variant": "unselected",
    "name": "content=text, size=600",
    "props": {
     "content": "text",
     "size": "600"
    },
    "root": {
-    "w": 176,
+    "w": 179,
     "h": 52,
     "r": [
      10,
@@ -48,15 +450,15 @@
     {
      "x": 52,
      "y": 16,
-     "w": 100,
+     "w": 103,
      "h": 20,
      "chars": "В избранное",
      "fs": 16,
      "lh": 20,
      "ls": 0,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -104,7 +506,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -120,7 +522,7 @@
     "size": "500"
    },
    "root": {
-    "w": 162,
+    "w": 165,
     "h": 44,
     "r": [
      8,
@@ -157,15 +559,15 @@
     {
      "x": 44,
      "y": 12,
-     "w": 100,
+     "w": 103,
      "h": 20,
      "chars": "В избранное",
      "fs": 16,
      "lh": 20,
      "ls": 0,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -213,7 +615,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -229,7 +631,7 @@
     "size": "400"
    },
    "root": {
-    "w": 145,
+    "w": 148,
     "h": 40,
     "r": [
      8,
@@ -266,15 +668,15 @@
     {
      "x": 42,
      "y": 10,
-     "w": 87,
+     "w": 90,
      "h": 20,
      "chars": "В избранное",
      "fs": 14,
      "lh": 20,
      "ls": 0,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -322,7 +724,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -338,7 +740,7 @@
     "size": "300"
    },
    "root": {
-    "w": 141,
+    "w": 144,
     "h": 36,
     "r": [
      6,
@@ -375,15 +777,15 @@
     {
      "x": 40,
      "y": 8,
-     "w": 87,
+     "w": 90,
      "h": 20,
      "chars": "В избранное",
      "fs": 14,
      "lh": 20,
      "ls": 0,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -431,7 +833,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -447,7 +849,7 @@
     "size": "200"
    },
    "root": {
-    "w": 126,
+    "w": 129,
     "h": 32,
     "r": [
      6,
@@ -484,15 +886,15 @@
     {
      "x": 32,
      "y": 8,
-     "w": 82,
+     "w": 85,
      "h": 16,
      "chars": "В избранное",
      "fs": 13,
      "lh": 16,
      "ls": 0.1,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -540,7 +942,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -556,7 +958,7 @@
     "size": "100"
    },
    "root": {
-    "w": 112,
+    "w": 115,
     "h": 24,
     "r": [
      6,
@@ -593,15 +995,15 @@
     {
      "x": 24,
      "y": 4,
-     "w": 82,
+     "w": 85,
      "h": 16,
      "chars": "В избранное",
      "fs": 13,
      "lh": 16,
      "ls": 0.1,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -649,7 +1051,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -665,7 +1067,7 @@
     "size": "50"
    },
    "root": {
-    "w": 102,
+    "w": 105,
     "h": 20,
     "r": [
      4,
@@ -702,15 +1104,15 @@
     {
      "x": 22,
      "y": 2,
-     "w": 76,
+     "w": 79,
      "h": 16,
      "chars": "В избранное",
      "fs": 12,
      "lh": 16,
      "ls": 0.1,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -758,7 +1160,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -850,7 +1252,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -942,7 +1344,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -1034,7 +1436,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -1126,7 +1528,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -1218,7 +1620,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -1310,7 +1712,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
       ]
      },
      "stroke": null,
@@ -1402,7 +1804,409 @@
      "fill": {
       "t": "s",
       "c": [
-       "6a6a6aff"
+       "141414ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    }
+   }
+  },
+  {
+   "variant": "selected",
+   "name": "content=text, size=800",
+   "props": {
+    "content": "text",
+    "size": "800"
+   },
+   "root": {
+    "w": 213,
+    "h": 64,
+    "r": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "fill": [
+     {
+      "t": "g",
+      "c": [
+       "ffffff00",
+       "ffffff00"
+      ]
+     }
+    ],
+    "stroke": {
+     "c": [
+      {
+       "t": "s",
+       "c": [
+        "ffffff00"
+       ]
+      }
+     ],
+     "w": 1,
+     "align": "INSIDE",
+     "sides": null
+    },
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 64,
+     "y": 20,
+     "w": 119,
+     "h": 24,
+     "chars": "В избранном",
+     "fs": 18,
+     "lh": 24,
+     "ls": 0,
+     "wt": 600,
+     "fam": "Geologica",
+     "c": "212121ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [
+    {
+     "x": 30,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-filled"
+    },
+    {
+     "x": 30,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-regular"
+    }
+   ],
+   "shapes": [],
+   "parts": {
+    "shape-heart-filled": {
+     "x": 30,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "e84030ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    },
+    "shape-heart-regular": {
+     "x": 30,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "e84030ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    }
+   }
+  },
+  {
+   "variant": "selected",
+   "name": "content=icon, size=800",
+   "props": {
+    "content": "icon",
+    "size": "800"
+   },
+   "root": {
+    "w": 64,
+    "h": 64,
+    "r": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "fill": [
+     {
+      "t": "g",
+      "c": [
+       "ffffff00",
+       "ffffff00"
+      ]
+     }
+    ],
+    "stroke": {
+     "c": [
+      {
+       "t": "s",
+       "c": [
+        "ffffff00"
+       ]
+      }
+     ],
+     "w": 1,
+     "align": "INSIDE",
+     "sides": null
+    },
+    "op": 1,
+    "fx": []
+   },
+   "texts": [],
+   "gfx": [
+    {
+     "x": 20,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-filled"
+    },
+    {
+     "x": 20,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-regular"
+    }
+   ],
+   "shapes": [],
+   "parts": {
+    "shape-heart-filled": {
+     "x": 20,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "e84030ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    },
+    "shape-heart-regular": {
+     "x": 20,
+     "y": 20,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "e84030ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    }
+   }
+  },
+  {
+   "variant": "selected",
+   "name": "content=text, size=700",
+   "props": {
+    "content": "text",
+    "size": "700"
+   },
+   "root": {
+    "w": 209,
+    "h": 60,
+    "r": [
+     12,
+     12,
+     12,
+     12
+    ],
+    "fill": [
+     {
+      "t": "g",
+      "c": [
+       "ffffff00",
+       "ffffff00"
+      ]
+     }
+    ],
+    "stroke": {
+     "c": [
+      {
+       "t": "s",
+       "c": [
+        "ffffff00"
+       ]
+      }
+     ],
+     "w": 1,
+     "align": "INSIDE",
+     "sides": null
+    },
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 62,
+     "y": 18,
+     "w": 119,
+     "h": 24,
+     "chars": "В избранном",
+     "fs": 18,
+     "lh": 24,
+     "ls": 0,
+     "wt": 600,
+     "fam": "Geologica",
+     "c": "212121ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [
+    {
+     "x": 28,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-filled"
+    },
+    {
+     "x": 28,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-regular"
+    }
+   ],
+   "shapes": [],
+   "parts": {
+    "shape-heart-filled": {
+     "x": 28,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "e84030ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    },
+    "shape-heart-regular": {
+     "x": 28,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "e84030ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    }
+   }
+  },
+  {
+   "variant": "selected",
+   "name": "content=icon, size=700",
+   "props": {
+    "content": "icon",
+    "size": "700"
+   },
+   "root": {
+    "w": 60,
+    "h": 60,
+    "r": [
+     12,
+     12,
+     12,
+     12
+    ],
+    "fill": [
+     {
+      "t": "g",
+      "c": [
+       "ffffff00",
+       "ffffff00"
+      ]
+     }
+    ],
+    "stroke": {
+     "c": [
+      {
+       "t": "s",
+       "c": [
+        "ffffff00"
+       ]
+      }
+     ],
+     "w": 1,
+     "align": "INSIDE",
+     "sides": null
+    },
+    "op": 1,
+    "fx": []
+   },
+   "texts": [],
+   "gfx": [
+    {
+     "x": 18,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-filled"
+    },
+    {
+     "x": 18,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "name": "shape-heart-regular"
+    }
+   ],
+   "shapes": [],
+   "parts": {
+    "shape-heart-filled": {
+     "x": 18,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "e84030ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    },
+    "shape-heart-regular": {
+     "x": 18,
+     "y": 18,
+     "w": 24,
+     "h": 24,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -1418,7 +2222,7 @@
     "size": "600"
    },
    "root": {
-    "w": 178,
+    "w": 182,
     "h": 52,
     "r": [
      10,
@@ -1455,15 +2259,15 @@
     {
      "x": 52,
      "y": 16,
-     "w": 102,
+     "w": 106,
      "h": 20,
      "chars": "В избранном",
      "fs": 16,
      "lh": 20,
      "ls": 0,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -1496,7 +2300,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -1511,7 +2315,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -1527,7 +2331,7 @@
     "size": "500"
    },
    "root": {
-    "w": 164,
+    "w": 168,
     "h": 44,
     "r": [
      8,
@@ -1564,15 +2368,15 @@
     {
      "x": 44,
      "y": 12,
-     "w": 102,
+     "w": 106,
      "h": 20,
      "chars": "В избранном",
      "fs": 16,
      "lh": 20,
      "ls": 0,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -1605,7 +2409,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -1620,7 +2424,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -1634,118 +2438,118 @@
    "props": {
     "content": "text",
     "size": "400"
+   },
+   "root": {
+    "w": 151,
+    "h": 40,
+    "r": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "fill": [
+     {
+      "t": "g",
+      "c": [
+       "ffffff00",
+       "ffffff00"
+      ]
+     }
+    ],
+    "stroke": {
+     "c": [
+      {
+       "t": "s",
+       "c": [
+        "ffffff00"
+       ]
+      }
+     ],
+     "w": 1,
+     "align": "INSIDE",
+     "sides": null
+    },
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 42,
+     "y": 10,
+     "w": 93,
+     "h": 20,
+     "chars": "В избранном",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 600,
+     "fam": "Geologica",
+     "c": "212121ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [
+    {
+     "x": 16,
+     "y": 10,
+     "w": 20,
+     "h": 20,
+     "name": "shape-heart-filled"
+    },
+    {
+     "x": 16,
+     "y": 10,
+     "w": 20,
+     "h": 20,
+     "name": "shape-heart-regular"
+    }
+   ],
+   "shapes": [],
+   "parts": {
+    "shape-heart-filled": {
+     "x": 16,
+     "y": 10,
+     "w": 20,
+     "h": 20,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "e84030ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    },
+    "shape-heart-regular": {
+     "x": 16,
+     "y": 10,
+     "w": 20,
+     "h": 20,
+     "op": 1,
+     "fill": {
+      "t": "s",
+      "c": [
+       "e84030ff"
+      ]
+     },
+     "stroke": null,
+     "sw": 1
+    }
+   }
+  },
+  {
+   "variant": "selected",
+   "name": "content=text, size=300",
+   "props": {
+    "content": "text",
+    "size": "300"
    },
    "root": {
     "w": 147,
-    "h": 40,
-    "r": [
-     8,
-     8,
-     8,
-     8
-    ],
-    "fill": [
-     {
-      "t": "g",
-      "c": [
-       "ffffff00",
-       "ffffff00"
-      ]
-     }
-    ],
-    "stroke": {
-     "c": [
-      {
-       "t": "s",
-       "c": [
-        "ffffff00"
-       ]
-      }
-     ],
-     "w": 1,
-     "align": "INSIDE",
-     "sides": null
-    },
-    "op": 1,
-    "fx": []
-   },
-   "texts": [
-    {
-     "x": 42,
-     "y": 10,
-     "w": 89,
-     "h": 20,
-     "chars": "В избранном",
-     "fs": 14,
-     "lh": 20,
-     "ls": 0,
-     "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
-     "auto": "WIDTH_AND_HEIGHT",
-     "align": "LEFT",
-     "deco": "NONE"
-    }
-   ],
-   "gfx": [
-    {
-     "x": 16,
-     "y": 10,
-     "w": 20,
-     "h": 20,
-     "name": "shape-heart-filled"
-    },
-    {
-     "x": 16,
-     "y": 10,
-     "w": 20,
-     "h": 20,
-     "name": "shape-heart-regular"
-    }
-   ],
-   "shapes": [],
-   "parts": {
-    "shape-heart-filled": {
-     "x": 16,
-     "y": 10,
-     "w": 20,
-     "h": 20,
-     "op": 1,
-     "fill": {
-      "t": "s",
-      "c": [
-       "e43727ff"
-      ]
-     },
-     "stroke": null,
-     "sw": 1
-    },
-    "shape-heart-regular": {
-     "x": 16,
-     "y": 10,
-     "w": 20,
-     "h": 20,
-     "op": 1,
-     "fill": {
-      "t": "s",
-      "c": [
-       "e43727ff"
-      ]
-     },
-     "stroke": null,
-     "sw": 1
-    }
-   }
-  },
-  {
-   "variant": "selected",
-   "name": "content=text, size=300",
-   "props": {
-    "content": "text",
-    "size": "300"
-   },
-   "root": {
-    "w": 143,
     "h": 36,
     "r": [
      6,
@@ -1782,15 +2586,15 @@
     {
      "x": 40,
      "y": 8,
-     "w": 89,
+     "w": 93,
      "h": 20,
      "chars": "В избранном",
      "fs": 14,
      "lh": 20,
      "ls": 0,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -1823,7 +2627,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -1838,7 +2642,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -1854,7 +2658,7 @@
     "size": "200"
    },
    "root": {
-    "w": 128,
+    "w": 131,
     "h": 32,
     "r": [
      6,
@@ -1891,15 +2695,15 @@
     {
      "x": 32,
      "y": 8,
-     "w": 84,
+     "w": 87,
      "h": 16,
      "chars": "В избранном",
      "fs": 13,
      "lh": 16,
      "ls": 0.1,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -1932,7 +2736,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -1947,7 +2751,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -1963,7 +2767,7 @@
     "size": "100"
    },
    "root": {
-    "w": 114,
+    "w": 117,
     "h": 24,
     "r": [
      6,
@@ -2000,15 +2804,15 @@
     {
      "x": 24,
      "y": 4,
-     "w": 84,
+     "w": 87,
      "h": 16,
      "chars": "В избранном",
      "fs": 13,
      "lh": 16,
      "ls": 0.1,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -2041,7 +2845,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2056,7 +2860,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2072,7 +2876,7 @@
     "size": "50"
    },
    "root": {
-    "w": 104,
+    "w": 107,
     "h": 20,
     "r": [
      4,
@@ -2109,15 +2913,15 @@
     {
      "x": 22,
      "y": 2,
-     "w": 78,
+     "w": 81,
      "h": 16,
      "chars": "В избранном",
      "fs": 12,
      "lh": 16,
      "ls": 0.1,
      "wt": 600,
-     "fam": "Onest",
-     "c": "6a6a6aff",
+     "fam": "Geologica",
+     "c": "212121ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -2150,7 +2954,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2165,7 +2969,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2242,7 +3046,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2257,7 +3061,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2334,7 +3138,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2349,7 +3153,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2426,7 +3230,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2441,7 +3245,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2518,7 +3322,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2533,7 +3337,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2610,7 +3414,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2625,7 +3429,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2702,7 +3506,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2717,7 +3521,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2794,7 +3598,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,
@@ -2809,7 +3613,7 @@
      "fill": {
       "t": "s",
       "c": [
-       "e43727ff"
+       "e84030ff"
       ]
      },
      "stroke": null,

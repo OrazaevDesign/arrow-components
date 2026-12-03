@@ -166,8 +166,31 @@
 
 /* =============================================================================
    Sizes  →  семантические shape-токены (map.size.rectangle.{N}, определены в css-global)
-   Габарит icon-only = иконка + 2 × padding: 52 · 48 · 40 · 36 · 32 · 24 · 20 px.
+   Габарит icon-only = иконка + 2 × padding: 64 · 60 · 52 · 44 · 40 · 36 · 32 · 24 · 20 px.
+   Ступени 700 и 800 — вслед за кнопкой 3.1.0: секция избранного идёт в блоке после
+   секции кнопки и заново объявляет базу .btn, без своих копий .btn--700/800 она сбросила бы
+   их к ступени 400.
    ============================================================================= */
+
+.btn--800 {
+  --awds-btn-padding: var(--awds-space-5);   /* #cell rectangle/800/padding */
+  --awds-btn-gap:     var(--awds-space-2-5);   /* #cell rectangle/800/gap */
+  --awds-btn-rounded: var(--awds-rounded-border-radius-800);   /* #cell rectangle/800/rounded */
+  --awds-btn-icon:    var(--awds-space-6);   /* #cell rectangle/800/icon */
+  --awds-btn-fs:      var(--awds-control-font-size-800);   /* #cell rectangle/800/typography */
+  --awds-btn-lh:      var(--awds-control-line-height-800);
+  --awds-btn-ls:      var(--awds-control-letter-spacing-800);
+}
+
+.btn--700 {
+  --awds-btn-padding: var(--awds-space-4-5);   /* #cell rectangle/700/padding */
+  --awds-btn-gap:     var(--awds-space-2-5);   /* #cell rectangle/700/gap */
+  --awds-btn-rounded: var(--awds-rounded-border-radius-700);   /* #cell rectangle/700/rounded */
+  --awds-btn-icon:    var(--awds-space-6);   /* #cell rectangle/700/icon */
+  --awds-btn-fs:      var(--awds-control-font-size-800);   /* #cell rectangle/700/typography */
+  --awds-btn-lh:      var(--awds-control-line-height-800);
+  --awds-btn-ls:      var(--awds-control-letter-spacing-800);
+}
 
 .btn--600 {
   --awds-btn-padding: var(--awds-space-4);   /* #cell rectangle/600/padding */

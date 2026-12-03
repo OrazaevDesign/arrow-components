@@ -1,5 +1,9 @@
 # button-overhung — журнал версий
 
+## 2.1.1 — 2026-11-26 — PATCH
+Сверка с макетом: 168 ячеек наборов primary и secondary совпали без расхождений, снимок геометрии сохранён. Превью: матрица в обёртке .matrix-scroll, колонка раскладки ниже 1100 px и сетка токенов на minmax(0, 1fr) — стенд не прокручивается вбок на 320–1488. CSS компонента прежний.
+Потребителю: Ничего: CSS компонента не менялся, поменялись превью и снимок макета.
+
 ## 2.1.0 — 2026-11-21 — MINOR · visual
 Сердце «в избранное» у secondary: .obtn__fav (слои solid/outline, ячейки favorites/*, выбор aria-pressed); цвет текста и иконок rest/focus/active surface-on-high → surface-on-highest (ячейки overhung/secondary/color-* в студии); контур сердца favorites/unselected/stroke-rest|focus → surface-on-highest
 Потребителю: Разметка прежняя. Вид: иконки и текст secondary темнее в покое, фокусе и нажатии. Сердце — новая разметка .obtn__fav по SKILL.md

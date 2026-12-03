@@ -59,6 +59,7 @@
       background: rgb(var(--surface-container-lowest) / 1); color: inherit; cursor: pointer;
     }
 
+    .matrix-scroll { overflow-x: auto; }
     table.matrix {
       border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; width: 100%;
@@ -104,15 +105,18 @@
   </div>
 
   <h2>Варианты × состояния</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr><th style="width:120px;">Вариант</th><th>Rest</th><th>Hover</th><th>Focus</th><th>Active</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>Подчёркивание (ось: стиль линии × поведение)</h2>
   <p class="sub">Комбинируется с любым цветовым вариантом. Линия 1&nbsp;px, цвет&nbsp;— текущий цвет ссылки на&nbsp;30% (<code>color-mix</code> от currentColor). <b>Наведи курсор</b>, чтобы увидеть гашение/появление.</p>
+  <div class="matrix-scroll">
   <table class="matrix">
     <thead>
       <tr><th style="width:260px;">Опция</th><th>Классы (сверх <code>.lnk .lnk-{variant}</code>)</th><th>Пример (наведи)</th></tr>
@@ -127,6 +131,7 @@
       <tr><td class="variant-label">3 без подчёркивания</td><td class="variant-label">.lnk--ul-none</td><td><a class="lnk lnk-default lnk--ul-none" href="#" onclick="return false">условия доставки</a></td></tr>
     </tbody>
   </table>
+  </div>
 
   <h2>В контексте</h2>
   <div class="context">

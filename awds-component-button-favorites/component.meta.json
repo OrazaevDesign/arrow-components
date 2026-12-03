@@ -1,10 +1,10 @@
 {
   "component": "button-favorites",
-  "version": "2.0.5",
-  "contract_hash": "sha256:6374a6b1f3d8929094fc35d0ade50ef659ffe94d9a5c3aa8b9b97cdb15f30b52",
-  "artifact_hash": "sha256:351eb8a98e6907dc5efc38106db2dc39cbeb321f434c7331ae484fbe7140c2e1",
-  "visual_change": true,
-  "released_at": "2026-11-21T16:33:44.727Z",
+  "version": "2.1.0",
+  "contract_hash": "sha256:f19000a8a2871112d8460cf884e2b3e40fd607114c9272c22759ec6d4a7157a3",
+  "artifact_hash": "sha256:8737ba8176edb8ed901d66e057755ebcab71283e2caf15c5a99bbc0970e4dd53",
+  "visual_change": false,
+  "released_at": "2026-11-28T12:36:47.527Z",
   "own_values": [
     {
       "value": "0.12s",
@@ -48,7 +48,9 @@
     300,
     400,
     500,
-    600
+    600,
+    700,
+    800
   ],
   "based_on": "awds-component-button (гость-кнопка, шкала rectangle)",
   "views": null,
@@ -81,6 +83,8 @@
       "selected"
     ],
     "matrix_sizes": [
+      800,
+      700,
       600,
       500,
       400,
@@ -115,14 +119,17 @@
     "--awds-control-font-size-300",
     "--awds-control-font-size-400",
     "--awds-control-font-size-600",
+    "--awds-control-font-size-800",
     "--awds-control-letter-spacing-200",
     "--awds-control-letter-spacing-300",
     "--awds-control-letter-spacing-400",
     "--awds-control-letter-spacing-600",
+    "--awds-control-letter-spacing-800",
     "--awds-control-line-height-200",
     "--awds-control-line-height-300",
     "--awds-control-line-height-400",
     "--awds-control-line-height-600",
+    "--awds-control-line-height-800",
     "--awds-font-family-system",
     "--awds-font-weight-semibold",
     "--awds-motion-duration-state",
@@ -136,6 +143,8 @@
     "--awds-rounded-border-radius-50",
     "--awds-rounded-border-radius-500",
     "--awds-rounded-border-radius-600",
+    "--awds-rounded-border-radius-700",
+    "--awds-rounded-border-radius-800",
     "--awds-space-0-5",
     "--awds-space-1",
     "--awds-space-1-5",
@@ -143,7 +152,9 @@
     "--awds-space-2-5",
     "--awds-space-3",
     "--awds-space-4",
+    "--awds-space-4-5",
     "--awds-space-5",
+    "--awds-space-6",
     "--awds-space-px",
     "--error-container-dim",
     "--error-core",
@@ -272,6 +283,8 @@
       "btn--50",
       "btn--500",
       "btn--600",
+      "btn--700",
+      "btn--800",
       "btn--icon-only",
       "btn-favorites",
       "btn-favorites__icon",
@@ -296,7 +309,9 @@
       "400",
       "50",
       "500",
-      "600"
+      "600",
+      "700",
+      "800"
     ],
     "states": [
       "active",

@@ -33,6 +33,7 @@
       background: rgb(var(--surface-container-lowest) / 1); color: inherit; cursor: pointer;
     }
 
+    .matrix-scroll { overflow-x: auto; max-width: 560px; }
     table.matrix {
       border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; width: 100%; max-width: 560px;
@@ -76,12 +77,14 @@
   </div>
 
   <h2>Размер × вариант</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr><th style="width:90px;">Size</th><th>Primary</th><th>Secondary</th><th>Ghost</th></tr>
     </thead>
     <tbody></tbody>
   </table>
+  </div>
 
   <h2>В контексте</h2>
   <div class="ctx">

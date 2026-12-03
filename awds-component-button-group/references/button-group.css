@@ -17,7 +17,7 @@
    Отсюда три следствия, каждое проверяемое:
 
    1. Нет классов вариантов. В макете семь фреймов — primary, secondary,
-      contrast, addition, tertiary, ghost, clean, — но отличаются они ровно тем,
+      contrast, addition, soft, ghost, clean, — но отличаются они ровно тем,
       какой вариант у вложенных инстансов button. Вариант приезжает с кнопки:
       .btn-group > .btn.btn-primary. Заводить .btn-group-primary значило бы
       пообещать тон, за которым нет ни одной ячейки (props.md, правило 8).

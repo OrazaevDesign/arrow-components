@@ -9,7 +9,7 @@ description: Button Favorites ArrowDS (.btn-favorites).
 
 ## На базе кнопки
 
-База `.btn`, шкала `.btn--50…600` и `.btn--icon-only` идентичны `awds-component-button` (shape=rectangle, аккумуляторы `--awds-btn-*`). Favorites добавляет вариант `.btn-favorites`, который:
+База `.btn`, шкала `.btn--50…800` и `.btn--icon-only` идентичны `awds-component-button` (shape=rectangle, аккумуляторы `--awds-btn-*`). Favorites добавляет вариант `.btn-favorites`, который:
 
 - берёт поверхность гостя: `--awds-btn-bg / -chroma / -border` на роли `extended/transparent`, цвет подписи — из ячеек `button/ghost/color-*`;
 - несёт дуотон через две иконки, а не через `color` кнопки.
@@ -20,8 +20,10 @@ description: Button Favorites ArrowDS (.btn-favorites).
 
 | Класс | Габарит icon-only | Сердце |
 |---|---|---|
+| `.btn--800` | 64px | 24px |
+| `.btn--700` | 60px | 24px |
 | `.btn--600` | 52px | 20px |
-| `.btn--500` | 48px | 20px |
+| `.btn--500` | 44px | 20px |
 | `.btn--400` (дефолт) | 40px | 20px |
 | `.btn--300` | 36px | 20px |
 | `.btn--200` | 32px | 16px |
@@ -56,7 +58,7 @@ description: Button Favorites ArrowDS (.btn-favorites).
 
 ## CSS
 
-Один файл — `references/button-favorites.css` (база `.btn` + шкала `.btn--50…600` + `.btn--icon-only` + вариант `.btn-favorites` + дуотон). Подключается один раз глобально.
+Один файл — `references/button-favorites.css` (база `.btn` + шкала `.btn--50…800` + `.btn--icon-only` + вариант `.btn-favorites` + дуотон). Подключается один раз глобально.
 
 Визуальный QA — `references/preview.html` (storybook, `file://`): матрица размер × состояние на фото-подложке, переключатель содержимого и живой toggle по клику.
 

@@ -235,14 +235,14 @@
   margin: var(--awds-space-0-5);                         /* 2px от угла · .brand padding 0-5 */
   padding: var(--awds-space-1-5);                        /* 6px · .brand padding 1-5 */
   border-radius: var(--awds-rounded-border-radius-300);  /* .brand border-radius/300 */
-  background: rgb(var(--surface-dim));                   /* .brand surface/dim (макет 20.11.2026) */
+  background: rgb(var(--surface-surface));               /* .brand surface/surface (макет 27.11.2026; 3.4.4–4.2.0 surface/dim) */
 }
 .pcard-button-price .pcard__brand-logo > img {
   display: block;
   width: 100%;                           /* .brand-logo FILL × FILL */
   height: 100%;
   object-fit: contain;                   /* логотип вписан целиком (FIT в макете) */
-  mix-blend-mode: darken;                /* слой brand-logo, blend DARKEN: белый фон логотипа сливается с плашкой surface/dim (с 3.4.5) */
+  mix-blend-mode: multiply;              /* слой brand-logo, blend MULTIPLY: белый фон логотипа сливается с плашкой surface/dim, как фото с плашкой (с 4.2.1; 3.4.5–4.2.0 darken) */
 }
 .pcard.pcard-button-price.pcard--mobile .pcard__brand-logo {
   height: var(--awds-space-7);           /* 28px · .brand view=mobile, 48×28 */

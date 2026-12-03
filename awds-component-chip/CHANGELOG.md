@@ -1,5 +1,9 @@
 # chip — журнал версий
 
+## 1.1.3 — 2026-11-26 — PATCH
+Сверка с макетом числом (1109:4149, 1109:50780): 70 ячеек, 0 расхождений без причины — ступени 50–600, отступы, зазор до крестика, кегль, цвета rest/hover/focus/disabled и кольцо фокуса совпали. 21 ячейка unselected/active — исключение: в макете привязаны к chip/unselected/*-rest, код идёт по карте студии (accent-container-dim). Заведены snapshot/parity.json и figma-geometry.json; матрица превью прокручивается внутри стенда. CSS не менялся.
+Потребителю: Ничего: CSS компонента прежний.
+
 ## 1.1.2 — 2026-11-11 — PATCH · visual
 Ячейка chip/unselected/color-rest и color-focus перенаправлены в студии: secondary-container-on-high → secondary-container-on-highest; код догнал (arrow-studio-sync).
 Потребителю: Ничего делать не нужно. Вид: текст невыбранного чипса из серого стал почти чёрным.

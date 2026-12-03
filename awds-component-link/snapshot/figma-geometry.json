@@ -1,13 +1,14 @@
 {
  "fileKey": "470rar5EfRm4n14vHMXbpc",
  "component": "link",
- "fetched": "2026-09-27",
+ "fetched": "2026-11-26",
  "cells": [
   {
    "variant": "default",
-   "name": "state=rest",
+   "name": "state=rest, underline=on",
    "props": {
-    "state": "rest"
+    "state": "rest",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -47,9 +48,10 @@
   },
   {
    "variant": "default",
-   "name": "state=hover",
+   "name": "state=hover, underline=on",
    "props": {
-    "state": "hover"
+    "state": "hover",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -77,7 +79,7 @@
      "ls": 0,
      "wt": 400,
      "fam": "Onest",
-     "c": "bd21e9ff",
+     "c": "ca21e9ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -89,9 +91,10 @@
   },
   {
    "variant": "default",
-   "name": "state=focus",
+   "name": "state=focus, underline=on",
    "props": {
-    "state": "focus"
+    "state": "focus",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -131,9 +134,10 @@
   },
   {
    "variant": "default",
-   "name": "state=active",
+   "name": "state=active, underline=on",
    "props": {
-    "state": "active"
+    "state": "active",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -172,10 +176,183 @@
    "parts": {}
   },
   {
-   "variant": "muted",
-   "name": "state=rest",
+   "variant": "default",
+   "name": "state=rest, underline=off",
    "props": {
-    "state": "rest"
+    "state": "rest",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "2541dfff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "default",
+   "name": "state=hover, underline=off",
+   "props": {
+    "state": "hover",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "ca21e9ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "default",
+   "name": "state=focus, underline=off",
+   "props": {
+    "state": "focus",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "2541dfff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "default",
+   "name": "state=active, underline=off",
+   "props": {
+    "state": "active",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "2541dfff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "muted",
+   "name": "state=rest, underline=on",
+   "props": {
+    "state": "rest",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -215,9 +392,10 @@
   },
   {
    "variant": "muted",
-   "name": "state=hover",
+   "name": "state=hover, underline=on",
    "props": {
-    "state": "hover"
+    "state": "hover",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -257,9 +435,10 @@
   },
   {
    "variant": "muted",
-   "name": "state=focus",
+   "name": "state=focus, underline=on",
    "props": {
-    "state": "focus"
+    "state": "focus",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -299,9 +478,10 @@
   },
   {
    "variant": "muted",
-   "name": "state=active",
+   "name": "state=active, underline=on",
    "props": {
-    "state": "active"
+    "state": "active",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -340,10 +520,54 @@
    "parts": {}
   },
   {
-   "variant": "contrast",
-   "name": "state=rest",
+   "variant": "muted",
+   "name": "state=rest, underline=off",
    "props": {
-    "state": "rest"
+    "state": "rest",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "6a6a6aff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "muted",
+   "name": "state=hover, underline=off",
+   "props": {
+    "state": "hover",
+    "underline": "off"
    },
    "root": {
     "w": 50,
@@ -374,7 +598,7 @@
      "c": "262626ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
-     "deco": "UNDERLINE"
+     "deco": "NONE"
     }
    ],
    "gfx": [],
@@ -382,10 +606,54 @@
    "parts": {}
   },
   {
-   "variant": "contrast",
-   "name": "state=hover",
+   "variant": "muted",
+   "name": "state=focus, underline=off",
    "props": {
-    "state": "hover"
+    "state": "focus",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "6a6a6aff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "muted",
+   "name": "state=active, underline=off",
+   "props": {
+    "state": "active",
+    "underline": "off"
    },
    "root": {
     "w": 50,
@@ -425,9 +693,10 @@
   },
   {
    "variant": "contrast",
-   "name": "state=focus",
+   "name": "state=rest, underline=on",
    "props": {
-    "state": "focus"
+    "state": "rest",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -467,9 +736,53 @@
   },
   {
    "variant": "contrast",
-   "name": "state=active",
+   "name": "state=hover, underline=on",
    "props": {
-    "state": "active"
+    "state": "hover",
+    "underline": "on"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "6a6a6aff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "contrast",
+   "name": "state=focus, underline=on",
+   "props": {
+    "state": "focus",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -508,10 +821,11 @@
    "parts": {}
   },
   {
-   "variant": "accent",
-   "name": "state=rest",
+   "variant": "contrast",
+   "name": "state=active, underline=on",
    "props": {
-    "state": "rest"
+    "state": "active",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -550,10 +864,11 @@
    "parts": {}
   },
   {
-   "variant": "accent",
-   "name": "state=hover",
+   "variant": "contrast",
+   "name": "state=rest, underline=off",
    "props": {
-    "state": "hover"
+    "state": "rest",
+    "underline": "off"
    },
    "root": {
     "w": 50,
@@ -581,7 +896,136 @@
      "ls": 0,
      "wt": 400,
      "fam": "Onest",
-     "c": "bd21e9ff",
+     "c": "262626ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "contrast",
+   "name": "state=hover, underline=off",
+   "props": {
+    "state": "hover",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "6a6a6aff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "contrast",
+   "name": "state=focus, underline=off",
+   "props": {
+    "state": "focus",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "262626ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "contrast",
+   "name": "state=active, underline=off",
+   "props": {
+    "state": "active",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "262626ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"
@@ -593,9 +1037,10 @@
   },
   {
    "variant": "accent",
-   "name": "state=focus",
+   "name": "state=rest, underline=on",
    "props": {
-    "state": "focus"
+    "state": "rest",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -635,9 +1080,53 @@
   },
   {
    "variant": "accent",
-   "name": "state=active",
+   "name": "state=hover, underline=on",
    "props": {
-    "state": "active"
+    "state": "hover",
+    "underline": "on"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "ca21e9ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "accent",
+   "name": "state=focus, underline=on",
+   "props": {
+    "state": "focus",
+    "underline": "on"
    },
    "root": {
     "w": 50,
@@ -669,6 +1158,221 @@
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "UNDERLINE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "accent",
+   "name": "state=active, underline=on",
+   "props": {
+    "state": "active",
+    "underline": "on"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "262626ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "UNDERLINE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "accent",
+   "name": "state=rest, underline=off",
+   "props": {
+    "state": "rest",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "262626ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "accent",
+   "name": "state=hover, underline=off",
+   "props": {
+    "state": "hover",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "ca21e9ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "accent",
+   "name": "state=focus, underline=off",
+   "props": {
+    "state": "focus",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "262626ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
+    }
+   ],
+   "gfx": [],
+   "shapes": [],
+   "parts": {}
+  },
+  {
+   "variant": "accent",
+   "name": "state=active, underline=off",
+   "props": {
+    "state": "active",
+    "underline": "off"
+   },
+   "root": {
+    "w": 50,
+    "h": 20,
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "fill": [],
+    "stroke": null,
+    "op": 1,
+    "fx": []
+   },
+   "texts": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "h": 20,
+     "chars": "Ссылка",
+     "fs": 14,
+     "lh": 20,
+     "ls": 0,
+     "wt": 400,
+     "fam": "Onest",
+     "c": "262626ff",
+     "auto": "WIDTH_AND_HEIGHT",
+     "align": "LEFT",
+     "deco": "NONE"
     }
    ],
    "gfx": [],
@@ -749,7 +1453,7 @@
      "ls": 0,
      "wt": 400,
      "fam": "Onest",
-     "c": "bd21e9ff",
+     "c": "ca21e9ff",
      "auto": "WIDTH_AND_HEIGHT",
      "align": "LEFT",
      "deco": "NONE"

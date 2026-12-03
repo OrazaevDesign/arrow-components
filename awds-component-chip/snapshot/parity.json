@@ -1,0 +1,49 @@
+{
+  "_about": "Карта для scripts/component-figma-check.mjs. Два набора — unselected (1109:4149) и selected (1109:50780), в коде класс варианта .chip-{variant} на <button type=\"button\">. Оси size (ступени rectangle 50–600 → .chip--{N}) и state (rest/hover/focus/active/disabled). Во всех ячейках макета виден суффикс-крестик system-close_circle-filled с show-gap = off, префикс скрыт — в коде это чипс с крестиком: текст и <svg class=\"chip__remove\"> последним ребёнком (правый край — только padding ступени). Крестик в коде рисует потребитель, здесь — квадрат currentColor: сверяется бокс графики, не её рисунок. disabled — нативный атрибут, как велит мета.",
+  "css": [
+    "../../awds-component-focus-selection/references/focus-selection.css",
+    "chip.css"
+  ],
+  "tag": "button",
+  "attrs": "type=\"button\"",
+  "class": "chip chip-{variant}",
+  "variants": {
+    "unselected": {
+      "attrs": "aria-pressed=\"false\""
+    },
+    "selected": {
+      "attrs": "aria-pressed=\"true\""
+    }
+  },
+  "icon": "<svg class=\"chip__remove\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect width=\"20\" height=\"20\" fill=\"currentColor\"/></svg>",
+  "html_all": "{text}{icon}",
+  "axes": {
+    "size": {
+      "*": {
+        "class": "chip--{value}"
+      }
+    },
+    "state": {
+      "rest": {},
+      "hover": {
+        "pseudo": [
+          "hover"
+        ]
+      },
+      "focus": {
+        "pseudo": [
+          "focus",
+          "focus-visible"
+        ]
+      },
+      "active": {
+        "pseudo": [
+          "active"
+        ]
+      },
+      "disabled": {
+        "attrs": "disabled"
+      }
+    }
+  }
+}

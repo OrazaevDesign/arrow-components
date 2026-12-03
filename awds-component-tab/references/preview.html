@@ -35,6 +35,7 @@
       background: rgb(var(--surface-container-lowest) / 1); color: inherit; cursor: pointer;
     }
 
+    .matrix-scroll { overflow-x: auto; max-width: 900px; }
     table.matrix {
       border-collapse: collapse; background: rgb(var(--surface-container-lowest) / 1);
       border-radius: 12px; overflow: hidden; width: 100%; max-width: 900px;
@@ -109,6 +110,7 @@
   </div>
 
   <h2>Ступень × состояние</h2>
+  <div class="matrix-scroll">
   <table class="matrix" id="matrix">
     <thead>
       <tr>
@@ -118,6 +120,7 @@
     </thead>
     <tbody></tbody>
   </table>
+  </div>
   <p class="hint">
     Состояния в матрице показаны принудительно, классами-имитаторами не подменяя
     псевдоклассы: наведи и нажми мышью в полосе ниже, чтобы увидеть настоящие
